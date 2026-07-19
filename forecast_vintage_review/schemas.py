@@ -1,0 +1,168 @@
+from __future__ import annotations
+
+from enum import Enum
+from typing import Literal
+
+from pydantic import BaseModel, Field, model_validator
+
+
+class ValueStatus(str, Enum):
+    HISTORICAL = "historical"
+    FORECAST = "forecast"
+    ESTIMATED = "estimated"
+
+
+class QueryStatus(str, Enum):
+    RESOLVED = "resolved"
+    AMBIGUOUS = "ambiguous"
+    UNSUPPORTED = "unsupported"
+
+
+class GroundingStatus(str, Enum):
+    GROUNDED = "grounded"
+    QUALIFIED = "qualified"
+    INSUFFICIENT = "insufficient"
+
+
+class Series(str, Enum):
+    WTI = "wti"
+    HENRY_HUB = "henry_hub"
+    REGULAR_GASOLINE = "regular_gasoline"
+
+
+class ReviewIntent(str, Enum):
+    ERROR = "error"
+    REVISION = "revision"
+    CONTEXT = "context"
+    COMBINED = "combined"
+
+
+class RevisionPair(BaseModel):
+    earlier_release: str
+    later_release: str
+
+    @model_validator(mode="after")
+    def ordered(self) -> "RevisionPair":
+        if self.earlier_release >= self.later_release:
+            raise ValueError("earlier_release must precede later_release")
+        return self
+
+
+class ReviewRequest(BaseModel):
+    series: list[Series] = Field(min_length=1, max_length=3)
+    forecast_releases: list[str] = Field(min_length=1, max_length=6)
+    target_months: list[str] = Field(min_length=1, max_length=12)
+    intent: ReviewIntent = ReviewIntent.COMBINED
+    revision_pair: RevisionPair | None = None
+    enhanced: bool = False
+    debug: bool = False
+
+    @model_validator(mode="after")
+    def unique_values(self) -> "ReviewRequest":
+        if len(set(self.series)) != len(self.series):
+            raise ValueError("series values must be unique")
+        if sorted(self.forecast_releases) != self.forecast_releases or len(set(self.forecast_releases)) != len(self.forecast_releases):
+            raise ValueError("forecast_releases must be unique and chronological")
+        if len(set(self.target_months)) != len(self.target_months):
+            raise ValueError("target_months must be unique")
+        return self
+
+
+class QuestionRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    enhanced: bool = False
+    debug: bool = False
+
+
+class ScopeResolution(BaseModel):
+    status: QueryStatus
+    message: str
+    request: ReviewRequest | None = None
+
+
+class ValueProvenance(BaseModel):
+    workbook: str
+    sheet: str
+    row: int
+    column: int
+
+
+class ValueRecord(BaseModel):
+    series: Series
+    series_label: str
+    eia_series_code: str
+    release: str
+    target_month: str
+    value: float
+    source_value: float
+    source_unit: str
+    normalization: str | None = None
+    value_status: ValueStatus
+    unit: str
+    source: ValueProvenance
+
+
+class Citation(BaseModel):
+    id: str
+    release: str
+    section: str
+    page: int | None = None
+    excerpt: str
+    source_url: str
+    source_checksum: str
+
+
+class ForecastError(BaseModel):
+    series: Series
+    target_month: str
+    forecast_release: str
+    observation_release: Literal["2024-12"] = "2024-12"
+    forecast_value: float
+    forecast_status: ValueStatus
+    observation_snapshot_value: float | None = None
+    observation_status: ValueStatus | None = None
+    unit: str
+    signed_error: float | None = None
+    absolute_error: float | None = None
+    coverage: Literal["complete", "observation_not_historical", "source_value_not_forecast"]
+
+
+class ForecastRevision(BaseModel):
+    series: Series
+    target_month: str
+    earlier_release: str
+    later_release: str
+    earlier_value: float | None = None
+    later_value: float | None = None
+    earlier_status: ValueStatus | None = None
+    later_status: ValueStatus | None = None
+    absolute_revision: float | None = None
+    percent_revision: float | None = None
+    comparable: bool
+    reason: str | None = None
+
+
+class AggregateMetrics(BaseModel):
+    complete_error_count: int
+    mae: float | None = None
+    mean_bias: float | None = None
+    incomplete_coverage_count: int
+
+
+class EvidencePacket(BaseModel):
+    scope: ReviewRequest
+    forecast_errors: list[ForecastError]
+    forecast_revisions: list[ForecastRevision]
+    aggregate_metrics: AggregateMetrics
+    citations: list[Citation]
+    grounding: GroundingStatus
+    qualification: str
+
+
+class ReviewResponse(BaseModel):
+    resolution: ScopeResolution
+    packet: EvidencePacket | None = None
+    narrative: str | None = None
+    composer: Literal["deterministic", "ollama", "fallback"] | None = None
+    stages: list[str] = []
+    debug: dict | None = None

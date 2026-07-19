@@ -1,0 +1,4830 @@
+{
+  "corpus_version": "2024.1",
+  "values": [
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-01",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-02",
+      "value": 78.5,
+      "source_value": 78.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-03",
+      "value": 80.5,
+      "source_value": 80.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-04",
+      "value": 80.5,
+      "source_value": 80.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-05",
+      "value": 79.5,
+      "source_value": 79.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-06",
+      "value": 78.5,
+      "source_value": 78.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-07",
+      "value": 77.5,
+      "source_value": 77.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-08",
+      "value": 77.5,
+      "source_value": 77.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-09",
+      "value": 77.5,
+      "source_value": 77.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-10",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-11",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-01",
+      "target_month": "2024-12",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-01",
+      "value": 2.740907,
+      "source_value": 2.740907,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-02",
+      "value": 2.604077,
+      "source_value": 2.604077,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-03",
+      "value": 2.586119,
+      "source_value": 2.586119,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-04",
+      "value": 2.259354,
+      "source_value": 2.259354,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-05",
+      "value": 2.151102,
+      "source_value": 2.151102,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-06",
+      "value": 2.261786,
+      "source_value": 2.261786,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-07",
+      "value": 2.531927,
+      "source_value": 2.531927,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-08",
+      "value": 2.692463,
+      "source_value": 2.692463,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-09",
+      "value": 2.813086,
+      "source_value": 2.813086,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-10",
+      "value": 2.86382,
+      "source_value": 2.86382,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-11",
+      "value": 3.094138,
+      "source_value": 3.094138,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-01",
+      "target_month": "2024-12",
+      "value": 3.334453,
+      "source_value": 3.334453,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-01",
+      "value": 3.111377,
+      "source_value": 311.1377,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-02",
+      "value": 3.191808,
+      "source_value": 319.1808,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-03",
+      "value": 3.26158,
+      "source_value": 326.158,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-04",
+      "value": 3.376636,
+      "source_value": 337.6636,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-05",
+      "value": 3.485339,
+      "source_value": 348.5339,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-06",
+      "value": 3.585585,
+      "source_value": 358.5585,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-07",
+      "value": 3.578797,
+      "source_value": 357.8797,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-08",
+      "value": 3.581404,
+      "source_value": 358.1404,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-09",
+      "value": 3.424574,
+      "source_value": 342.4574,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-10",
+      "value": 3.273389,
+      "source_value": 327.3389,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-11",
+      "value": 3.22055,
+      "source_value": 322.055,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-01",
+      "target_month": "2024-12",
+      "value": 3.165108,
+      "source_value": 316.5108,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jan24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 62
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-01",
+      "value": 74.15,
+      "source_value": 74.15,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-02",
+      "value": 78.0,
+      "source_value": 78.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-03",
+      "value": 80.0,
+      "source_value": 80.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-04",
+      "value": 80.0,
+      "source_value": 80.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-05",
+      "value": 79.5,
+      "source_value": 79.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-06",
+      "value": 78.5,
+      "source_value": 78.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-07",
+      "value": 77.5,
+      "source_value": 77.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-08",
+      "value": 77.5,
+      "source_value": 77.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-09",
+      "value": 77.5,
+      "source_value": 77.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-10",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-11",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-02",
+      "target_month": "2024-12",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-01",
+      "value": 3.18,
+      "source_value": 3.18,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-02",
+      "value": 2.44175,
+      "source_value": 2.44175,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-03",
+      "value": 2.382088,
+      "source_value": 2.382088,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-04",
+      "value": 2.237998,
+      "source_value": 2.237998,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-05",
+      "value": 2.129498,
+      "source_value": 2.129498,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-06",
+      "value": 2.246398,
+      "source_value": 2.246398,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-07",
+      "value": 2.520139,
+      "source_value": 2.520139,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-08",
+      "value": 2.677205,
+      "source_value": 2.677205,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-09",
+      "value": 2.795906,
+      "source_value": 2.795906,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-10",
+      "value": 2.846853,
+      "source_value": 2.846853,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-11",
+      "value": 3.080366,
+      "source_value": 3.080366,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-02",
+      "target_month": "2024-12",
+      "value": 3.317432,
+      "source_value": 3.317432,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-01",
+      "value": 3.0754,
+      "source_value": 307.54,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-02",
+      "value": 3.105234,
+      "source_value": 310.5234,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-03",
+      "value": 3.189103,
+      "source_value": 318.9103,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-04",
+      "value": 3.271081,
+      "source_value": 327.1081,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-05",
+      "value": 3.405803,
+      "source_value": 340.5803,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-06",
+      "value": 3.509559,
+      "source_value": 350.9559,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-07",
+      "value": 3.545958,
+      "source_value": 354.5958,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-08",
+      "value": 3.552299,
+      "source_value": 355.2299,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-09",
+      "value": 3.40063,
+      "source_value": 340.063,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-10",
+      "value": 3.26058,
+      "source_value": 326.058,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-11",
+      "value": 3.213969,
+      "source_value": 321.3969,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-02",
+      "target_month": "2024-12",
+      "value": 3.160429,
+      "source_value": 316.0429,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "feb24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 62
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-01",
+      "value": 74.15,
+      "source_value": 74.15,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-02",
+      "value": 77.25,
+      "source_value": 77.25,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-03",
+      "value": 80.0,
+      "source_value": 80.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-04",
+      "value": 82.0,
+      "source_value": 82.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-05",
+      "value": 83.5,
+      "source_value": 83.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-06",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-07",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-08",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-09",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-10",
+      "value": 83.5,
+      "source_value": 83.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-11",
+      "value": 83.5,
+      "source_value": 83.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-03",
+      "target_month": "2024-12",
+      "value": 83.5,
+      "source_value": 83.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-01",
+      "value": 3.18,
+      "source_value": 3.18,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-02",
+      "value": 1.72,
+      "source_value": 1.72,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-03",
+      "value": 1.69,
+      "source_value": 1.69,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-04",
+      "value": 1.727689,
+      "source_value": 1.727689,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-05",
+      "value": 1.765719,
+      "source_value": 1.765719,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-06",
+      "value": 1.864242,
+      "source_value": 1.864242,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-07",
+      "value": 2.103185,
+      "source_value": 2.103185,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-08",
+      "value": 2.292106,
+      "source_value": 2.292106,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-09",
+      "value": 2.451121,
+      "source_value": 2.451121,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-10",
+      "value": 2.550267,
+      "source_value": 2.550267,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-11",
+      "value": 2.822108,
+      "source_value": 2.822108,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-03",
+      "target_month": "2024-12",
+      "value": 3.089199,
+      "source_value": 3.089199,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-01",
+      "value": 3.0754,
+      "source_value": 307.54,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-02",
+      "value": 3.2115,
+      "source_value": 321.15,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-03",
+      "value": 3.379039,
+      "source_value": 337.9039,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-04",
+      "value": 3.48364,
+      "source_value": 348.364,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-05",
+      "value": 3.585669,
+      "source_value": 358.5669,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-06",
+      "value": 3.713713,
+      "source_value": 371.3713,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-07",
+      "value": 3.726888,
+      "source_value": 372.6888,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-08",
+      "value": 3.724938,
+      "source_value": 372.4938,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-09",
+      "value": 3.580493,
+      "source_value": 358.0493,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-10",
+      "value": 3.437095,
+      "source_value": 343.7095,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-11",
+      "value": 3.389666,
+      "source_value": 338.9666,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-03",
+      "target_month": "2024-12",
+      "value": 3.334882,
+      "source_value": 333.4882,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "mar24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 62
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-01",
+      "value": 74.15,
+      "source_value": 74.15,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-02",
+      "value": 77.25,
+      "source_value": 77.25,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-03",
+      "value": 81.28,
+      "source_value": 81.28,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-04",
+      "value": 84.0,
+      "source_value": 84.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-05",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-06",
+      "value": 86.5,
+      "source_value": 86.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-07",
+      "value": 86.5,
+      "source_value": 86.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-08",
+      "value": 87.5,
+      "source_value": 87.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-09",
+      "value": 86.5,
+      "source_value": 86.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-10",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-11",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-04",
+      "target_month": "2024-12",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-01",
+      "value": 3.18,
+      "source_value": 3.18,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-02",
+      "value": 1.72,
+      "source_value": 1.72,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-03",
+      "value": 1.49,
+      "source_value": 1.49,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-04",
+      "value": 1.556061,
+      "source_value": 1.556061,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-05",
+      "value": 1.610547,
+      "source_value": 1.610547,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-06",
+      "value": 1.719567,
+      "source_value": 1.719567,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-07",
+      "value": 1.963563,
+      "source_value": 1.963563,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-08",
+      "value": 2.157289,
+      "source_value": 2.157289,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-09",
+      "value": 2.323555,
+      "source_value": 2.323555,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-10",
+      "value": 2.433016,
+      "source_value": 2.433016,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-11",
+      "value": 2.707689,
+      "source_value": 2.707689,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-04",
+      "target_month": "2024-12",
+      "value": 2.97894,
+      "source_value": 2.97894,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-01",
+      "value": 3.0754,
+      "source_value": 307.54,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-02",
+      "value": 3.2115,
+      "source_value": 321.15,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-03",
+      "value": 3.4255,
+      "source_value": 342.55,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-04",
+      "value": 3.625851,
+      "source_value": 362.5851,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-05",
+      "value": 3.755485,
+      "source_value": 375.5485,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-06",
+      "value": 3.824084,
+      "source_value": 382.4084,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-07",
+      "value": 3.81872,
+      "source_value": 381.872,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-08",
+      "value": 3.847536,
+      "source_value": 384.7536,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-09",
+      "value": 3.726251,
+      "source_value": 372.6251,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-10",
+      "value": 3.584097,
+      "source_value": 358.4097,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-11",
+      "value": 3.556411,
+      "source_value": 355.6411,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-04",
+      "target_month": "2024-12",
+      "value": 3.478565,
+      "source_value": 347.8565,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "apr24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 62
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-01",
+      "value": 74.15,
+      "source_value": 74.15,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-02",
+      "value": 77.25,
+      "source_value": 77.25,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-03",
+      "value": 81.28,
+      "source_value": 81.28,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-04",
+      "value": 85.35,
+      "source_value": 85.35,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-05",
+      "value": 83.5,
+      "source_value": 83.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-06",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-07",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-08",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-09",
+      "value": 85.5,
+      "source_value": 85.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-10",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-11",
+      "value": 84.5,
+      "source_value": 84.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-05",
+      "target_month": "2024-12",
+      "value": 83.5,
+      "source_value": 83.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-01",
+      "value": 3.18,
+      "source_value": 3.18,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-02",
+      "value": 1.72,
+      "source_value": 1.72,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-03",
+      "value": 1.49,
+      "source_value": 1.49,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-04",
+      "value": 1.6,
+      "source_value": 1.6,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-05",
+      "value": 1.676101,
+      "source_value": 1.676101,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-06",
+      "value": 1.841481,
+      "source_value": 1.841481,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-07",
+      "value": 1.976047,
+      "source_value": 1.976047,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-08",
+      "value": 2.171917,
+      "source_value": 2.171917,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-09",
+      "value": 2.343717,
+      "source_value": 2.343717,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-10",
+      "value": 2.458007,
+      "source_value": 2.458007,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-11",
+      "value": 2.723165,
+      "source_value": 2.723165,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-05",
+      "target_month": "2024-12",
+      "value": 2.999048,
+      "source_value": 2.999048,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-01",
+      "value": 3.0754,
+      "source_value": 307.54,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-02",
+      "value": 3.2115,
+      "source_value": 321.15,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-03",
+      "value": 3.4255,
+      "source_value": 342.55,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-04",
+      "value": 3.6114,
+      "source_value": 361.14,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-05",
+      "value": 3.662863,
+      "source_value": 366.2863,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-06",
+      "value": 3.70507,
+      "source_value": 370.507,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-07",
+      "value": 3.702153,
+      "source_value": 370.2153,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-08",
+      "value": 3.724891,
+      "source_value": 372.4891,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-09",
+      "value": 3.680278,
+      "source_value": 368.0278,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-10",
+      "value": 3.586025,
+      "source_value": 358.6025,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-11",
+      "value": 3.533572,
+      "source_value": 353.3572,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-05",
+      "target_month": "2024-12",
+      "value": 3.448752,
+      "source_value": 344.8752,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "may24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 62
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-01",
+      "value": 74.15,
+      "source_value": 74.15,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-02",
+      "value": 77.25,
+      "source_value": 77.25,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-03",
+      "value": 81.28,
+      "source_value": 81.28,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-04",
+      "value": 85.35,
+      "source_value": 85.35,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-05",
+      "value": 80.12,
+      "source_value": 80.12,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-06",
+      "value": 75.0,
+      "source_value": 75.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-07",
+      "value": 76.5,
+      "source_value": 76.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-08",
+      "value": 78.5,
+      "source_value": 78.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-09",
+      "value": 81.5,
+      "source_value": 81.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-10",
+      "value": 81.5,
+      "source_value": 81.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-11",
+      "value": 82.5,
+      "source_value": 82.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-06",
+      "target_month": "2024-12",
+      "value": 82.5,
+      "source_value": 82.5,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-01",
+      "value": 3.18,
+      "source_value": 3.18,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-02",
+      "value": 1.72,
+      "source_value": 1.72,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-03",
+      "value": 1.49,
+      "source_value": 1.49,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-04",
+      "value": 1.6,
+      "source_value": 1.6,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-05",
+      "value": 2.12,
+      "source_value": 2.12,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-06",
+      "value": 2.507861,
+      "source_value": 2.507861,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-07",
+      "value": 2.606036,
+      "source_value": 2.606036,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-08",
+      "value": 2.594332,
+      "source_value": 2.594332,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-09",
+      "value": 2.641838,
+      "source_value": 2.641838,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-10",
+      "value": 2.747015,
+      "source_value": 2.747015,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-11",
+      "value": 3.021323,
+      "source_value": 3.021323,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-06",
+      "target_month": "2024-12",
+      "value": 3.302214,
+      "source_value": 3.302214,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-01",
+      "value": 3.0754,
+      "source_value": 307.54,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-02",
+      "value": 3.2115,
+      "source_value": 321.15,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-03",
+      "value": 3.4255,
+      "source_value": 342.55,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-04",
+      "value": 3.6114,
+      "source_value": 361.14,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-05",
+      "value": 3.603,
+      "source_value": 360.3,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-06",
+      "value": 3.534191,
+      "source_value": 353.4191,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-07",
+      "value": 3.469798,
+      "source_value": 346.9798,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-08",
+      "value": 3.518094,
+      "source_value": 351.8094,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-09",
+      "value": 3.489191,
+      "source_value": 348.9191,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-10",
+      "value": 3.399083,
+      "source_value": 339.9083,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-11",
+      "value": 3.361625,
+      "source_value": 336.1625,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-06",
+      "target_month": "2024-12",
+      "value": 3.30313,
+      "source_value": 330.313,
+      "source_unit": "cents per gallon",
+      "normalization": "converted cents per gallon to dollars per gallon",
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "jun24_base.xlsx",
+        "sheet": "2tab",
+        "row": 20,
+        "column": 62
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-01",
+      "value": 74.15,
+      "source_value": 74.15,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 51
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-02",
+      "value": 77.25,
+      "source_value": 77.25,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 52
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-03",
+      "value": 81.28,
+      "source_value": 81.28,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 53
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-04",
+      "value": 85.35,
+      "source_value": 85.35,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 54
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-05",
+      "value": 80.02,
+      "source_value": 80.02,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 55
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-06",
+      "value": 79.77,
+      "source_value": 79.77,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 56
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-07",
+      "value": 81.8,
+      "source_value": 81.8,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 57
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-08",
+      "value": 76.68,
+      "source_value": 76.68,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 58
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-09",
+      "value": 70.24,
+      "source_value": 70.24,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 59
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-10",
+      "value": 71.99,
+      "source_value": 71.99,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 60
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-11",
+      "value": 69.95,
+      "source_value": 69.95,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 61
+      }
+    },
+    {
+      "series": "wti",
+      "series_label": "WTI spot price",
+      "eia_series_code": "WTIPUUS",
+      "release": "2024-12",
+      "target_month": "2024-12",
+      "value": 69.0,
+      "source_value": 69.0,
+      "source_unit": "dollars per barrel",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per barrel",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 6,
+        "column": 62
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-01",
+      "value": 3.18,
+      "source_value": 3.18,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 51
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-02",
+      "value": 1.72,
+      "source_value": 1.72,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 52
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-03",
+      "value": 1.49,
+      "source_value": 1.49,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 53
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-04",
+      "value": 1.6,
+      "source_value": 1.6,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 54
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-05",
+      "value": 2.12,
+      "source_value": 2.12,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 55
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-06",
+      "value": 2.53,
+      "source_value": 2.53,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 56
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-07",
+      "value": 2.07,
+      "source_value": 2.07,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 57
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-08",
+      "value": 1.99,
+      "source_value": 1.99,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 58
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-09",
+      "value": 2.28,
+      "source_value": 2.28,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 59
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-10",
+      "value": 2.2,
+      "source_value": 2.2,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 60
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-11",
+      "value": 2.02,
+      "source_value": 2.02,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 61
+      }
+    },
+    {
+      "series": "henry_hub",
+      "series_label": "Henry Hub natural-gas price",
+      "eia_series_code": "NGHHUUS",
+      "release": "2024-12",
+      "target_month": "2024-12",
+      "value": 3.123029,
+      "source_value": 3.123029,
+      "source_unit": "dollars per million Btu",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per million Btu",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 26,
+        "column": 62
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-01",
+      "value": 3.0754,
+      "source_value": 3.0754,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 51
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-02",
+      "value": 3.2115,
+      "source_value": 3.2115,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 52
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-03",
+      "value": 3.4255,
+      "source_value": 3.4255,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 53
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-04",
+      "value": 3.6114,
+      "source_value": 3.6114,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 54
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-05",
+      "value": 3.603,
+      "source_value": 3.603,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 55
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-06",
+      "value": 3.4545,
+      "source_value": 3.4545,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 56
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-07",
+      "value": 3.4838,
+      "source_value": 3.4838,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 57
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-08",
+      "value": 3.38925,
+      "source_value": 3.38925,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 58
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-09",
+      "value": 3.2138,
+      "source_value": 3.2138,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 59
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-10",
+      "value": 3.137,
+      "source_value": 3.137,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 60
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-11",
+      "value": 3.05275,
+      "source_value": 3.05275,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "historical",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 61
+      }
+    },
+    {
+      "series": "regular_gasoline",
+      "series_label": "U.S. regular gasoline price",
+      "eia_series_code": "MGRARUS",
+      "release": "2024-12",
+      "target_month": "2024-12",
+      "value": 3.044629,
+      "source_value": 3.044629,
+      "source_unit": "dollars per gallon",
+      "normalization": null,
+      "value_status": "forecast",
+      "unit": "dollars per gallon",
+      "source": {
+        "workbook": "dec24_base.xlsx",
+        "sheet": "2tab",
+        "row": 19,
+        "column": 62
+      }
+    }
+  ],
+  "sources": [
+    {
+      "release": "2024-01",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan24_base.xlsx",
+      "sha256": "663ee3c648d2e88dad48dd1efd2557df99c811afe4afcc2094ed92c988fb53a9"
+    },
+    {
+      "release": "2024-02",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb24_base.xlsx",
+      "sha256": "dc3742fe43299f5288533d328c86c8435bc8223d92e26ad418ee276b2890aae3"
+    },
+    {
+      "release": "2024-03",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar24_base.xlsx",
+      "sha256": "0f168cec985f5511c93b6238cfc27cacf4df1f2dd890ce01d23fd1e81c30b513"
+    },
+    {
+      "release": "2024-04",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr24_base.xlsx",
+      "sha256": "144ffbf52092468b4bccdd58b94dfacf4b603351ec7dba54fafb1d4b8b6a9095"
+    },
+    {
+      "release": "2024-05",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may24_base.xlsx",
+      "sha256": "b26d58c911a0878fd615aedd164a2d4796927146c45654d90edcb457ca57f8ea"
+    },
+    {
+      "release": "2024-06",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun24_base.xlsx",
+      "sha256": "12cd939ba0d9d6b559d56d40cc0650e99c57d249fff1ecc691af601a2e0de636"
+    },
+    {
+      "release": "2024-12",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec24_base.xlsx",
+      "sha256": "b650cb965a38a67e8b5e2f4d8df794b8ddfab6a429fca551cc1c7ff404ffb396"
+    }
+  ]
+}

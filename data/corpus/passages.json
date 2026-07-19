@@ -1,0 +1,65 @@
+{
+  "corpus_version": "2024.1",
+  "passages": [
+    {
+      "id": "steo-2024-01-p003-overview",
+      "release": "2024-01",
+      "section": "Overview",
+      "page": 3,
+      "series": ["henry_hub", "regular_gasoline", "wti"],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "The January 2024 STEO overview reported a 2024 retail gasoline price of $3.36 per gallon and a Henry Hub natural gas price of $2.66 per million British thermal units. This edition was the first to include forecasts for 2025."
+    },
+    {
+      "id": "steo-2024-01-p004-crude",
+      "release": "2024-01",
+      "section": "Crude oil prices",
+      "page": 4,
+      "series": ["wti"],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "EIA forecast the Brent crude oil price would average $82 per barrel in 2024 and cited production growth, demand growth, inventories, and Middle East supply-disruption risk as forecast context."
+    },
+    {
+      "id": "steo-2024-02-p003-gas-production",
+      "release": "2024-02",
+      "section": "Overview",
+      "page": 3,
+      "series": ["henry_hub"],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "EIA estimated that mid-January cold-weather disruptions lowered U.S. dry natural gas production and forecast production would increase in February and reach 105 billion cubic feet per day by March."
+    },
+    {
+      "id": "steo-2024-02-p004-prices",
+      "release": "2024-02",
+      "section": "Natural gas and crude oil prices",
+      "page": 4,
+      "series": ["henry_hub", "wti"],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "EIA forecast mild weather would keep the Henry Hub monthly average near $2.40 per MMBtu during February and March, while noting price volatility could return. It also described uncertainty around oil shipments and potential Middle East supply disruptions."
+    },
+    {
+      "id": "steo-2024-03-p003-oil-revision",
+      "release": "2024-03",
+      "section": "Global oil markets",
+      "page": 3,
+      "series": ["wti"],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "EIA said OPEC+ extending crude-oil production cuts reduced its forecast for global oil-production growth and contributed to projected inventory declines. The report raised its 2024 Brent spot-price forecast from $82 to $87 per barrel."
+    },
+    {
+      "id": "steo-2024-03-p004-notable-changes",
+      "release": "2024-03",
+      "section": "Notable forecast changes",
+      "page": 4,
+      "series": ["regular_gasoline", "wti"],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "The March 2024 notable forecast changes table compared the current and previous outlook, including higher 2024 and 2025 Brent spot-price forecasts and a higher 2024 retail gasoline-price forecast."
+    }
+  ]
+}

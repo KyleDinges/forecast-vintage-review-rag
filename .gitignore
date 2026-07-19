@@ -1,0 +1,24 @@
+# Python environments, caches, and test output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# PyCharm / JetBrains workspace metadata
+.idea/
+*.iml
+
+# Local runtime and generated artifacts
+data/raw/
+artifacts/
+data/corpus/embedding_matrix.json
+.env
+local.settings.json
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

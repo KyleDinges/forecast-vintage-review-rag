@@ -1,0 +1,2 @@
+"""Forecast Vintage Review application."""
+

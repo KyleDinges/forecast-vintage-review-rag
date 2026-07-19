@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forecast Vintage Review</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 1080px; margin: 2rem auto; padding: 0 1rem; color: #17212b; }
+      h1 { margin-bottom: .25rem; } .muted { color: #536271; } fieldset { margin: 1rem 0; padding: 1rem; border: 1px solid #ccd6dd; border-radius: 8px; }
+      button { background: #075985; color: white; border: 0; border-radius: 6px; padding: .65rem 1rem; cursor: pointer; } input, select { padding: .4rem; margin: .2rem; }
+      pre { white-space: pre-wrap; background: #f1f5f9; padding: 1rem; border-radius: 8px; overflow-wrap: anywhere; } label { margin-right: .6rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Forecast Vintage Review</h1>
+    <p class="muted">Compare fixed 2024 EIA forecast vintages with the December 2024 observation snapshot. Source context is descriptive, not causal.</p>
+    <fieldset>
+      <legend>Structured review</legend>
+      <label><input type="checkbox" name="series" value="wti" checked /> WTI</label>
+      <label><input type="checkbox" name="series" value="henry_hub" checked /> Henry Hub</label>
+      <label><input type="checkbox" name="series" value="regular_gasoline" checked /> Regular gasoline</label><br />
+      <label>Target month <select id="month"><option>2024-06</option><option>2024-07</option><option>2024-08</option><option>2024-09</option><option>2024-10</option><option selected>2024-11</option></select></label>
+      <label><input id="debug" type="checkbox" /> developer debug</label>
+      <button id="run">Run review</button>
+    </fieldset>
+    <fieldset>
+      <legend>Constrained question</legend>
+      <input id="question" size="76" value="How accurate were WTI forecasts for 2024-11?" />
+      <button id="ask">Resolve and review</button>
+    </fieldset>
+    <pre id="result">Select a review to inspect fixed-corpus results and citations.</pre>
+    <script>
+      const result = document.getElementById('result');
+      async function post(path, body) {
+        result.textContent = 'Running controlled workflow...';
+        const response = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        result.textContent = JSON.stringify(await response.json(), null, 2);
+      }
+      document.getElementById('run').onclick = () => post('/v1/reviews/accuracy', {
+        series: [...document.querySelectorAll('input[name=series]:checked')].map(node => node.value),
+        forecast_releases: ['2024-01','2024-02','2024-03','2024-04','2024-05','2024-06'],
+        target_months: [document.getElementById('month').value], intent: 'combined', debug: document.getElementById('debug').checked
+      });
+      document.getElementById('ask').onclick = () => post('/v1/reviews/question', {question: document.getElementById('question').value, debug: document.getElementById('debug').checked});
+    </script>
+  </body>
+</html>
