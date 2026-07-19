@@ -71,19 +71,40 @@ def calculate_metrics_node(state: ReviewState) -> dict:
 
 
 def retrieve_evidence_node(state: ReviewState) -> dict:
-    """Run metadata-filtered BM25 retrieval and expose only IDs/scores in debug output."""
+    """Run metadata-filtered retrieval and expose candidate/ranking diagnostics in debug output."""
     query = build_retrieval_query(state["request"])
-    retrieved = RETRIEVER.retrieve(
+    retrieval = RETRIEVER.search(
         query,
         state["request"].series,
         state["request"].forecast_releases,
     )
+    retrieved = retrieval.ranked
     rerank_reason = None
     if state["request"].enhanced:
         retrieved, rerank_reason = rerank_with_ollama(query, retrieved, SETTINGS)
     return {
         "retrieved": retrieved,
-        **_record(state, "retrieve_evidence", selected=[{"id": item.passage.citation.id, "score": round(item.score, 4), "matched_terms": item.matched_terms} for item in retrieved], rerank_reason=rerank_reason),
+        **_record(
+            state,
+            "retrieve_evidence",
+            query=query,
+            candidate_count_before_filter=retrieval.candidate_count_before_filter,
+            candidate_count_after_filter=retrieval.candidate_count_after_filter,
+            selected=[
+                {
+                    "id": item.passage.citation.id,
+                    "release": item.passage.citation.release,
+                    "section": item.passage.citation.section,
+                    "page": item.passage.citation.page,
+                    "series": [series.value for series in item.passage.series],
+                    "bm25_score": round(item.bm25_score, 4),
+                    "reranker_score": round(item.reranker_score, 4) if item.reranker_score is not None else None,
+                    "matched_terms": item.matched_terms,
+                }
+                for item in retrieved
+            ],
+            reranker_fallback_reason=rerank_reason,
+        ),
     }
 
 

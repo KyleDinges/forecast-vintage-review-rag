@@ -25,7 +25,9 @@ class Corpus:
         values_payload = json.loads((CORPUS_DIR / "values.json").read_text(encoding="utf-8"))
         passages_payload = json.loads((CORPUS_DIR / "passages.json").read_text(encoding="utf-8"))
         self.version = values_payload["corpus_version"]
+        self.passage_version = passages_payload["corpus_version"]
         self.sources = values_payload["sources"]
+        self.passage_sources = passages_payload.get("sources", [])
         self.values = [ValueRecord.model_validate(value) for value in values_payload["values"]]
         self._value_index = {(value.series, value.release, value.target_month): value for value in self.values}
         self.passages = [
@@ -47,6 +49,7 @@ class Corpus:
         """Summarize committed source coverage and manifest verification for the public API."""
         return {
             "corpus_version": self.version,
+            "passage_corpus_version": self.passage_version,
             "source_manifest_status": "committed-fixed-corpus",
             "forecast_releases": list(FORECAST_RELEASES),
             "observation_release": OBSERVATION_RELEASE,
@@ -54,5 +57,6 @@ class Corpus:
             "source_count": len(self.sources),
             "value_record_count": len(self.values),
             "passage_count": len(self.passages),
+            "passage_source_count": len(self.passage_sources),
             "passage_releases": sorted({passage.citation.release for passage in self.passages}),
         }

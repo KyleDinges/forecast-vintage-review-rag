@@ -1,12 +1,16 @@
-# Annotated evaluation fixture
+# Retrieval evaluation
 
-`error-wti-nov` is the model case for this suite. Its JSON fixture asserts the complete resolved scope (`series`, fixed forecast-release range, target month, and intent), rather than only checking that parsing succeeded.
+`cases.json` is a small, manually annotated retrieval benchmark over the committed EIA passage corpus. It contains specific passage relevance labels, broad-overview and wrong-series/release hard negatives, unsupported-scope cases, and a retrieval-only insufficient-evidence case.
 
-- **Expected scope:** the alias `WTI` resolves to `wti`; `2024-11` becomes the target month; omitted releases expand to the fixed January-June forecast-vintage window.
-- **Relevant passage:** `steo-2024-03-p003-oil-revision` is acceptable because it is a March forecast-vintage passage tagged for `wti`, and discusses the oil-market context that accompanied the release. It is not treated as proof of forecast-error causation.
-- **Recall@k:** one when that acceptable ID appears in the selected top-k citation IDs; zero otherwise.
-- **MRR:** reciprocal rank of the first acceptable ID, or zero when none is selected.
-- **Grounding:** `grounded` requires two positive-score passages under the current deterministic rule. It describes source-context availability, not causal certainty.
-- **Numerical consistency:** the evaluator recomputes MAE and mean bias from returned complete error rows for each series, then compares them to `error_metrics_by_series`.
+The deterministic evaluator reports:
 
-Some fixtures deliberately have no required passage. They still exercise scope and numerical behavior without turning the suite into a claim that every accurate calculation requires prose evidence.
+- **Recall@1, Recall@3, Recall@5:** whether at least one annotated relevant chunk appears in the first 1, 3, or 5 BM25 results.
+- **MRR:** reciprocal rank of the first relevant chunk.
+- **nDCG@5:** rank-sensitive relevance quality through the first five chunks.
+- **Metadata-filter correctness:** returned chunks honor the requested series and release filters.
+- **Hard-negative rejection rate:** an annotated negative does not outrank the first relevant chunk.
+- **Citation validity:** returned chunks retain an EIA URL and source-file checksum.
+- **Evidence sufficiency:** normal context cases ground or qualify; the direct geothermal/uranium probe remains insufficient.
+- **Numerical consistency:** per-series MAE and bias are recomputed from complete error rows and compared with `error_metrics_by_series`.
+
+`run_optional_ollama_evaluation.py` applies the same retrieval metrics to BM25 and optional local embedding reranking. It is intentionally skipped unless a local Ollama server and a persisted embedding matrix are configured.

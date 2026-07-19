@@ -1,77 +1,98 @@
 # Forecast Vintage Review
 
-A Docker-first, source-grounded analytical workflow for comparing historical EIA Short-Term Energy Outlook forecast vintages with a fixed December 2024 observation snapshot. It reports forecast error, forecast revision, and documented contemporaneous context as separate outputs.
+An evidence-bounded RAG system for reviewing historical EIA Short-Term Energy Outlook (STEO) forecast vintages. It combines deterministic forecast-error and revision calculations with offline document ingestion, metadata-filtered retrieval, optional local embedding reranking, and inspectable evaluation.
 
-It is not a live forecast, investment tool, or causal explanation engine. `observation_snapshot_value` means the value recorded in the December 2024 release and may itself be revised later by EIA.
+The system is deliberately not a generic chat interface, a live energy forecast, or a causal explanation engine. Retrieved EIA passages document what the report discussed at the time; they never prove why a forecast error occurred.
 
-## Fixed scope
+## What this demonstrates
+
+- Repeatable offline ingestion of the January-June 2024 EIA STEO PDFs: page-aware text extraction, consistent chunking, section assignment, series tagging, checksums, and a committed corpus manifest.
+- Retrieval that applies release and series metadata filters before BM25 ranking, then optionally reranks the fixed candidate set with local persisted embeddings.
+- An evidence packet that constrains generated prose: the model cannot add calculations, facts, or citations not present in the packet.
+- Retrieval evaluation with hard negatives, Recall@1/3/5, MRR, nDCG@5, metadata-filter checks, citation validity, and insufficient-evidence coverage.
+- Typed FastAPI contracts, debug-level ranking observability, deterministic fallbacks, corpus verification, tests, and a Docker runtime.
+
+## Non-negotiable runtime boundaries
+
+- Runtime loads only committed artifacts under `data/corpus/`; it never fetches PDFs, calls a vector database, or requires a model/network connection.
+- Forecast error, revision, and per-series error metrics remain deterministic services with source-cell provenance.
+- Metadata filtering always occurs before ranking.
+- The optional Ollama path may rerank candidates or improve prose, but cannot create calculations or citations and always falls back deterministically on failure.
+- `observation_snapshot_value` is the value recorded in the December 2024 release, not permanent ground truth or final actuals.
+
+## Corpus
+
+The runtime corpus contains 252 numerical records from seven committed EIA workbooks and 102 attributed report chunks from the six January-June PDFs. Every passage has a stable ID, release, source PDF page, section, supported-series tags, source URL, and source-file SHA-256 checksum.
+
+The numerical scope remains intentionally fixed:
 
 - Forecast vintages: January-June 2024
 - Observation release: December 2024
 - Series: WTI, Henry Hub natural gas, and U.S. regular gasoline
-- Source data: EIA STEO Table 2 and attributed report excerpts
-- Default runtime: deterministic metadata-filtered BM25 retrieval and reporting, with no model key or network call
-
-The optional Ollama path reranks BM25 candidates with a developer-generated local embedding matrix and may improve prose. It cannot add evidence or calculations; failed validation falls back to deterministic output.
 
 ## Run
 
 ```powershell
-# Includes the runtime dependencies from requirements.txt plus local test tools.
+# Includes runtime dependencies plus test and corpus-ingestion tools.
 python -m pip install -r requirements-dev.txt
 python -m uvicorn forecast_vintage_review.app:app --reload --port 8000
 ```
 
-For a runtime-only local install, use `python -m pip install -r requirements.txt` instead.
-
-Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI.
+Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI. For a runtime-only local install, use `python -m pip install -r requirements.txt`.
 
 ```powershell
 docker build --tag forecast-vintage-review .
 docker run --rm --publish 8000:8000 forecast-vintage-review
 ```
 
-## Review and evaluation commands
+## Offline corpus ingestion
+
+Source PDFs are developer inputs, not runtime dependencies. Deliberately download the six EIA archive PDFs into the ignored `data/raw/eia-steto-pdfs/` directory using these filenames: `jan24.pdf`, `feb24.pdf`, `mar24.pdf`, `apr24.pdf`, `may24.pdf`, and `jun24.pdf`.
 
 ```powershell
-# One deterministic review
-Invoke-RestMethod -Method Post -Uri http://localhost:8000/v1/reviews/accuracy -ContentType 'application/json' -Body '{"series":["wti"],"forecast_releases":["2024-01","2024-02"],"target_months":["2024-11"],"debug":true}'
-
-# One graph-routing test
-python -m pytest tests/test_workflow.py::test_graph_routes_insufficient_context_to_deterministic_report_with_debug_trace -q
-
-# One annotated retrieval evaluation case
-python -m evaluations.run_deterministic_evaluation --case error-wti-nov
-
-# Complete deterministic validation
-python -m pytest -q; python -m evaluations.run_deterministic_evaluation
-
-# Optional local Ollama readiness/comparison suite
-$env:OLLAMA_BASE_URL='http://localhost:11434'; python -m evaluations.run_optional_ollama_evaluation
-
-# Build the one-time local passage matrix before semantic reranking
-$env:OLLAMA_BASE_URL='http://localhost:11434'; python scripts/build_embedding_matrix.py
+python scripts/build_passage_corpus.py --source-dir data\raw\eia-steto-pdfs --out data\corpus\passages.json
+python -m scripts.verify_corpus
 ```
 
-## Developer-only corpus maintenance
+The ingestion command reads local PDFs only. It extracts narrative pages 3-16, removes repeated headers/footers, creates sentence-aware 280-word chunks with 40-word overlap, preserves PDF page and section metadata, assigns controlled supported-series tags, records each source checksum, and fails if it generates fewer than 75 or more than 150 tagged chunks.
 
-The committed corpus is the runtime input. The service does not fetch EIA workbooks, report PDFs, models, or embeddings at startup. After deliberately downloading the seven archive workbooks to a local working folder, regenerate and verify the numerical corpus with:
+The numerical corpus uses the same offline-artifact pattern:
 
 ```powershell
 python scripts/build_fixed_corpus.py --source-dir C:\work\eia-steo-2024 --out data\corpus\values.json
 python -m scripts.verify_corpus
 ```
 
-Refreshes are a reviewed source-data change: update the attributed passage corpus and its checksums in the same change, then run the deterministic suite.
+## Evaluation and observability
+
+```powershell
+# Deterministic benchmark: BM25 retrieval, hard negatives, grounding, and numerical consistency.
+python -m evaluations.run_deterministic_evaluation
+
+# One annotated retrieval case.
+python -m evaluations.run_deterministic_evaluation --case gasoline-apr-price-pressure
+
+# Optional local reranker comparison. It requires an intentional local Ollama setup.
+$env:OLLAMA_BASE_URL='http://localhost:11434'; python scripts/build_embedding_matrix.py
+$env:OLLAMA_BASE_URL='http://localhost:11434'; python -m evaluations.run_optional_ollama_evaluation
+```
+
+With `debug=true`, a review response exposes the retrieval query, candidate counts before and after metadata filtering, selected chunk release/section/page/series metadata, BM25 score, optional reranker score, grounding decision, and any reranker or composer fallback reason.
+
+## Validation
+
+Run these from the repository root before handing off changes:
+
+```powershell
+python -m scripts.verify_corpus
+python -m pytest -q
+python -m evaluations.run_deterministic_evaluation
+python -m compileall -q forecast_vintage_review evaluations scripts tests
+docker build --tag forecast-vintage-review:local .
+```
 
 ## Data semantics
 
-Every source value retains release, target month, source cell, source unit, canonical unit, and one of `forecast`, `estimated`, or `historical`. The EIA Dates sheet supplies the historical flag; this v1 corpus does not invent estimated values. The December workbook changes regular-gasoline units, so the corpus preserves source values and explicitly normalizes earlier cents-per-gallon values to canonical dollars per gallon.
+Every numerical source value retains release, target month, source cell, source unit, canonical unit, and one of `forecast`, `estimated`, or `historical`. The EIA Dates sheet supplies the historical flag; this v1 corpus does not invent estimated values. The December workbook changes regular-gasoline units, so the corpus preserves source values and explicitly normalizes earlier cents-per-gallon values to canonical dollars per gallon.
 
 Forecast-error summaries are reported separately for each series in its native unit. The application does not pool raw errors across WTI, Henry Hub, and regular gasoline because dollars per barrel, dollars per million Btu, and dollars per gallon are not directly comparable.
-
-Revision pairs are strictly ordered. Adjacent forecast releases are compared by default; an explicit pair must be earlier-to-later. A pair with a historical source value is non-comparable as a revision.
-
-## Review order
-
-Read [the concrete workflow trace](docs/ARCHITECTURE.md), then `schemas.py`, `services.py`, `workflow.py`, `retrieval.py`, `data/corpus/values.json`, `data/corpus/passages.json`, `evaluations/README.md`, `evaluations/run_deterministic_evaluation.py`, and `tests/test_workflow.py`.

@@ -11,9 +11,14 @@ from .corpus import Passage
 from .schemas import Series
 
 
+STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "did", "do", "does", "eia", "for", "from", "how", "in",
+    "is", "it", "of", "on", "or", "our", "say", "said", "that", "the", "this", "to", "was", "we", "what", "will", "with",
+}
+
 def _tokenize(text: str) -> list[str]:
     """Normalize text into simple lexical tokens for deterministic BM25 scoring."""
-    return re.findall(r"[a-z0-9]+", text.lower())
+    return [token for token in re.findall(r"[a-z0-9]+", text.lower()) if token not in STOP_WORDS]
 
 
 @dataclass(frozen=True)
@@ -21,8 +26,18 @@ class RetrievedPassage:
     """A corpus passage selected by BM25 with inspectable score and provenance."""
 
     passage: Passage
-    score: float
+    bm25_score: float
     matched_terms: tuple[str, ...]
+    reranker_score: float | None = None
+
+
+@dataclass(frozen=True)
+class RetrievalResult:
+    """Ranked candidates plus counts that make metadata filtering inspectable."""
+
+    candidate_count_before_filter: int
+    candidate_count_after_filter: int
+    ranked: list[RetrievedPassage]
 
 
 class BM25EvidenceRetriever:
@@ -31,8 +46,8 @@ class BM25EvidenceRetriever:
     def __init__(self, passages: list[Passage]) -> None:
         self.passages = passages
 
-    def retrieve(self, query: str, series: list[Series], releases: list[str], limit: int = 4) -> list[RetrievedPassage]:
-        """Return top matching passages after series and release filters are applied."""
+    def search(self, query: str, series: list[Series], releases: list[str], limit: int = 5) -> RetrievalResult:
+        """Return top matching passages after mandatory series and release filtering."""
         allowed_series = set(series)
         allowed_releases = set(releases)
         candidates = [
@@ -40,20 +55,24 @@ class BM25EvidenceRetriever:
             if passage.citation.release in allowed_releases and allowed_series.intersection(passage.series)
         ]
         if not candidates:
-            return []
+            return RetrievalResult(len(self.passages), 0, [])
         tokenized_candidates = [_tokenize(candidate.text) for candidate in candidates]
-        query_tokens = set(_tokenize(query))
-        scores = BM25Okapi(tokenized_candidates).get_scores(list(query_tokens))
+        matched_query_terms = set(_tokenize(query))
+        scores = BM25Okapi(tokenized_candidates).get_scores(list(matched_query_terms))
         ranked = sorted(
             (
                 RetrievedPassage(
                     passage=candidate,
-                    score=float(score),
-                    matched_terms=tuple(sorted(query_tokens.intersection(tokens))),
+                    bm25_score=float(score),
+                    matched_terms=tuple(sorted(matched_query_terms.intersection(tokens))),
                 )
                 for candidate, tokens, score in zip(candidates, tokenized_candidates, scores, strict=True)
             ),
-            key=lambda result: result.score,
+            key=lambda result: result.bm25_score,
             reverse=True,
         )
-        return ranked[:limit]
+        return RetrievalResult(len(self.passages), len(candidates), ranked[:limit])
+
+    def retrieve(self, query: str, series: list[Series], releases: list[str], limit: int = 5) -> list[RetrievedPassage]:
+        """Compatibility helper for callers that need only the ranked passages."""
+        return self.search(query, series, releases, limit).ranked
