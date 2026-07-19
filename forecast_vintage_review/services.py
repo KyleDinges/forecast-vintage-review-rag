@@ -87,7 +87,15 @@ def resolve_question_scope(question_request: QuestionRequest) -> ScopeResolution
     return ScopeResolution(
         status=QueryStatus.RESOLVED,
         message="Question resolved against the supported historical corpus.",
-        request=ReviewRequest(series=series, forecast_releases=releases, target_months=months, intent=intent, enhanced=question_request.enhanced, debug=question_request.debug),
+        request=ReviewRequest(
+            series=series,
+            forecast_releases=releases,
+            target_months=months,
+            intent=intent,
+            retrieval_text=question_request.question,
+            enhanced=question_request.enhanced,
+            debug=question_request.debug,
+        ),
     )
 
 
@@ -164,13 +172,14 @@ def retrieve_context(retriever: BM25EvidenceRetriever, request: ReviewRequest) -
 
 
 def build_retrieval_query(request: ReviewRequest) -> str:
-    """Translate stable series IDs into source vocabulary before lexical retrieval."""
+    """Preserve user wording while adding stable source vocabulary for lexical retrieval."""
     source_terms = {
         Series.WTI: "wti crude oil brent price inventory production",
         Series.HENRY_HUB: "henry hub natural gas price weather production",
         Series.REGULAR_GASOLINE: "regular retail gasoline price forecast",
     }
-    return f"{request.intent.value} forecast " + " ".join(source_terms[series] for series in request.series)
+    question_text = request.retrieval_text or f"{request.intent.value} forecast"
+    return question_text + " " + " ".join(source_terms[series] for series in request.series)
 
 
 def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings: Settings) -> tuple[list[RetrievedPassage], str | None]:
@@ -194,12 +203,13 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
         reranked = [
             RetrievedPassage(
                 passage=item.passage,
-                score=cosine(query_embedding, persisted[item.passage.citation.id]),
+                bm25_score=item.bm25_score,
                 matched_terms=item.matched_terms,
+                reranker_score=cosine(query_embedding, persisted[item.passage.citation.id]),
             )
             for item in candidates
         ]
-        return sorted(reranked, key=lambda item: item.score, reverse=True), None
+        return sorted(reranked, key=lambda item: item.reranker_score or 0, reverse=True), None
     except (OSError, KeyError, ValueError, TypeError, urllib.error.URLError) as exc:
         return candidates, f"Ollama reranking failed: {type(exc).__name__}."
 

@@ -1,65 +1,1318 @@
 {
   "corpus_version": "2024.1",
+  "chunking": {
+    "min_page": 3,
+    "max_page": 16,
+    "max_words": 280,
+    "overlap_words": 40
+  },
+  "sources": [
+    {
+      "release": "2024-01",
+      "file": "jan24.pdf",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "sha256": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "page_count": 52
+    },
+    {
+      "release": "2024-02",
+      "file": "feb24.pdf",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "sha256": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "page_count": 53
+    },
+    {
+      "release": "2024-03",
+      "file": "mar24.pdf",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "sha256": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "page_count": 52
+    },
+    {
+      "release": "2024-04",
+      "file": "apr24.pdf",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "sha256": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "page_count": 53
+    },
+    {
+      "release": "2024-05",
+      "file": "may24.pdf",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "sha256": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "page_count": 53
+    },
+    {
+      "release": "2024-06",
+      "file": "jun24.pdf",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "sha256": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "page_count": 59
+    }
+  ],
   "passages": [
     {
-      "id": "steo-2024-01-p003-overview",
+      "id": "steo-2024-01-p003-c01",
       "release": "2024-01",
       "section": "Overview",
       "page": 3,
-      "series": ["henry_hub", "regular_gasoline", "wti"],
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
       "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
       "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
-      "text": "The January 2024 STEO overview reported a 2024 retail gasoline price of $3.36 per gallon and a Henry Hub natural gas price of $2.66 per million British thermal units. This edition was the first to include forecasts for 2025."
+      "text": "January 2024 Overview U.S. energy market indicators 2023 2024 2025 Brent crude oil spot price (dollars per barrel) $82 $82 $79 Retail gasoline price (dollars per gallon) $3.52 $3.36 $3.24 U.S. crude oil production (million barrels per day) 12.92 13.21 13.44 Natural gas price at Henry Hub (dollars per million British thermal units) $2.54 $2.66 $2.95 U.S. liquefied natural gas gross exports (billion cubic feet per day) 11.8 12.4 14.4 Shares of U.S. electricity generation Natural gas 42% 42% 41% Coal 17% 15% 13% Renewables 22% 24% 26% Nuclear 19% 19% 19% U.S. GDP (percentage change) 2.4% 1.6% 1.3% U.S. CO2 emissions (billion metric tons) 4.78 4.77 4.70 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, January 2024 This edition of our Short-Term Energy Outlook (STEO) is the first to include forecasts for 2025. Electricity generation. We expect solar power to be the leading source of growth in electricity generation in both 2024 and 2025 as 36 gigawatts (GW) and 43 GW of new solar capacity come on line, respectively. The new capacity will boost the solar share of total generation to 6% in 2024 and 7% in 2025, up from 4% in 2023. We forecast that overall U.S. electricity generation will grow by 3% in 2024 and be unchanged in 2025. Driven by our forecast of rising generation from solar and to a lesser extent wind, we expect that electricity generation from coal will decline by 9% in 2024 and by 10% in 2025, due to a combination of higher costs compared with renewables and another 12 GW of coal-fired capacity retiring over the next two years."
     },
     {
-      "id": "steo-2024-01-p004-crude",
+      "id": "steo-2024-01-p003-c02",
       "release": "2024-01",
-      "section": "Crude oil prices",
-      "page": 4,
-      "series": ["wti"],
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
       "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
       "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
-      "text": "EIA forecast the Brent crude oil price would average $82 per barrel in 2024 and cited production growth, demand growth, inventories, and Middle East supply-disruption risk as forecast context."
+      "text": "expect that electricity generation from coal will decline by 9% in 2024 and by 10% in 2025, due to a combination of higher costs compared with renewables and another 12 GW of coal-fired capacity retiring over the next two years. We expect that electricity generation from natural gas will be unchanged in 2024 and 2025 compared with 2023. U.S. crude oil production. Our forecast of crude oil production in the United States reaches 13.2 million barrels per day (b/d) in 2024 and more than 13.4 million b/d in 2025, both of which would be new records. Production growth continues over the next two years driven by increases in well efficiency. However, growth slows because of fewer active drilling rigs. Global liquid fuels consumption. We expect growth in global liquid fuels consumption will be lower over the next two years: forecast consumption grows by 1.4 million b/d (1.4%), in 2024 and by 1.2 million Short-Term Energy Outlook"
     },
     {
-      "id": "steo-2024-02-p003-gas-production",
+      "id": "steo-2024-01-p004-c01",
+      "release": "2024-01",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 b/d (1.2%) in 2025. Although growth in 2024 and 2025 is less than the 1.9 million b/d growth in 2023, it is largely consistent with the 1.2% average annual growth in global liquid fuels consumption over the 20 years from 2004\u20132023. We attribute the reduction in growth to slowing oil demand growth in China due to stalling GDP growth, increasing vehicle fleet efficiency, and an end to pandemic recovery-related growth in 2023. Despite lower oil demand growth, global consumption of liquid fuels still reaches a new record of over 103.5 million b/d in 2025. Global liquid fuels production. We forecast that global liquid fuels production growth also slows. Production rises by 0.6 million b/d in 2024, down from 1.7 million b/d of growth in 2023, as OPEC+ continues its policy of production restraint and U.S. tight oil production growth decelerates. In 2025, we forecast global liquid fuels production will rise by 1.6 million b/d, about 50% of which is rising OPEC+ crude oil production. Crude oil prices. We forecast that the Brent crude oil price will average $82 per barrel (b) in 2024, about the same as in 2023, and then fall to $79/b in 2025, when we expect production growth will slightly outpace demand growth, allowing inventories to build modestly and place some downward pressure on crude oil prices. Recent developments in the Middle East increase the risk for supply disruptions over the forecast, which could result in higher and more volatile prices we currently forecast. One of this month\u2019s Between the Lines articles takes a closer look at our 2024 and 2025 Brent crude oil price forecast. U.S. gasoline prices. The U.S."
+    },
+    {
+      "id": "steo-2024-01-p004-c02",
+      "release": "2024-01",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "forecast, which could result in higher and more volatile prices we currently forecast. One of this month\u2019s Between the Lines articles takes a closer look at our 2024 and 2025 Brent crude oil price forecast. U.S. gasoline prices. The U.S. average retail gasoline price declines in our forecast as gasoline inventories increase and gasoline crack spreads fall. We expect U.S. gasoline prices to average around $3.40 per gallon (gal) in 2024 and $3.20/gal in 2025, compared with an average of more than $3.50/gal in 2023. Natural gas production. U.S. production of dry natural gas in our forecast grows between 1% and 2%, or about 1.5 billion cubic feet per day (Bcf/d) in 2024 and 1.3 Bcf/d in 2025, down from growth of 4.0 Bcf/d in 2023. The slowing growth reflects a drop in natural gas production associated with oil drilling in the Permian Basin. U.S. dry natural gas production of 105 Bcf/d in 2024 and 106 Bcf/d in 2025 would both be records. Natural gas prices. We expect the spot price of natural gas to average $2.70 per million British thermal units (MMBtu) in 2024 and rise to an average of about $3.00/MMBtu in 2025, up from an average of $2.54/MMBtu in 2023. Prices increase because of slowing growth in natural gas production and increasing U.S. liquefied natural gas exports, particularly in 2025 following the addition of new export capacity in late 2024. However, we expect upward price pressures will be limited by relatively flat consumption of natural gas in the electric power sector and persistently high inventories. Coal production. Faced with continuing declines in coal consumption in the electric power sector, we expect U.S."
+    },
+    {
+      "id": "steo-2024-01-p004-c03",
+      "release": "2024-01",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "expect upward price pressures will be limited by relatively flat consumption of natural gas in the electric power sector and persistently high inventories. Coal production. Faced with continuing declines in coal consumption in the electric power sector, we expect U.S. coal production will decline by more than 90 million short tons (MMst) to less than 490 MMst in 2024 and then fall below 430 MMst in 2025, the least coal produced in the United States since the early 1960s."
+    },
+    {
+      "id": "steo-2024-01-p005-c01",
+      "release": "2024-01",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 Global Oil Markets Global oil prices and inventories The Brent crude oil spot price averaged $78 per barrel (b) in December, a decrease of $5/b compared with November. Despite the latest round of OPEC+ production cuts announced on November 30, prices fell based on ongoing concerns about global oil demand growth and on rising global oil inventories, which we estimate increased by 0.8 million barrels per day (b/d) in the fourth quarter of 2023 (4Q23). We expect that OPEC+ production cuts will lead to global oil inventory withdrawals of 0.8 million b/d on average in 1Q24. After a period of relative balance from 2Q24 through 1Q25, we expect global oil inventories will build over the final three quarter of 2024 as slowing demand growth once again is outpaced by rising supply growth. We expect that falling global oil inventories in 1Q24 will push Brent prices to an average of $85/b in March. Relatively balanced markets for the rest of 2024 with some inventory builds in 2025 put slight downward pressure on crude oil prices through the remainder of our forecast. As a result, the average Brent crude oil price falls to $81/b in December 2024 and falls below $80/b in 2H25. However, several key uncertainties that could affect future prices remain. Heightened tensions around the critical Red Sea shipping channel and other developments in the Middle East have added upward price pressure since early December and have the potential to disrupt global oil trade flows and drive up global oil prices further should they escalate or persist."
+    },
+    {
+      "id": "steo-2024-01-p005-c02",
+      "release": "2024-01",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "Sea shipping channel and other developments in the Middle East have added upward price pressure since early December and have the potential to disrupt global oil trade flows and drive up global oil prices further should they escalate or persist. Global oil production and consumption Global liquid fuels production increases by 0.6 million b/d in 2024, down from an increase of 1.7 million b/d in 2023. Global liquid fuels production growth in our forecast slows in 2024 because of both OPEC+ production cuts and slowing non-OPEC growth. OPEC+ crude oil production declines by 0.6 million b/d in"
+    },
+    {
+      "id": "steo-2024-01-p006-c01",
+      "release": "2024-01",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 our forecast for 2024, which is offset by 1.2 million b/d of production growth outside of the group. Growth is lower in 2024 compared with 2023 in large part because of slowing supply growth from the United States, Canada, and Brazil. Supply growth in Guyana accelerates this year in our forecast. For 2025, global liquid fuels production increases by 1.6 million b/d in our forecast. The existing OPEC+ production targets announced at the June 2023 meeting expire at the end of 2024, which we expect will contribute to OPEC+ increasing crude oil production by 0.7 million b/d in 2025. However, we expect some voluntary production cuts from Saudia Arabia and other OPEC+ countries will continue into 2025 in an effort to offset forecast production growth from outside the group of 0.9 million b/d in 2025. Our forecast of global liquid fuels consumption increases by 1.4 million b/d in 2024 and 1.2 million b/d in 2025. Most of our forecast liquid fuels demand growth is in non-OECD Asia, led by China and India. We expect China\u2019s liquid fuels consumption will rise by 0.3 million b/d in 2024 and by 0.2 million b/d in 2025, slowing from the 0.8 million b/d of estimated growth in 2023, as GDP growth slows from post- pandemic levels and vehicle fleet efficiency continues to improve. India\u2019s liquid fuels consumption in our forecast increases by an average of 0.3 million b/d in both 2024 and 2025, the same as in 2023. In OECD countries, liquid fuels consumption growth is mostly flat in 2024 and 2025."
+    },
+    {
+      "id": "steo-2024-01-p006-c02",
+      "release": "2024-01",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "improve. India\u2019s liquid fuels consumption in our forecast increases by an average of 0.3 million b/d in both 2024 and 2025, the same as in 2023. In OECD countries, liquid fuels consumption growth is mostly flat in 2024 and 2025. Because our expectations around global oil balances and global oil prices are highly dependent on liquid fuels consumption growth from non-OECD countries, global oil prices will be materially affected should that consumption growth develop differently in 2024 and 2025. Petroleum Products U.S. crude oil production After U.S. crude oil production increased to a new record in 2023, we forecast U.S. crude oil production will grow more slowly in 2024 and 2025, still reaching new records in those years. U.S. crude oil production depends on rig activity and well-level productivity to offset natural declines from existing"
+    },
+    {
+      "id": "steo-2024-01-p007-c01",
+      "release": "2024-01",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 wells. Our West Texas Intermediate (WTI) price forecast falls gradually from a peak of $81 per barrel (b) in March 2024 to $74/b by December 2025. We expect that improved well productivity will increase U.S. crude oil production by 0.3 million b/d in 2024 and 0.2 million b/d in 2025. The resultant production would establish new records in both years. U.S. Lower 48 (L48), onshore and offshore state, which excludes Alaska and the Federal Offshore, crude oil production growth is mostly limited to the Permian region of western Texas and eastern New Mexico. One of the main uncertainties in our forecast involves U.S. producer investment. Since 2021, producers have prioritized debt reduction, dividend increases, and corporate acquisitions over capital expenditures. Producers increased capital expenditures in 2023, however, and further increases would suggest more active rigs than in our forecast. Offshore Federal Gulf of Mexico (GOM) production will grow slightly in both years as some new projects come on line. GOM production is less price sensitive than L48 production and will grow because project investments made before the pandemic will begin producing over the next two years. Overall, we expect U.S. crude oil production will average 13.2 million b/d in 2024 and 13.4 million b/d in 2025. U.S. retail fuel prices We forecast U.S. retail gasoline prices will average around $3.40 per gallon (gal) in 2024 and fall to around $3.20/gal in 2025, down from $3.52/gal in 2023 and $3.97/gal in 2022. Lower crude oil prices in 2023 compared with 2022 were the primary driver of lower gasoline and diesel prices, accounting for an average decrease of $0.44/gal."
+    },
+    {
+      "id": "steo-2024-01-p007-c02",
+      "release": "2024-01",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "to around $3.20/gal in 2025, down from $3.52/gal in 2023 and $3.97/gal in 2022. Lower crude oil prices in 2023 compared with 2022 were the primary driver of lower gasoline and diesel prices, accounting for an average decrease of $0.44/gal. However, lower gasoline prices in 2024 will instead be primarily driven by falling gasoline crack spreads. Gasoline crack spreads over the past few years have been near record highs, but we expect them to weaken over the next two years. We assume gasoline crack spreads will narrow as global refinery capacity additions lead to overall higher supply of gasoline in global markets."
+    },
+    {
+      "id": "steo-2024-01-p008-c01",
+      "release": "2024-01",
+      "section": "Natural Gas",
+      "page": 8,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 We forecast U.S. retail diesel prices will average more than $3.90/gal in 2024 and fall closer to $3.80/gal in 2025, down from $4.21/gal in 2023. We estimate consumption of diesel fuel will be largely flat over the next two years. However, we expect increased refinery production of diesel and growing renewable diesel production will increase distillate inventories for most of this year compared with 2023. As with gasoline, we also assume that more global refinery capacity will increase supply in global diesel markets this year, helping to put downward pressure on diesel crack spreads. Natural Gas Natural gas prices In our forecast, the annual average U.S. benchmark Henry Hub spot price remains under $3.00 per million British thermal units (MMBtu) in 2024 and 2025, although it increases from 2023. Record natural gas production and storage inventories that remain above the 2019\u20132023 average mean that natural gas prices in our forecast are less than half the relatively high annual average price in 2022. The Henry Hub spot price in our forecast averages between $2.60/MMBtu and $2.70/MMBtu in 2024, an increase of about 10 cents/MMBtu from 2023. In 2025, we expect the Henry Hub price to increase again to average more than $2.90/MMBtu, as liquefied natural gas (LNG) exports increase."
+    },
+    {
+      "id": "steo-2024-01-p009-c01",
+      "release": "2024-01",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 Natural gas supply and demand We forecast supply of natural gas, including both production and imports, to increase by more than 1 billion cubic feet per day (Bcf/d) in 2024, while demand for natural gas, including domestic consumption and exports, rises by almost 2 Bcf/d. Demand growth in our forecast is mostly the result of growth in exports. We estimate that the United States began 2024 with 14% more natural gas in storage than the previous five-year average. Although we expect demand growth to outpace supply growth by 0.7 Bcf/d this year and reduce the surplus to the five-year average to 8% by the end of the year, we forecast that inventories will remain high enough to limit significant upward pressure on prices. The modest natural gas supply growth in our 2024 forecast is driven by a 1.5 Bcf/d increase in production, offset slightly by a 0.4 Bcf/d decrease in imports. We forecast consumption in the residential and commercial sectors to increase in 2024 because we expect colder weather than in 2023, which started and ended with warmer-than-average temperatures. We also forecast a slight consumption increase in the electric power sector this year. Rising consumption in these sectors is offset by decreases in the industrial sector. We expect exports of natural gas, both by pipeline and as LNG, will increase in 2024."
+    },
+    {
+      "id": "steo-2024-01-p010-c01",
+      "release": "2024-01",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 In 2025, we forecast growth in U.S. natural gas demand to exceed growth in supply by 1.0 Bcf/d. Although we expect more potential for upward price pressure in 2025 compared with 2024, we expect more natural gas in storage than the previous five-year average, limiting the upward pressure on prices. Similar to 2024, supply growth of about 1% in 2025 is driven by an increase in dry natural gas production of 1.3 Bcf/d to a record 106.4 Bcf/d. We forecast demand for natural gas will grow in 2025 by 2.4 Bcf/d, driven mostly by growth in LNG exports as new LNG export capacity continues to ramp up. LNG exports grow by 2.1 Bcf/d in 2025 to average 14.4 Bcf/d. Natural gas consumption in the residential, commercial, industrial, and electric power sectors is similar to that in 2024. Although we expect annual average Henry Hub prices to remain below $3/MMBtu, the potential for prices to rise significantly exists. Weather and expected shifts in the mix of sources used to generate electricity create uncertainty in our forecast. Monthly consumption in the residential and commercial sectors, which consume the largest share of natural gas in the winter for space heating, can vary greatly depending on prevailing temperatures. Similarly, the electric power sector consumes the largest share of natural gas during the summer to meet air-conditioning demand. Temperatures that are greatly above normal, like those experienced on the West Coast during late summer 2022, can increase electricity demand and natural gas consumption beyond our forecast. In addition, growth in use of renewable energy and the slowing deployment of natural gas generating capacity will affect natural gas used to generate electricity."
+    },
+    {
+      "id": "steo-2024-01-p010-c02",
+      "release": "2024-01",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "during late summer 2022, can increase electricity demand and natural gas consumption beyond our forecast. In addition, growth in use of renewable energy and the slowing deployment of natural gas generating capacity will affect natural gas used to generate electricity. We expect to see some of the effects of the changes in generation capacity in the second half of 2024."
+    },
+    {
+      "id": "steo-2024-01-p012-c01",
+      "release": "2024-01",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 12,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 When the resources are available, solar and wind plants are almost always called on to generate electricity because they do not incur fuel costs like coal and natural gas. Increased renewable generation in the forecast will mostly affect coal-fired generation, which we expect will fall by 9% in 2024 and 10% in 2025. We expect that increased renewables generation will limit growth in natural gas generation, although natural gas generators will be used to help balance the variable nature of solar and wind generation. In our forecast annual natural gas generation totals about 1,700 billion kWh in both 2024 and 2025, up slightly from last year. We forecast that nuclear generation will grow 2% in 2024 to 792 billion kWh, as new reactors at the Vogtle plant in Georgia become operational, and then grow by a further 1% in 2025. Wholesale power prices Prices for electricity in U.S. wholesale markets are determined by numerous factors, but the price of natural gas is the most important driver because it is the largest source of power generation and is often the marginal fuel dispatched for power generation. We expect the cost of natural gas for U.S. electricity generation to remain close to $3.00 per million British thermal units (MMBtu) through 2025, which should keep average wholesale power prices in most regions less than or close to prices last year. New York and New England are the only regions in which we forecast a notable increase in wholesale power prices for 2024. Some regions, such as New England and Texas, could see possible temporary price spikes under constrained market conditions."
+    },
+    {
+      "id": "steo-2024-01-p013-c01",
+      "release": "2024-01",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 13,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 Coal markets We expect U.S. coal production to drop by 16% in 2024 to 489 million short tons (MMst) and then decline a further 12% in 2025 to 429 MMst. The decrease in production is driven primarily by our forecast of an 8% decline in U.S. coal consumption in each year of the forecast. We expect the cost of coal for U.S. electric power generation to decline to $2.40/MMBtu by December 2025 from $2.53/MMBtu in January 2024. Although cheaper on an energy basis than natural gas for most of the months leading up to December 2025, coal is more expensive when accounting for the greater thermal efficiency of natural gas. For example, new, efficient combined-cycle gas turbine (CCGT) plants currently entering service use about 65% of the primary energy input of a coal-fired plant to provide the same generation."
+    },
+    {
+      "id": "steo-2024-01-p015-c01",
+      "release": "2024-01",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 15,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jan24.pdf",
+      "source_checksum": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+      "text": "January 2024 U.S. employment continues to climb with non-farm payroll employment increasing by 216,000 in December, a number released after we completed modeling for this STEO. Our forecast assumes the unemployment rate will average 4.0% this year before rising to 4.3% in 2025. Emissions Total U.S. energy-related carbon dioxide (CO2) emissions remain unchanged in 2024 in our forecast, before declining by 1.6% in 2025. In 2024, unchanged overall emissions result from a forecast 40 million metric tons (MMmt) (6%) decline in coal emissions, offset by a nearly 30 MMmt (2%) increase in emissions from natural gas and about a 10 MMmt (1%) increase in emissions from petroleum. Natural gas CO2 emissions increase in 2024 as natural gas consumption increases in the residential and commercial sector because of increased demand for space heating. In 2025, CO2 emissions for all fuels decline. Ongoing declines in coal-fired electricity generation reduce CO2 emissions from coal by 50 MMmt (7%). Natural gas emissions decline by almost 10 MMmt (1%) as natural gas-fired electricity generation is offset by generation from renewable sources. CO2 emissions from petroleum decrease because of growth in production and consumption of biodiesel and renewable diesel, which act as substitutes for conventional diesel. Following international reporting conventions, we do not report emissions from biofuels such as biodiesel and renewable diesel in our total energy- related CO2. As a result, petroleum emissions decrease in 2025."
+    },
+    {
+      "id": "steo-2024-02-p003-c01",
       "release": "2024-02",
       "section": "Overview",
       "page": 3,
-      "series": ["henry_hub"],
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
       "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
       "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
-      "text": "EIA estimated that mid-January cold-weather disruptions lowered U.S. dry natural gas production and forecast production would increase in February and reach 105 billion cubic feet per day by March."
+      "text": "February 2024 Overview U.S. energy market indicators 2023 2024 2025 Brent crude oil spot price (dollars per barrel) $82 $82 $79 Retail gasoline price (dollars per gallon) $3.52 $3.31 $3.31 U.S. crude oil production (million barrels per day) 12.93 13.10 13.49 Natural gas price at Henry Hub (dollars per million British thermal units) $2.54 $2.65 $2.94 U.S. liquefied natural gas gross exports (billion cubic feet per day) 11.8 12.1 14.4 Shares of U.S. electricity generation Natural gas 42% 42% 41% Coal 17% 15% 14% Renewables 22% 24% 26% Nuclear 19% 19% 19% U.S. GDP (percentage change) 2.4% 1.8% 1.6% U.S. CO2 emissions (billion metric tons) 4.78 4.79 4.72 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, February 2024 \u2022 Natural gas production. Because of disruptions in mid-January related to cold weather across the central United States, we estimate that U.S. dry natural gas production fell from a monthly record of 106 billion cubic feet per day (Bcf/d) in December to 102 Bcf/d in January. The January average was 3 Bcf/d lower than we had forecast in last month\u2019s STEO. We forecast that U.S. natural gas production will increase in February and reach 105 Bcf/d by March as the weather-related disruptions subside and will stay close to that level for the rest of the year. Dry natural gas production averages 104 Bcf/d for all of 2024 in our forecast, almost 1 Bcf/d less than we forecast in last month\u2019s STEO. We expect production will increase in 2025 to average more than 106 Bcf/d. \u2022 Natural gas consumption."
     },
     {
-      "id": "steo-2024-02-p004-prices",
+      "id": "steo-2024-02-p003-c02",
       "release": "2024-02",
-      "section": "Natural gas and crude oil prices",
-      "page": 4,
-      "series": ["henry_hub", "wti"],
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "henry_hub"
+      ],
       "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
       "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
-      "text": "EIA forecast mild weather would keep the Henry Hub monthly average near $2.40 per MMBtu during February and March, while noting price volatility could return. It also described uncertainty around oil shipments and potential Middle East supply disruptions."
+      "text": "gas production averages 104 Bcf/d for all of 2024 in our forecast, almost 1 Bcf/d less than we forecast in last month\u2019s STEO. We expect production will increase in 2025 to average more than 106 Bcf/d. \u2022 Natural gas consumption. We estimate that more than 118 Bcf/d of natural gas was consumed in the United States in January, a new monthly record, driven by the electric power sector. Although our forecast assumes that the United States will see milder weather with 4% fewer heating degree days than is typical during February and March, we forecast that U.S. natural gas consumption will increase by 5% in the first quarter of 2024 (1Q24) compared with 1Q23, which was one of the warmest first quarters on record. \u2022 Natural gas storage. In January, increased natural gas consumption and reduced production resulted in a withdrawal of almost 920 Bcf from storage for the month, the third-most ever. However, because January began with 13% more natural gas in storage than average over the past five years, inventories remain above the five-year (2019\u20132023) average. We expect U.S. natural gas inventories in February and March will fall by less than the five-year average because of milder- Short-Term Energy Outlook"
     },
     {
-      "id": "steo-2024-03-p003-oil-revision",
-      "release": "2024-03",
-      "section": "Global oil markets",
-      "page": 3,
-      "series": ["wti"],
-      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
-      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
-      "text": "EIA said OPEC+ extending crude-oil production cuts reduced its forecast for global oil-production growth and contributed to projected inventory declines. The report raised its 2024 Brent spot-price forecast from $82 to $87 per barrel."
-    },
-    {
-      "id": "steo-2024-03-p004-notable-changes",
-      "release": "2024-03",
-      "section": "Notable forecast changes",
+      "id": "steo-2024-02-p004-c01",
+      "release": "2024-02",
+      "section": "Overview",
       "page": 4,
-      "series": ["regular_gasoline", "wti"],
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 than-normal weather. We forecast inventories will end this winter heating season (November\u2013 March) at about 1,910 Bcf, which would be 15% more than the five-year average. \u2022 Natural gas prices. The Henry Hub spot price averaged $3.18 per million British thermal units (MMBtu) in January. However, spot prices were volatile, rising sharply to $13.20/MMBtu on Friday January 12 in anticipation of severely cold weather for the coming weekend. After the weekend, prices quickly fell and continued to decrease until January 23, when the price hit the monthly low of $2.15/MMBtu. We forecast that mild weather for the remainder of 1Q24 will keep the average Henry Hub spot price near $2.40/MMBtu during February and March. But volatility could return if severely cold weather emerges, even for a short period. \u2022 Crude oil prices. The Brent crude oil spot price increased in January, averaging $80 per barrel (b) because of heightened uncertainty about global oil shipments as attacks to vessels in the Red Sea intensified. Although we expect crude oil prices will rise into the mid-$80/b range in the coming months, we expect downward price pressures will emerge in 2Q24 as global oil inventories generally increase through the rest of our forecast. However, ongoing risks of supply disruptions in the Middle East create the potential for crude oil prices to be higher than our forecast. \u2022 U.S. crude oil production. We estimate that U.S. crude oil production reached an all-time high in December of more than 13.3 million barrels per day (b/d). However, crude oil production fell to 12.6 million b/d in January because of shut-ins related to cold weather."
+    },
+    {
+      "id": "steo-2024-02-p004-c02",
+      "release": "2024-02",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "We estimate that U.S. crude oil production reached an all-time high in December of more than 13.3 million barrels per day (b/d). However, crude oil production fell to 12.6 million b/d in January because of shut-ins related to cold weather. We forecast production will return to almost 13.3 million b/d in February but then decrease slightly through the middle of 2024 and will not exceed the December 2023 record until February 2025. \u2022 Electricity generation. Generation from renewable sources will likely grow in every region of the United States in 2024, driven by our forecast of a 36-gigawatt increase in solar generating capacity. We forecast U.S. solar generation will rise by 43% in 2024 and wind generation will rise by 6%. However, we revised our forecast generation from renewable sources down slightly in 2025 from last month\u2019s STEO because of lower reported capacity additions from generators in recent months. That factor, along with slightly more total generation in 2025, increased our forecast of coal-fired electricity generation in 2025 in this month\u2019s outlook. Notable forecast changes Current forecast: February 6, 2024; previous forecast: January 9, 2024 2024 2025 U.S. coal-fired power generation (billion kilowatthours) 614 570 Previous forecast 609 548 Percentage change 0.9% 4.2% U.S. coal production (million short tons) 470 456 Previous forecast 489 429 Percentage change -4.0% 6.3% Data source: U.S. Energy Information Administration, Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-02-p005-c01",
+      "release": "2024-02",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 Global Oil Markets Global oil prices and inventories The Brent crude oil spot price averaged $80 per barrel (b) in January, an increase of $2/b from December, the first monthly increase in the crude oil price since September 2023. Prices rose primarily because of heightened uncertainty about global oil shipments as attacks to vessels around the critical Red Sea shipping channel intensified. The Red Sea is more critical to the flexibility of global oil trade than in years past following Russia\u2019s full-scale invasion of Ukraine. These attacks have increased both transit times and shipping costs for oil, limiting the flexibility of the oil market to adjust to any future supply disruptions. The attacks also add a risk premium to prices due to the potential that oil production in the Middle East could be shut in during the forecast period, although no oil production has been lost as of February 6. The impact of the Red Sea attacks on oil prices has been limited because of prolonged global oil inventory accumulation during 2022 and 2023 and the lack of disruptions to oil production. Our current assessment is that global oil inventories increased by 0.8 million barrels per day (b/d) on average from October 2023, the month before the Red Sea attacks began, through January 2024 and by an average of 0.7 million b/d for all of 2023. We expect that OPEC+ production cuts will lead to global oil inventory withdrawals during February and March, resulting in an average draw of 0.8 million b/d in 1Q24, which we expect will put upward pressure on oil prices in the coming months."
+    },
+    {
+      "id": "steo-2024-02-p005-c02",
+      "release": "2024-02",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "that OPEC+ production cuts will lead to global oil inventory withdrawals during February and March, resulting in an average draw of 0.8 million b/d in 1Q24, which we expect will put upward pressure on oil prices in the coming months. After a period of relatively balanced markets during the rest of 2024, we forecast the market will gradually return to moderate inventory builds in 2025 as slowing growth in oil demand is again outpaced by increasing oil production growth. We forecast that global oil inventories will increase by an average of 0.1 million b/d in the final three quarters of 2024 and by an average of almost 0.5 million b/d in 2025."
+    },
+    {
+      "id": "steo-2024-02-p006-c01",
+      "release": "2024-02",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 We expect that the falling inventories in 1Q24 will increase oil prices into the mid-$80/b range, before slight downward price pressures emerge through the remainder of our forecast. We forecast the Brent crude oil price will average $81/b in December 2024 and fall to $78/b by December 2025. Global oil production and consumption We expect that global production of liquid fuels will increase by 0.6 million b/d in 2024, slowing from the increase of almost 1.8 million b/d in 2023. In our forecast, global growth in liquid fuels production is led by non-OPEC supply, which increases by almost 0.8 million b/d, offsetting an OPEC production decline of 0.2 million b/d. Global liquids fuel production increases by almost 1.9 million b/d in 2025 in our forecast. The expiration of existing OPEC+ production targets at the end of 2024 contributes to our forecast that OPEC will increase crude oil production by 0.7 million next year. However, we expect the increase will be limited because Saudi Arabia and other OPEC+ countries will maintain some level of cuts in an attempt to balance markets. Our forecast for non-OPEC production growth averages 1.2 million b/d in 2025, led by the United States, Canada, Brazil, and Guyana. We forecast that global consumption of liquid fuels will increase by 1.4 million b/d in 2024 and 1.3 million b/d in 2025. Most of the expected liquid fuels demand growth is in non-OECD Asia, led by China and India, which we expect will increase consumption by a combined 0.6 million b/d in 2024 and 0.5 million b/d in 2025. In OECD countries, liquid fuels consumption stays relatively flat in 2024 and 2025. Petroleum Products U.S."
+    },
+    {
+      "id": "steo-2024-02-p007-c01",
+      "release": "2024-02",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 The combined effects of increased consumption from cold weather and record exports increased spot prices by more than we had previously forecast. In the October 2023 STEO, we forecast the Mont Belvieu, Texas, propane spot price would average 75 cents per gallon (gal) in January. The actual price averaged 78 cents/gal. We expect that lower inventories this year will keep propane prices higher than in 2023 for the rest of the year. The Mont Belvieu spot price in our forecast averages close to 80 cents/gal from 2Q24 through 4Q24, up from less than 70 cents/gal during that period last year. U.S. refinery capacity We are reducing our U.S. crude oil refining capacity forecast by 120,000 b/d beginning in March 2024, following reports that Phillips 66 will permanently stop processing crude oil in February at its Rodeo facility near San Francisco, California. Phillips 66 plans to fully convert the facility to renewable fuels production. We originally forecast the conversion would be finalized at the end of 2024. According to Phillips 66, the refinery produced around 60,000 b/d of distillate fuel and around 65,000 b/d of motor gasoline before the conversion. After conversion, the plant will produce around 50,000 b/d of renewable diesel, almost replacing the lost petroleum diesel the refinery produced. The Rodeo refinery is of average size compared with others in California and currently runs a combination of domestically produced crude oils and imported crude oil, mostly from Saudi Arabia and Canada. We expect U.S. renewable diesel production to increase because of the Phillips 66 Rodeo conversion and other scheduled capacity expansions in the next two years. We forecast U.S."
+    },
+    {
+      "id": "steo-2024-02-p007-c02",
+      "release": "2024-02",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "crude oils and imported crude oil, mostly from Saudi Arabia and Canada. We expect U.S. renewable diesel production to increase because of the Phillips 66 Rodeo conversion and other scheduled capacity expansions in the next two years. We forecast U.S. renewable diesel production will average 230,000 b/d in 2024 and 290,000 b/d in 2025, both about 30% annual increases."
+    },
+    {
+      "id": "steo-2024-02-p008-c01",
+      "release": "2024-02",
+      "section": "Natural Gas",
+      "page": 8,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 Natural Gas Natural gas consumption We estimate that 118 billion cubic feet per day (Bcf/d) of natural gas was consumed in the United States in January, the most in any month on record. Residential and commercial natural gas consumption in January averaged an estimated 46 Bcf/d, 4 Bcf/d more than January 2023. A mass of cold air covering much of the United States for several days in mid-January increased space heating demand across the country. According to data from S&P Global Commodity Insights, the cold weather led to record-high daily natural gas consumption on January 16. In addition, natural gas consumed for electricity generation increased by 5 Bcf/d in January compared with a year earlier, establishing a new January record of almost 37 Bcf/d. Despite the cold snap that briefly increased natural gas prices, the Henry Hub spot price stayed below $3 per million British thermal units (MMBtu) for most of January, which increased use of natural gas for electricity generation. We forecast consumption of natural gas in the U.S. residential and commercial sectors will increase slightly in 2024, averaging 22 Bcf/d for the year. Residential and commercial sector natural gas consumption is highest in winter months due to increased space heating demand. In February and March 2024, we forecast less natural gas consumption than average as a result of milder weather represented by 4% fewer heating degree days (HDDs) than the prior 10-year (2014\u2013 2023) average for those two months. However, winter storms could significantly affect consumption."
+    },
+    {
+      "id": "steo-2024-02-p008-c02",
+      "release": "2024-02",
+      "section": "Natural Gas",
+      "page": 8,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "we forecast less natural gas consumption than average as a result of milder weather represented by 4% fewer heating degree days (HDDs) than the prior 10-year (2014\u2013 2023) average for those two months. However, winter storms could significantly affect consumption. In addition, natural gas exports are likely to decrease in February compared with January due to a partial outage at the Freeport LNG facility that began toward the end of January and that Freeport expects will last about a month."
+    },
+    {
+      "id": "steo-2024-02-p009-c01",
+      "release": "2024-02",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 Natural gas storage We forecast U.S. natural gas inventories will decrease to 1,910 billion cubic feet (Bcf) by the end of this winter heating season (November\u2013March), which would still be 15% above the previous five-year average. According to our Weekly Natural Gas Storage Report, the third-largest U.S. storage withdrawal on record occurred during the week ending January 19 as a result of cold weather that increased natural gas demand across the country at the same time as a drop in natural gas production. Although the large weekly withdrawal reduced the natural gas storage surplus to the five-year (2019\u20132023) average, we estimate that inventories still ended January 7% above the five-year average. We forecast that mild weather during February and March will reduce natural gas consumption and increase natural gas production and that storage inventories will remain above the five-year average at the end of the winter heating season."
+    },
+    {
+      "id": "steo-2024-02-p010-c01",
+      "release": "2024-02",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 Electricity, Coal, and Renewables Electricity generation The mix of energy sources used for generating electricity in the United States is evolving, with a steady shift to renewable energy resources and away from fossil fuels. We expect that solar power will account for the most growth in electricity generation in 2024, driven by a 36-gigawatt increase in solar generating capacity. In our forecast, the U.S. electric power sector generates 43% more electricity from solar in 2024 than in 2023, an increase of 70 billion kilowatthours (BkWh). We forecast U.S. wind generation will grow by 6% (26 BkWh), following a slight drop in 2023 due to lower average wind speeds, mostly in the Midwest. U.S. hydropower generation grows by 7% in 2024 (17 BkWh) in our forecast due to slightly higher water supply levels, particularly in the Northwest, compared to last year. The strong growth in renewable generation in 2024 results in slower growth or declines in electricity generation from fossil fuel sources in our forecast. We expect U.S. natural gas generation will grow by 2% (37 BkWh) this year, compared with growth of 7% (109 BkWh) in 2023. Generation from coal-fired power plants is likely to continue falling, with a forecast decline of 8% (52 BkWh) in 2024."
+    },
+    {
+      "id": "steo-2024-02-p011-c01",
+      "release": "2024-02",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 11,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 Generation from renewable sources will likely grow in every region of the United States as a result of new generating capacity scheduled to come on line this year. We expect solar and wind power will grow the most in the portion of Texas that is part of the electric grid managed by the Electric Reliability Council of Texas (ERCOT). Forecast solar generation in ERCOT grows by 90% in 2024 (24 BkWh) and wind generation by 8% (9 BkWh). We expect U.S. coal generation to continue to decline as generation from natural gas remains competitive, some coal plants retire, and more renewable energy sources come online. In 2024, we forecast coal generation in ERCOT to fall 23% (14 BkWh) as solar generation increases. Forecast natural gas generation falls in ERCOT by 4% (7 BkWh) this year with more renewable energy generation. Coal generation also falls by 22 BkWh in the Midwest in 2024, the largest coal decline among the regions, and by 9 BkWh in the Southeast. Decreased coal generation in the Midwest is offset by an increase of 24 BkWh in generation from natural gas-fired power plants taking advantage of continued low fuel costs. We expect nuclear generation in the Southeast region to rise by 9 BkWh this year as the new Unit 3 reactor opened at the Vogtle power plant in the second half of 2023. Our forecast current assumed that Unit 4 would come online at the end of 1Q24. However, recent reports indicate that it will likely begin operations in 2Q24. Coal markets U.S."
+    },
+    {
+      "id": "steo-2024-02-p014-c01",
+      "release": "2024-02",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 14,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "February 2024 Inflation, measured as the year-over-year growth rate of the Consumer Price Index (CPI), declined from a peak of 9.0% in June 2022 to 3.3% in December 2023. Our forecast assumes that CPI inflation will continue to decline, falling to 2.0% by the fourth quarter of 2024 (4Q24). Our forecast assumes the unemployment rate will remain flat at just below 4.0% through 4Q25. Higher-than-anticipated inflation or deterioration in the labor market could affect the outlook for interest rates and energy consumption and are a source of uncertainty in our forecast. Emissions Total U.S. energy-related carbon dioxide (CO2) emissions in our forecast remain unchanged in 2024, with decreasing CO2 emissions from coal offsetting increased CO2 emissions from natural gas. Coal-related CO2 emissions decline by 5% in 2024 because of decreasing coal-fired electricity generation. Natural gas- related CO2 emissions in our forecast increase by 2%, mostly from increased consumption in the residential and commercial sectors. Between 2024 and 2025, we forecast CO2 emissions decrease by 1% as both natural gas and coal-fired generation decline as result of the addition of electricity generating capacity from renewable sources. Along with the addition of renewable generating capacity, weather is one of the primary drivers influencing energy-related CO2 emissions in our forecast for 2024 and 2025. This factor is particularly true for the residential and commercial sectors, where weather changes space heating and cooling demand in buildings. Demand for space heating in our forecast, and consequently natural gas-related CO2 emissions, increase in 2024 as a result of relatively colder forecast temperatures, indicated by an 7% increase in HDDs."
+    },
+    {
+      "id": "steo-2024-02-p014-c02",
+      "release": "2024-02",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 14,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "weather changes space heating and cooling demand in buildings. Demand for space heating in our forecast, and consequently natural gas-related CO2 emissions, increase in 2024 as a result of relatively colder forecast temperatures, indicated by an 7% increase in HDDs. Natural gas emissions decrease in 2025 as milder weather, indicated by 2% fewer HDDs, decreases demand for space heating."
+    },
+    {
+      "id": "steo-2024-02-p016-c01",
+      "release": "2024-02",
+      "section": "Weather",
+      "page": 16,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/feb24.pdf",
+      "source_checksum": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+      "text": "www.eia.gov U.S. Energy Information Administration Independent Statistics & Analysis Short-Term Energy Outlook Chart Gallery February 6, 2024 0 20 40 60 80 100 120 140 160 2019 2020 2021 2022 2023 2024 2025 Note: Confidence interval derived from options market information for the five trading days ending February 1, 2024. Intervals not calculated for months with sparse trading in near-the- money options contracts. Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, February 2024, CME Group, Bloomberg, L.P., and Refinitiv an LSEG Business West Texas Intermediate (WTI) crude oil price and NYMEX confidence intervals dollars per barrel West Texas Intermediate (WTI) spot price 95% NYMEX futures price confidence interval upper bound STEO forecast NYMEX futures price 95% NYMEX futures price confidence interval lower bound forecast 80 85 90 95 100 105 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 2019 2020 2021 2022 2023 2024 2025 World liquid fuels production and consumption balance million barrels per day world production world consumption // 0 -2 0 2 4 6 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, February 2024 implied stock build implied stock draw forecast 80 85 90 95 100 105 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 2019 2020 2021 2022 2023 2024 2025 World liquid fuels production and consumption balance million barrels per day world production world consumption // 0 -2 0 2 4 6 Data source: U.S."
+    },
+    {
+      "id": "steo-2024-03-p003-c01",
+      "release": "2024-03",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
       "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
       "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
-      "text": "The March 2024 notable forecast changes table compared the current and previous outlook, including higher 2024 and 2025 Brent spot-price forecasts and a higher 2024 retail gasoline-price forecast."
+      "text": "March 2024 Overview U.S. energy market indicators 2023 2024 2025 Brent crude oil spot price (dollars per barrel) $82 $87 $85 Retail gasoline price (dollars per gallon) $3.50 $3.50 $3.40 U.S. crude oil production (million barrels per day) 12.9 13.2 13.7 Natural gas price at Henry Hub (dollars per million British thermal units) $2.50 $2.30 $2.90 U.S. liquefied natural gas gross exports (billion cubic feet per day) 12 12 14 Shares of U.S. electricity generation Natural gas 42% 42% 41% Coal 17% 15% 14% Renewables 22% 24% 25% Nuclear 19% 19% 19% U.S. GDP (percentage change) 2.5% 2.6% 1.7% U.S. CO2 emissions (billion metric tons) 4.8 4.8 4.7 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, March 2024 \u2022 Global oil markets. As a result of OPEC+ extending crude oil production cuts, we have reduced our forecast for global oil production growth in 2024. The lower growth contributes to significant global oil inventory declines in our forecast for the second quarter of 2024 (2Q24). Because of falling inventories, we now expect the Brent crude oil spot price will average $88 per barrel (b) in 2Q24, up $4/b from our February STEO, and we expect the Brent price will average $87/b this year. \u2022 U.S. retail gasoline prices. We forecast the U.S. average retail gasoline price will average about $3.50 per gallon (gal) this year, almost 20 cents/gal higher on an annual average basis in 2024 compared with the February STEO, driven by higher crude oil prices. Although still lower than 2023 over the course of the year, we expect nominal gasoline prices from May through July will exceed prices for those same months in 2023. \u2022 Natural gas prices."
+    },
+    {
+      "id": "steo-2024-03-p003-c02",
+      "release": "2024-03",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "STEO, driven by higher crude oil prices. Although still lower than 2023 over the course of the year, we expect nominal gasoline prices from May through July will exceed prices for those same months in 2023. \u2022 Natural gas prices. We expect the Henry Hub spot price to remain below $2.00 per million British thermal units (MMBtu) in 2Q24 as the winter heating season ends with natural gas inventories 37% above the five-year average. The Henry Hub spot price averaged $1.72/MMBtu in February (30% lower than in our February STEO), a record low adjusted for inflation. Low prices were partially driven by reduced natural gas consumption in the residential and commercial sectors this winter (November\u2014March). \u2022 Natural gas production. We forecast that U.S. dry natural gas production will remain unchanged in March from February at just under 104 billion cubic feet per day (Bcf/d). We expect lower natural Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-03-p004-c01",
+      "release": "2024-03",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 gas prices to cause slight declines in natural gas production the remainder of the year, and we do not expect that natural gas production will return to its December 2023 record of 106 Bcf/d during the forecast period. Forecast U.S. dry natural gas production averages 103 Bcf/d in 2024, down slightly from 2023. Production increases to 104 Bcf/d in 2025, driven by expected growth in associated natural gas production in the Permian Basin and growth in LNG export demand. \u2022 Electricity generation. We expect utility-scale solar generation to provide 6% of U.S. electricity generation in 2024, up from 4% in 2023 and supported by a 36-gigawatt increase in solar generating capacity. By contrast, we expect coal to provide 15% of generation this year, down from 17% in 2023. \u2022 Macroeconomics. Following the release of the Bureau of Economic Analysis\u2019s end-of-2023 advance estimate of GDP and based on updates to the S&P Global macroeconomic model, we have raised our forecast of U.S. GDP growth from our February STEO to 2.6% in 2024 and 1.7% in 2025. Notable forecast changes Current forecast: March 12, 2024; previous forecast: February 6, 2024 2024 2025 Global oil inventory change (million barrels per day) -0.3 0.4 Previous forecast -0.1 0.5 Change -0.2 -0.1 Brent spot price (dollars per barrel) $87 $85 Previous forecast $82 $79 Percentage change 5.6% 6.7% Retail gasoline price (dollars per gallon) $3.50 $3.40 Previous forecast $3.30 $3.30 Percentage change 5.0% 4.1% Henry Hub spot price (dollars per million British thermal units) $2.30 $2.90 Previous forecast $2.70 $2.90 Percentage change -14.4% 0.0% Real gross domestic product (percentage) 2.6% 1.7% Previous forecast 1.8% 1.6% Percentage point change 0.8 0.2 Data source: U.S."
+    },
+    {
+      "id": "steo-2024-03-p004-c02",
+      "release": "2024-03",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "4.1% Henry Hub spot price (dollars per million British thermal units) $2.30 $2.90 Previous forecast $2.70 $2.90 Percentage change -14.4% 0.0% Real gross domestic product (percentage) 2.6% 1.7% Previous forecast 1.8% 1.6% Percentage point change 0.8 0.2 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-03-p005-c01",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 Global Oil Markets Global oil prices and inventories The Brent crude oil spot price averaged $83 per barrel (b) in February, an increase of $3/b from January. Prices rose in February in part due to continuing uncertainty and increased risk around the attacks targeting commercial ships transiting the Red Sea shipping channel, as well as an anticipated extension to voluntary OPEC+ production cuts, which were officially announced on March 4. The OPEC+ voluntary production cuts are an extension of the existing production cuts that were announced on November 30, 2023 and are now extended through the second quarter of 2024 (2Q24). The announcement also included an additional voluntary production cut from Russia. We expect that the extension of the OPEC+ production cuts will tighten global oil supplies in the near- term. The current OPEC+ agreement has two types of production cuts. The first cuts are officially stated production targets, and the second cuts are additional voluntary cuts pledged by some OPEC+ participants. Although our previous forecast had assumed that some of the OPEC+ members would maintain some voluntary cuts through 2Q24 in an effort to balance markets, this new announcement pledges the continuation of cuts for all of the members through the first half of 2024. Because some OPEC+ members are extending these voluntary production cuts and because Russia added new voluntary production cuts, we now expect oil markets to be much tighter in 2Q24 than we previously expected. We forecast global oil inventories will fall by 0.9 million barrels per day (b/d) in 2Q24; last month, we had expected inventories to remain relatively unchanged in 2Q24."
+    },
+    {
+      "id": "steo-2024-03-p005-c02",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "oil markets to be much tighter in 2Q24 than we previously expected. We forecast global oil inventories will fall by 0.9 million barrels per day (b/d) in 2Q24; last month, we had expected inventories to remain relatively unchanged in 2Q24. We expect that the tighter oil market balance during 2024 will keep the Brent price above current levels, averaging $88/b in 2Q24, $4/b higher than in last month\u2019s STEO. We expect it will remain relatively flat for the rest of the year before increasing inventories (when OPEC+ supply cuts are set to expire) start putting slight downward pressure on the price in 2025. We forecast that the Brent crude oil price will"
+    },
+    {
+      "id": "steo-2024-03-p006-c01",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 decrease from an average of $88/b in January 2025 to an average of $82/b in December 2025, averaging $87/b in 2024 and $85/b in 2025. Our forecast of global oil balances and their impact on our crude oil price forecast remain significantly uncertain. Although no oil production has been lost because of the attacks on commercial shipping traveling through the Red Sea, production could still be disrupted or some oil production in the Middle East could be shut in, which would likely cause oil prices to increase. It also remains to be seen how strictly the latest round of voluntary OPEC+ production cuts are adhered to, which has the potential to add additional oil supplies back on the market and lessen the expected tightness in near-term oil balances and the corresponding upward pressure on oil prices. In addition, we forecast global oil demand to grow by 1.4 million b/d in both 2024 and 2025. Higher or lower demand growth would affect global inventory levels and oil prices. Global oil production Following the incorporation of the new OPEC+ voluntary production cuts, we now expect that global liquid fuels production will increase by 0.4 million b/d in 2024, down from growth of 0.6 million b/d in last month\u2019s STEO and down from an increase of 1.8 million b/d in 2023. Although OPEC+ production cuts limit overall growth in 2024, production outside of OPEC+ grows by 1.5 million b/d, driven primarily by four countries in the Americas\u2014the United States, Guyana, Brazil, and Canada. This growth counteracts the decline in crude oil product subject to the OPEC+ agreement, which falls by 1.1 million b/d in 2024."
+    },
+    {
+      "id": "steo-2024-03-p006-c02",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "by 1.5 million b/d, driven primarily by four countries in the Americas\u2014the United States, Guyana, Brazil, and Canada. This growth counteracts the decline in crude oil product subject to the OPEC+ agreement, which falls by 1.1 million b/d in 2024. Global liquids fuel production increases by 2.0 million b/d in 2025 in our forecast, driven by an increase in OPEC+ crude oil production of 0.9 million b/d as existing OPEC+ production targets expire at the end of 2024, while production that is not subject to the OPEC+ agreement increases by an additional 1.1 million b/d."
+    },
+    {
+      "id": "steo-2024-03-p007-c01",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 Petroleum Products Driving Activity We forecast driving activity\u2014measured by vehicle miles traveled (VMT)\u2014will increase to all-time highs in the United States during 2024 and 2025 as trends in population, employment, and economic growth increase. Our employment forecast is the main contributor to increased driving activity, and we have revised it up, by 1% or by 0.8 million jobs for 2024 compared with last month\u2019s STEO, based on forecasts from S&P Global. Despite our forecast of more driving, increased fleetwide vehicle fuel efficiency will keep motor gasoline consumption relatively flat through 2025. In 2023, U.S. VMT slightly surpassed the pre-pandemic high set in 2019, at 8.9 billion miles per day. Despite the increase in driving, however, continued efficiency gains in recent years mean drivers are, on average, consuming less gasoline. When indexed to 2019, we expect 2% more U.S. VMT in both 2024 and 2025 compared with 2019. We forecast average U.S. miles per gallon will grow even faster, with 5% more in 2024 than in 2019 and 2025 being 6% higher. Our consumption model captures trends in increasing average fuel efficiency, such as those related to increasing corporate average fuel economy standards and the increasing use of electric vehicles. As a result, U.S. motor gasoline consumption will be about 4% less in 2024 and 2025 than in 2019. U.S. refinery operation and inventories U.S. refinery inputs in late January and February 2024 decreased sharply in response to cold winter weather and planned refinery maintenance on the Gulf Coast, as well as a major unplanned outage in the Midwest."
+    },
+    {
+      "id": "steo-2024-03-p007-c02",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "U.S. refinery operation and inventories U.S. refinery inputs in late January and February 2024 decreased sharply in response to cold winter weather and planned refinery maintenance on the Gulf Coast, as well as a major unplanned outage in the Midwest. As a result, we estimate refinery utilization is about 2% lower on a monthly average basis in February and March compared with the February STEO, reducing crude oil inputs to refineries by"
+    },
+    {
+      "id": "steo-2024-03-p008-c01",
+      "release": "2024-03",
+      "section": "Global Oil Markets",
+      "page": 8,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 280,000 barrels per day (b/d) in February and by 420,000 b/d in March. We expect low refinery utilization to continue as the bp Whiting outage lingers alongside normal seasonal maintenance, reducing our forecast for crude oil inputs to refiners from the February STEO by 190,000 b/d in April before mostly returning to our last forecast by May. Our expectation of less-than-expected crude oil inputs in our forecast increases U.S. commercial crude oil inventory builds. We estimate February crude oil inventories increased by 21 million barrels, compared with the forecast 9-million-barrel increase in our February STEO. We have also increased our expectation for end-of-month crude inventories in March by 16 million barrels compared with the previous STEO. We expect OPEC+ production restraint will contribute to more U.S. crude oil inventory draws later this year, however, bringing our forecast back toward what we expected in the February STEO going into summer 2024. Refinery outages are also reducing motor gasoline production and inventories. We estimate combined East Coast and Gulf Coast inventories ended February about 5% below the five-year (2019\u20132023) average. The lower inventories in the East Coast and Gulf Coast have an outsized impact on total U.S. gasoline availability and prices because together they make up the largest gasoline producing and consuming region of the United States. We estimate U.S. retail gasoline prices in 2Q24 will average almost $3.60 per gallon (gal), up nearly 20 cents/gal from the February STEO. Lower inventories are driving the increases in gasoline crack spreads, while retail prices are also higher because of higher crude oil prices."
+    },
+    {
+      "id": "steo-2024-03-p009-c01",
+      "release": "2024-03",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 Natural Gas Natural gas prices and storage The U.S. benchmark Henry Hub natural gas spot price averaged an inflation-adjusted record-low of $1.72 per million British thermal units (MMBtu) in February. We forecast prices will stay under $2.00/MMBtu in the second quarter of 2024 (2Q24) because we expect natural gas inventories will remain high relative to the five-year average as the United States enters the shoulder season when there is typically less U.S. natural gas consumption than at other times of the year. In our March STEO, the annual average Henry Hub price for all of 2024 averages almost $2.30/MMBtu, 14% lower than in our February STEO."
+    },
+    {
+      "id": "steo-2024-03-p010-c01",
+      "release": "2024-03",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 This winter (November\u2013March) has been mild throughout much of the United States, and the country has experienced 8% fewer heating degree days (HDDs) than the 10-year average. February was much milder than expected, with 9% fewer HDDs than forecast in last month\u2019s STEO. Because of the mild weather, we estimate combined residential and commercial sector consumption of natural gas this winter will be 3 billion cubic feet per day (Bcf/d), which is 9% less than the previous five-year winter average. Reduced natural gas consumption for space heating and increased U.S. dry natural gas production, which we estimate will be about 3 Bcf/d more this winter compared with last winter, have contributed to above-average inventories. We expect U.S. inventories of natural gas will total 2,270 Bcf at the end of the winter heating season on March 31, 37% above the previous five-year (2019\u20132023) average for March, contributing to historically low natural gas prices and to our expectation of low prices for the next several months. Natural gas production We estimate that U.S. dry natural gas production increased to almost 104 Bcf/d in February after declining in January to 102 Bcf/d because of weather-related outages. We expect production to continue to remain near that level in March and then decline slightly through the rest of the year, as some producers have announced production curtailments because of low prices. Dry natural gas production falls to 103 Bcf/d by December 2024 in our forecast and then averages 104 Bcf/d in 2025. We do not expect that natural gas production will return to its December 2023 record of 106 Bcf/d during the forecast period."
+    },
+    {
+      "id": "steo-2024-03-p011-c01",
+      "release": "2024-03",
+      "section": "Natural Gas",
+      "page": 11,
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 Although production declines slightly through the rest of 2024 because of low natural gas prices and a relatively stable rig count, production begins to increase in early 2025, mostly driven by natural gas prices that average almost $3/MMBtu in our forecast next year, as well as increased demand for liquefied natural gas (LNG) exports. The continued strength in U.S. natural gas production will be key in determining how long the current inventory surplus to the five-year average and low prices persist. Because of low natural gas prices, some producers have announced curtailments in production or reductions in capital expenditures toward natural gas-directed activities in 2024. How soon curtailments affect the market is highly uncertain, and our price forecast is based on relatively high production entering the shoulder season when natural gas demand is lower than other times of the year. However, if there is less production than our forecast, the next few months are warmer than normal, and natural gas consumption for electric power generation increases more than our forecast, then inventories could fall below our forecast and prices could be higher. Most natural gas production in the United States comes from three regions: the Permian, the Haynesville, and Appalachia. In 2024, most production growth in our forecast comes from the Permian region in Texas and New Mexico, where most natural gas production is associated natural gas from crude oil production. Production in the Haynesville region is mostly flat in 2024 because of low natural gas prices and a relatively low rig count. Haynesville production increases in 2025 because of its proximity to new LNG export facilities."
+    },
+    {
+      "id": "steo-2024-03-p011-c02",
+      "release": "2024-03",
+      "section": "Natural Gas",
+      "page": 11,
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "from crude oil production. Production in the Haynesville region is mostly flat in 2024 because of low natural gas prices and a relatively low rig count. Haynesville production increases in 2025 because of its proximity to new LNG export facilities. We expect production in the Appalachian Basin to be mostly flat in 2024 as natural gas pipeline capacity constraints restrain production."
+    },
+    {
+      "id": "steo-2024-03-p013-c01",
+      "release": "2024-03",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 13,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 Electricity generation New utility-scale solar generating capacity is driving our forecast for the strong increase in solar electricity generation in 2024 and 2025. The electric power sector added 19 gigawatts GW) of solar capacity in 2023 (an increase of 27%), and we expect 36 GW will be added in 2024 and another 35 GW will be added in 2025. With this new capacity, we expect solar will provide 6% of total U.S. electricity generation in 2024 and 7% in 2025, up from a share of 4% in 2023. The increase in generation from renewable sources, particularly solar, is likely to reduce generation from fossil fuel sources. We expect the share of U.S. generation fueled by natural gas will fall from an average of 42% in 2023 to 41% in 2025, while the U.S. coal generation share falls from 17% last year to 14% by 2025. Low natural gas prices are not likely to lead to significantly more electricity generation fueled by natural gas because significant coal plant retirements over the past few years have left the most efficient coal plants still in operation, which we expect will mostly continue running even if natural gas prices are low. Nearly 20% of U.S. coal-fired generating capacity has been retired since 2020, the last time natural gas prices were as low as they are now, and the remaining coal fleet has been operating at historically low capacity factors."
+    },
+    {
+      "id": "steo-2024-03-p013-c02",
+      "release": "2024-03",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 13,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "are low. Nearly 20% of U.S. coal-fired generating capacity has been retired since 2020, the last time natural gas prices were as low as they are now, and the remaining coal fleet has been operating at historically low capacity factors. Coal markets Coal stocks held by the electric power sector increased slightly in February after a 3% decline in January due to cold weather in the middle of the month that caused a brief spike in natural gas prices and increased coal use for power generation. We expect coal stocks to rise from 130 million short tons (MMst) in February to nearly 160 MMst in May. Although we expect natural gas prices to remain low in the summer months, we forecast a decline of 11% in coal stocks from May to September as electric power plants use coal to meet incremental demand for air conditioning during these months. Coal stocks will rise again in the fall, ending the year at almost 150 MMst, the most since mid-2016. We"
+    },
+    {
+      "id": "steo-2024-03-p016-c01",
+      "release": "2024-03",
+      "section": "Weather",
+      "page": 16,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/mar24.pdf",
+      "source_checksum": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+      "text": "March 2024 Emissions Total U.S. energy-related carbon dioxide (CO2) emissions in our forecast remain mostly unchanged in 2024 as decreased CO2 emissions from coal offset increased CO2 emissions from natural gas. Forecast coal-related CO2 emissions decline by 6% as a result of decreasing coal-fired electricity generation. Natural gas-related CO2 emissions increase by 1% due to increasing natural gas-fired electricity generation and from higher consumption in the residential and commercial sectors. We expect CO2 emissions to decrease by 1% in 2025 as coal- and natural gas-fired generation declines, offset by growth in renewable generation. Although total energy-related CO2 emissions are not expected to change much over the forecast horizon, some notable trends in CO2 emissions exist by fuel. In particular, we forecast that U.S. CO2 emissions from natural gas will reach an all-time high in 2024, and emissions from coal in 2024 and 2025 will be the least since EIA\u2019s data begin in 1973. These record emissions are consistent with trend of a steady rise in natural gas-related emissions and the steady fall of coal-related emissions, ongoing since 2008. Coal-fired power generation has decreased for several reasons, including as the growth in renewable generation and notable growth in hydraulic fracturing in the early 2000s, which reduced prices for natural gas and increased natural gas-fired generation. Weather We expect to end the relatively mild winter season (November 2023\u2013March 2024) with almost 130 fewer HDDs than the previous winter season and more than 260 HDDs fewer than the 10-year winter average. Milder weather in February offset the cold front experienced across the United States in mid- January."
+    },
+    {
+      "id": "steo-2024-04-p003-c01",
+      "release": "2024-04",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 Overview U.S. energy market indicators 2023 2024 2025 Brent crude oil spot price (dollars per barrel) $82 $89 $87 Retail gasoline price (dollars per gallon) $3.50 $3.60 $3.60 U.S. crude oil production (million barrels per day) 12.9 13.2 13.7 Natural gas price at Henry Hub (dollars per million British thermal units) $2.50 $2.20 $2.90 U.S. liquefied natural gas gross exports (billion cubic feet per day) 12 12 14 Shares of U.S. electricity generation Natural gas 42% 42% 41% Coal 17% 15% 14% Renewables 21% 24% 25% Nuclear 19% 19% 19% U.S. GDP (percentage change) 2.5% 2.5% 1.5% U.S. CO2 emissions (billion metric tons) 4.8 4.8 4.7 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, April 2024 \u2022 Global oil consumption. This month we revised the 2022 global liquid fuels consumption data available in our International Energy Statistics, increasing our assessment of global oil consumption that year by nearly 0.8 million barrels per day (b/d) compared to last month\u2019s STEO. The historic data serves as a baseline for our short-term forecasts, affecting our view of energy markets this year and next. This month\u2019s revision to historic data, as well as current market dynamics, led us to increase our forecasts for global oil consumption in 2024 and 2025 between 0.4 million b/d and 0.5 million b/d in both years. \u2022 Global oil prices. We forecast the Brent crude oil spot price will average $90 per barrel (b) in the second quarter of 2024 (2Q24) $2/b more than our March STEO, and average $89/b in 2024. This increase reflects our expectation of strong global oil inventory draws during this quarter and ongoing geopolitical risks. \u2022 Natural gas inventories. The U.S."
+    },
+    {
+      "id": "steo-2024-04-p003-c02",
+      "release": "2024-04",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "second quarter of 2024 (2Q24) $2/b more than our March STEO, and average $89/b in 2024. This increase reflects our expectation of strong global oil inventory draws during this quarter and ongoing geopolitical risks. \u2022 Natural gas inventories. The U.S. winter natural gas withdrawal season ended with 39% more natural gas in storage compared with the five-year average. From April through October this year, we forecast less natural gas will be injected into storage than is typical, largely because we expect the United States will produce less natural gas on average in 2Q24 and 3Q24 compared with 1Q24. Despite lower production, we still expect the United States will have the most natural gas in storage on record when the winter withdrawal season begins in November. As a result of high inventories, we expect the Henry Hub spot price to average less than $2.00 per million British thermal units Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-04-p004-c01",
+      "release": "2024-04",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 (MMBtu) in 2Q24 before increasing slightly in 3Q24. Our forecast for all of 2024 averages about $2.20/MMBtu. \u2022 Electricity consumption. We expect hotter summer temperatures this year compared with last year will increase residential electricity consumption by almost 4% in 2024 compared with last year. The rise in residential electricity consumption occurs primarily during the summer months (April\u2013 October), supported by our expectation of 7% more cooling degree days than last summer. \u2022 Coal exports. After the Port of Baltimore was closed as a result of the collapse of the Francis Scott Key bridge, we reduced our forecast for coal exports by more than 30% in April and 20% in May compared with the March STEO. Baltimore is the second-largest export hub for coal in the United States. Notable forecast changes Current forecast: April 9, 2024; previous forecast: March 12, 2024 2024 2025 Coal exports (million short tons) 94 105 Previous forecast 101 106 Percentage change -6.3% -0.9% Brent spot price (dollars per barrel) $89 $87 Previous forecast $87 $85 Percentage change 1.8% 2.6% Retail gasoline price (dollars per gallon) $3.60 $3.60 Previous forecast $3.50 $3.40 Percentage change 3.1% 3.8% Henry Hub spot price (dollars per million British thermal units) $2.20 $2.90 Previous forecast $2.30 $2.90 Percentage change -5.2% -1.7% Global liquid fuels consumption (dollars per million British thermal units) 102.9 104.3 Previous forecast 102.4 103.8 Change 0.5 0.4 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-04-p005-c01",
+      "release": "2024-04",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 Global Oil Markets Global oil consumption This month\u2019s STEO incorporates the recent update to our International Energy Statistics for 2022. This update increased our assessment of global liquid fuels consumption for 2022 by nearly 0.8 million barrels per day (b/d) compared with last month\u2019s STEO. Most of this change reflects non-OECD consumption that is higher than we previously estimated. The higher baseline historical data for 2022 in turn increased our estimate of consumption in 2023 and our forecasts for 2024 and 2025. We now estimate that global liquid fuels consumption averaged 102.0 million b/d in 2023, a 2.0 million b/d increase from 2022 and about 1.0 million b/d higher than in last month\u2019s STEO. Global liquid fuels consumption in our forecast now averages 102.9 million b/d in 2024 and 104.3 million b/d in 2025, which is between 0.4 million b/d and 0.5 million b/d more in both years than in last month\u2019s STEO. Year- over-year forecast consumption growth in 2025 is largely unchanged compared with the March STEO. Although the revisions to historical consumption resulted in more forecast petroleum consumption, they also decreased demand growth in 2024 compared with our previous STEO. However, the sources of growth remain the same; non-OECD Asian countries\u2014particularly China and India\u2014drive global liquid fuels demand growth in our forecast, although we also expect significant growth in the Middle East and United States. Global oil prices and inventories The Brent crude oil spot price averaged $85 per barrel (b) in March, a $2/b increase compared with February and the third consecutive month when the average Brent price increased."
+    },
+    {
+      "id": "steo-2024-04-p005-c02",
+      "release": "2024-04",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "Middle East and United States. Global oil prices and inventories The Brent crude oil spot price averaged $85 per barrel (b) in March, a $2/b increase compared with February and the third consecutive month when the average Brent price increased. Oil prices continued to increase in March as a result of heightened geopolitical risk related to the attacks targeting commercial ships transiting the Red Sea shipping channel and general elevated tensions around the region. In addition, the recent extension of OPEC+ voluntary production cuts add to upward price"
+    },
+    {
+      "id": "steo-2024-04-p006-c01",
+      "release": "2024-04",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 pressure right at a time of the year when oil demand typically increases because of the spring and summer driving seasons in the Northern Hemisphere. The combination of flat production and rising consumption causes our forecast of global oil inventories to fall by more than 0.9 million b/d in 2Q24, which we expect will add upward pressure to oil prices. We expect the tighter market balance to keep oil prices relatively elevated, averaging $90 in 2Q24\u2014$2/b higher than in last month\u2019s STEO. We forecast oil inventories will begin increasing in 2025 because we assume OPEC+ production will increase when OPEC+ supply cuts expire. We forecast global oil inventories to increase by an average 0.4 million b/d in 2025, which we expect will put downward pressure on prices. We forecast the Brent crude oil price will decrease year-over-year from an average $90/b in 4Q24 to an average $86/b in 4Q25, with annual averages of $89/b in 2024 and $87/b in 2025. Global oil production We expect global production of liquid fuels to increase by more than 0.8 million b/d in 2024, slowing from the 1.8 million b/d increase in 2023, as OPEC+ voluntary production cuts are offset by supply growth outside of OPEC+. Although forecast OPEC+ crude oil production in 2024 decreases by 0.9 million b/d compared with last year, forecast production outside of OPEC+ increases by 1.8 million b/d, led by the United States, Guyana, Brazil, and Canada. Global liquid fuels production in our forecast increases by 2.0 million b/d in 2025 as the OPEC+ production cuts expire and supply growth outside of OPEC+ continues to grow. Petroleum Products Gasoline prices We forecast U.S."
+    },
+    {
+      "id": "steo-2024-04-p006-c02",
+      "release": "2024-04",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "Guyana, Brazil, and Canada. Global liquid fuels production in our forecast increases by 2.0 million b/d in 2025 as the OPEC+ production cuts expire and supply growth outside of OPEC+ continues to grow. Petroleum Products Gasoline prices We forecast U.S. retail gasoline prices will average about $3.60 per gallon (gal) in 2024, an increase of about 10 cents/gal from our March STEO and a slight increase from the average price in 2023. This increase is driven by rising wholesale gasoline prices compared with the March STEO as well as higher crude oil prices. We now forecast the wholesale gasoline price will average more than $2.70/gal in 2024, also 10 cents/gal more than in 2023. The higher forecast wholesale gasoline prices compared with our March STEO reflects our expectation of more gasoline exports and lower gasoline inventories, leading to an increase in the 2024 annual average crack spread for gasoline relative to last month\u2019s forecast."
+    },
+    {
+      "id": "steo-2024-04-p007-c01",
+      "release": "2024-04",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 We expect higher crude oil prices will put additional upward pressure on the gasoline price this year compared with 2023. Our forecast that crude oil prices in 2024 will be higher than we expected last month is responsible for about half of the increase in average 2024 gasoline prices compared to the March STEO. Retail and distribution margins for gasoline\u2014the difference between the average retail price and the refiner price for resale\u2014were lower in February and March compared with the same months in 2023. Retail and distribution margins can reflect a wide variety of factors including taxes, wages, and regional and logistical complications. We forecast these lower retail margins to dampen the effect of higher crude oil prices and crack spreads on overall retail prices this year. Retail and distribution margins can be volatile, and they present a source of uncertainty for retail gasoline prices this summer and through the rest of the year; higher margins than we expect could lead to higher gasoline prices. Gasoline inventories and net trade We have reduced our forecast for end-of-period motor gasoline stocks by almost 7 million barrels in 2Q24 compared to the March STEO. Our outlook for gasoline inventories has gradually decreased since the beginning of 2024 as lower refinery production and higher net exports (exports minus imports) of gasoline have contributed to stronger-than-expected inventory draws so far this year. As a result, we now expect end-of-month gasoline inventories to average about 4 million barrels lower throughout 2024 compared with our previous forecast, contributing to tight market conditions for gasoline during the summer."
+    },
+    {
+      "id": "steo-2024-04-p009-c01",
+      "release": "2024-04",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 Natural Gas Natural gas storage We estimate that U.S. natural gas storage inventories were 39% higher at the end of the withdrawal season (November\u2013March) than the five-year (2019\u20132023) average. The United States started the winter heating season with a 5% surplus to the five-year average. The surplus at the start of winter and a mild winter that resulted in below-average natural gas consumption in the residential and commercial sectors led to the large storage inventory surplus at the end of March. The large storage surplus contributed to low natural gas prices throughout the first quarter of 2024 (1Q24). Natural gas prices at the U.S. benchmark Henry Hub averaged less than $2.00 per million British thermal units (MMBtu) in both February and March. We forecast the Henry Hub price to average less than $2.00/MMBtu in 2Q24 and about $2.20/MMBtu for all of 2024. From April through October this year, we forecast less natural gas will be injected into storage than is typical, largely because we expect the United States will produce less natural gas on average in 2Q24 and 3Q24 compared with 1Q24. Despite lower production, we still expect the United States will end the injection season with 4,120 Bcf of natural gas in storage, 10% more than the five-year average and the most on record. We forecast U.S. dry natural gas production to average about 103 billion cubic feet per day (Bcf/d) from April through October, down slightly from last year\u2019s average of 104 Bcf/d for the same period. We forecast U.S. natural gas consumed for electricity generation to average 38 Bcf/d from April through October, about the same as during the same period last year."
+    },
+    {
+      "id": "steo-2024-04-p009-c02",
+      "release": "2024-04",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "down slightly from last year\u2019s average of 104 Bcf/d for the same period. We forecast U.S. natural gas consumed for electricity generation to average 38 Bcf/d from April through October, about the same as during the same period last year. If dry natural gas production declines substantially more than we forecast or natural gas consumed for electricity generation increases more than we forecast due to hotter summer temperatures, then inventories could fall below our forecast, potentially resulting in higher prices."
+    },
+    {
+      "id": "steo-2024-04-p010-c01",
+      "release": "2024-04",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 Natural gas trade We expect U.S. liquefied natural gas (LNG) exports to average 12 Bcf/d in 2024, a 2% increase compared with last year. In 2025, LNG exports increase by an additional 2 Bcf/d (18%) because three of the five LNG export projects currently under construction are expected to start operations and ramp up to full production. We forecast that U.S. LNG export facilities will run at similar utilization rates as in 2023, adjusted for seasonality and annual maintenance on liquefaction trains. In April and May 2024, we expect LNG exports to decline compared with April and May 2023 because two of the three trains at the Freeport LNG export facility are undergoing annual maintenance, coinciding with lower global LNG demand in importing countries during the shoulder season. Later in 2024, we expect Plaquemines LNG Phase I and Corpus Christi Stage 3 to begin LNG production and load first cargoes by the end of the year. In 2025, the developers of the Golden Pass LNG plan to place the first two trains of this new three-train LNG export facility in service. We expect U.S. natural gas exports by pipeline to grow by almost 1 Bcf/d over the forecast period, mainly because of increased natural gas exports to Mexico. We expect several pipelines in Mexico\u2014 Tula-Villa de Reyes, Tuxpan\u2012Tula, and Cuxtal Phase II connecting to the Energ\u00eda Mayakan pipeline on the Yucat\u00e1n Peninsula\u2014to reach full service in 2024\u201225. These pipelines started partial service in 2022\u201323 but are not yet fully operational."
+    },
+    {
+      "id": "steo-2024-04-p010-c02",
+      "release": "2024-04",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "several pipelines in Mexico\u2014 Tula-Villa de Reyes, Tuxpan\u2012Tula, and Cuxtal Phase II connecting to the Energ\u00eda Mayakan pipeline on the Yucat\u00e1n Peninsula\u2014to reach full service in 2024\u201225. These pipelines started partial service in 2022\u201323 but are not yet fully operational. In addition, flows via the Sur de Texas-Tuxpan underwater pipeline are likely to increase slightly in 2024, delivering natural gas from the United States to Mexico\u2019s first LNG export project: Fast LNG Altamira."
+    },
+    {
+      "id": "steo-2024-04-p012-c01",
+      "release": "2024-04",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 12,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 The increased generation from solar is likely to slow growth in generation from natural gas-fired power plants, even with relatively low natural gas prices in the forecast. We expect the share of total U.S. natural gas-fired generation in 2024 to average 42%, similar to 2023, before declining to 41% in 2025. We don\u2019t expect any new combined-cycle gas turbine plants in 2024, another reason why natural gas- fired generation makes up a smaller portion of electricity generation. Low natural gas prices will continue to reduce coal-fired generation; the forecast U.S. coal generation share falls to 15% in 2024 and 14% in 2025, compared with 17% last year. Coal markets After the Port of Baltimore was closed as a result of the collapse of the Francis Scott Key bridge, we reduced our forecast for U.S. coal exports by almost 3 million short tons (MMst)\u2014more than 30%-in April and 2 MMst\u2014about 20%--in May compared with the March STEO. The port is the second-largest export hub for coal in the United States. We do not expect this event to have a significant long-term impact on U.S. exports coal exports. The price and quality of coal are important factors contributing to international demand for U.S. coal, and we assume some coal previously exported from Baltimore will be shipped from other U.S. ports. However, with the full closure of the port of Baltimore through at least May, as well as uncertainty around when the port will fully open and how long it will take to clear bottlenecks, we expect U.S. coal exports to total 94 MMst in 2024 down 6% relative to the March STEO."
+    },
+    {
+      "id": "steo-2024-04-p012-c02",
+      "release": "2024-04",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 12,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "least May, as well as uncertainty around when the port will fully open and how long it will take to clear bottlenecks, we expect U.S. coal exports to total 94 MMst in 2024 down 6% relative to the March STEO. We expect exports in 2025 to increase to 105 MMst in 2025, similar to our forecast in the March STEO. As a result of growth in electricity generation from renewable sources and low natural gas prices we expect coal-fired generation to decline, resulting in the electric power sector\u2019s coal consumption to decline by 8% in 2024 and to further decline by 5% in 2025. As exports temporarily drop in 2Q24 and electric power consumption declines, we forecast coal production to be 5% lower in April and 4% lower"
+    },
+    {
+      "id": "steo-2024-04-p014-c01",
+      "release": "2024-04",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 14,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "April 2024 Emissions Total U.S. energy-related carbon dioxide (CO2) emissions decrease by 1% in 2024 in our forecast, driven exclusively by a decrease in coal consumption. Coal-related CO2 emissions decline by 8% as a result of decreasing coal-fired electricity generation. As coal-fired electricity generation declines, several other generation sources grow, most notably solar. Natural gas and petroleum-related CO2 emissions both increase by about 1%; slight increases in the electric power sector\u2019s natural gas consumption are partly offset by decreased consumption in the industrial sector, and petroleum product consumption rises slightly. CO2 emissions are expected to decrease by an additional 1% in 2025 driven by slight decreases in total consumption of coal, natural gas, and petroleum products. Decreasing CO2 emissions in our STEO forecast are consistent with emissions trends observed over the last several years. However, analysis of emissions by fossil fuel component provides valuable insights into the nature of these reductions. Petroleum and natural gas are the two largest sources of U.S. energy-related CO2 emissions. However, most emissions reductions in recent years come from coal, which represents the smallest share of total emissions. This trend in decreasing coal-related CO2 emissions is observed largely in the electric power sector, where decreases in coal-fired generating capacity contribute to notable decreases in domestic coal consumption."
+    },
+    {
+      "id": "steo-2024-04-p016-c01",
+      "release": "2024-04",
+      "section": "Weather",
+      "page": 16,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr24.pdf",
+      "source_checksum": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+      "text": "www.eia.gov U.S. Energy Information Administration Independent Statistics & Analysis Short-Term Energy Outlook Chart Gallery April 9, 2024 0 20 40 60 80 100 120 140 160 2019 2020 2021 2022 2023 2024 2025 Note: Confidence interval derived from options market information for the five trading days ending April 4, 2024. Intervals not calculated for months with sparse trading in near-the-money options contracts. Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, April 2024, CME Group, Bloomberg, L.P., and Refinitiv an LSEG Business West Texas Intermediate (WTI) crude oil price and NYMEX confidence intervals dollars per barrel West Texas Intermediate (WTI) spot price 95% NYMEX futures price confidence interval upper bound STEO forecast NYMEX futures price 95% NYMEX futures price confidence interval lower bound forecast 80 85 90 95 100 105 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 2019 2020 2021 2022 2023 2024 2025 World liquid fuels production and consumption balance million barrels per day world production world consumption // 0 -2 0 2 4 6 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, April 2024 implied stock build implied stock draw forecast 80 85 90 95 100 105 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 Q1 Q2 Q3 Q4 2019 2020 2021 2022 2023 2024 2025 World liquid fuels production and consumption balance million barrels per day world production world consumption // 0 -2 0 2 4 6 Data source: U.S."
+    },
+    {
+      "id": "steo-2024-05-p003-c01",
+      "release": "2024-05",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Overview U.S. energy market indicators 2023 2024 2025 Brent crude oil spot price (dollars per barrel) $82 $88 $85 Retail gasoline price (dollars per gallon) $3.50 $3.50 $3.50 U.S. crude oil production (million barrels per day) 12.9 13.2 13.7 Natural gas price at Henry Hub (dollars per million British thermal units) $2.50 $2.20 $3.10 U.S. liquefied natural gas gross exports (billion cubic feet per day) 12 12 14 Shares of U.S. electricity generation Natural gas 42% 42% 41% Coal 17% 16% 14% Renewables 21% 23% 25% Nuclear 19% 19% 19% U.S. GDP (percentage change) 2.5% 2.5% 1.9% U.S. CO2 emissions (billion metric tons) 4.8 4.8 4.7 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, May 2024 \u2022 Global oil prices. We expect voluntary OPEC+ crude oil production cuts and ongoing geopolitical risks will keep the Brent crude oil spot price near $90 per barrel (b) for the remainder of 2024 before falling to an average of $85/b in 2025 as global oil production growth picks up. \u2022 Global oil production tables. This month we are publishing streamlined global oil data tables. These tables provide a more complete breakout of OPEC+ production data and provide a new breakout of world crude oil and other liquid fuels production. \u2022 U.S. retail gasoline prices. Across the United States, we forecast that retail gasoline prices will average near $3.70 per gallon from April through September, which is similar to prices during the same period last year. Refinery operations are a source of uncertainty for gasoline markets this summer. An upcoming Perspectives supplement looks in more depth at the effect refinery operations could have on retail gasoline prices. \u2022 Natural gas production."
+    },
+    {
+      "id": "steo-2024-05-p003-c02",
+      "release": "2024-05",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "the same period last year. Refinery operations are a source of uncertainty for gasoline markets this summer. An upcoming Perspectives supplement looks in more depth at the effect refinery operations could have on retail gasoline prices. \u2022 Natural gas production. We expect U.S. dry natural gas production to fall by 2% from the first quarter of 2024 (1Q24) to 2Q24 as a result of low natural gas prices. We expect 1% less natural gas will be produced in the United States in 2024 than last year before production increases by 2% in 2025 to a record of almost 105 billion cubic feet per day (Bcf/d). \u2022 Natural gas consumption. U.S. natural gas consumption in our forecast is mostly unchanged in 2024 compared with last year, averaging 89 Bcf/d. We expect that less consumption in the industrial Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-05-p004-c01",
+      "release": "2024-05",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 sector will offset increases in natural gas consumption in the electric power, residential, and commercial sectors. \u2022 Electricity generation. Solar supplies most of our forecast growth in U.S. electricity generation this year. We expect total U.S. electricity generation will grow by 3% (114 billion kilowatthours) in 2024, and we forecast generation from utility-scale solar will contribute almost 60% of that increase. Among other renewable sources, wind contributes 19% of 2024 U.S. electricity generation growth, and hydropower contributes 13%. \u2022 Coal markets. We have revised our estimate of U.S. coal exports in 2024 upwards by 4% compared with the April Short-Term Energy Outlook (STEO) due to more-than-expected metallurgical coal exports from the Appalachia region in February. We now expect U.S. coal exports in 2024 will be almost unchanged from 2023. However, we still expect coal production will decline by 14% in 2024 to about 500 million short tons and then fall by about 1% next year. But more coal exports in this STEO compared with last month\u2019s forecast mean the decline is less than we had forecast last month; we raised our forecast for U.S. coal production from last month by 3% in 2024 and by 6% in 2025. Notable forecast changes Current forecast: May 7, 2024; previous forecast: April 9, 2024 2024 2025 Coal exports (million short tons) 99 106 Previous forecast 94 105 Percentage change 4.5% 0.8% Coal production (million short tons) 499 494 Previous forecast 485 464 Percentage change 2.9% 6.3% Secondary coal inventories (million short tons) 142 154 Previous forecast 138 128 Percentage change 2.4% 20.9% Data source: U.S. Energy Information Administration, Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-05-p005-c01",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Global Oil Markets Global oil prices and inventories The spot price of Brent crude oil averaged $90 per barrel (b) in April, up $5/b from March and the fourth consecutive monthly increase. However, daily crude oil spot prices have since fallen, and the Brent spot price settled at $84/b on May 2. Prices increased in April due to falling global oil inventories. Geopolitical tensions also supported crude oil prices amid conflict between Iran and Israel, which added uncertainty to already heightened tensions in the Middle East. Despite these tensions, crude oil price volatility has been subdued for much of this year by significant spare crude oil production capacity. If holders of spare production capacity choose to deploy it, supply can be available to the oil market in the event of any short-term supply disruption. We estimate OPEC spare production capacity will be around 4 million barrels per day (b/d) through 2025. We assess that voluntary OPEC+ production cuts are reducing global oil inventories in the first half of 2024 (1H24). We estimate that global oil inventories are decreasing by an average of 0.3 million b/d in 1H24. We anticipate some OPEC+ producers will continue to limit production after current voluntary OPEC+ cuts expire at the end of June. Our expectation of ongoing production restraint leads to our forecast of a relatively balanced oil market in 2H24, which we expect will keep oil prices near $90/b for the remainder of 2024, before stronger supply growth contributes to global oil inventory builds of 0.4 million b/d in 2025, causing prices to fall to an average of $85/b next year."
+    },
+    {
+      "id": "steo-2024-05-p005-c02",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "we expect will keep oil prices near $90/b for the remainder of 2024, before stronger supply growth contributes to global oil inventory builds of 0.4 million b/d in 2025, causing prices to fall to an average of $85/b next year. However, there remains significant uncertainty centered around ongoing developments in the Middle East, which have the potential to increase oil price volatility and lead to sharp increases in oil prices. Global oil production Beginning with this month\u2019s STEO, we will include new streamlined global oil data tables. These tables provide a more complete breakout of OPEC+ production data and provide a new breakout of world"
+    },
+    {
+      "id": "steo-2024-05-p006-c01",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 crude oil production that is separate from other liquid fuels production. We are also including liquid fuels and crude oil production breakouts for OPEC+ members. Given the large role OPEC+ plays in global oil markets, this new layout will allow stakeholders to more easily find relevant OPEC+ production data in our tables while also accurately summarizing the role that the OPEC+ agreement plays in our STEO forecast. Based on our estimates, OPEC+ producers have largely adhered to the latest round of OPEC+ voluntary production cuts, which are set to expire at the end of June 2024. The production cuts removed approximately 2.2 million b/d of supply from the world oil market in 1Q24 and have tightened markets further in 2Q24 as additional voluntary production cuts from OPEC+ have taken effect. Many of the current OPEC+ voluntary production cuts are set to expire beginning in 2H24, but we assume some OPEC+ members will continue to voluntarily limit production to keep global oil supplies balanced and to prevent significant builds in global oil inventories. Although we assume some extension of voluntary cuts, we expect a gradual unwinding of the cuts leads to OPEC+ crude oil production increasing by 0.5 million b/d from 1H24 to 2H24, before increasing by an additional 0.5 million b/d on average in 2025. The OPEC+ cuts are restraining world oil production growth this year, partly offsetting growth from outside of OPEC+. We expect that global production of petroleum and other liquid fuels will increase by 1.0 million b/d in 2024, slowing from growth of 1.8 million b/d in 2023."
+    },
+    {
+      "id": "steo-2024-05-p006-c02",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "oil production growth this year, partly offsetting growth from outside of OPEC+. We expect that global production of petroleum and other liquid fuels will increase by 1.0 million b/d in 2024, slowing from growth of 1.8 million b/d in 2023. Although OPEC+ liquid fuels production decreases by 0.8 million b/d in 2024, production outside of OPEC+ increases by 1.8 million b/d, led by growth in the United States, Canada, Brazil, and Guyana. In Canada, we expect the startup of the Trans Mountain pipeline expansion (TMX) on May 1 will alleviate existing distribution bottlenecks and allow for gradual increases in crude oil production. We forecast liquid fuels production will increase in Canada by 0.5 million b/d over the forecast period, which is more than 0.2 million b/d above our forecast in last month\u2019s STEO prior to the announcement of the pipeline\u2019s startup."
+    },
+    {
+      "id": "steo-2024-05-p007-c01",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Global liquid fuels production increases by 1.9 million b/d in 2025 as the OPEC+ production cuts expire and production outside of OPEC+ continues to grow. Petroleum Products Crude oil inventories We forecast that U.S. commercial crude oil inventories (inventories that exclude crude oil in the Strategic Petroleum Reserve) will fall near the bottom of the five-year (2019\u201323) range in July and August 2024 and then increase to near the 2020\u201324 average during the second half of 2025 (2H25). At the end of April, U.S. commercial crude oil inventories were 461 million barrels. We forecast that U.S. commercial crude oil inventories will fall to below 430 million barrels in August, near the previous five- year low for that month. The decline in commercial crude oil inventories reflects our expectation of increasing U.S. refinery runs in the coming months. We forecast that refinery runs will increase from an average of 15.4 million b/d in 1Q24 to an average of 16.2 million b/d in 3Q24 contributing to a draw in inventories between the end of 1Q24 and the end of 3Q24. Our forecast of U.S. crude oil production growth over the same period does not increase inventories because we expect relatively tight global oil markets in the coming months will mean that additional production will either be exported due to strong global demand for U.S. crude oil or displace some existing crude oil imports. Despite the strong increase in runs between 1Q24 and 3Q24, we forecast that overall refinery runs in 2024 will average 15.9 million b/d, down slightly from 16.0 million b/d in 2023. We forecast that U.S."
+    },
+    {
+      "id": "steo-2024-05-p007-c02",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "some existing crude oil imports. Despite the strong increase in runs between 1Q24 and 3Q24, we forecast that overall refinery runs in 2024 will average 15.9 million b/d, down slightly from 16.0 million b/d in 2023. We forecast that U.S. commercial crude oil inventories will generally increase relative to the five-year average after August 2024, surpassing the average in October 2025. Rising crude oil inventories are driven by increasing U.S. crude oil production and decreasing U.S. refinery runs, along with loosening global oil market balances. We forecast that U.S. crude oil production will increase to an average of 13.7"
+    },
+    {
+      "id": "steo-2024-05-p008-c01",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 8,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 million b/d in 2025, surpassing the previous record of 12.9 million b/d set in 2023. We forecast that U.S. refinery runs will fall by 1%, averaging 15.8 million b/d in 2025, down from 16.0 million b/d in 2023. Crude oil net imports Increasing U.S. crude oil production and decreasing refinery runs will reduce net imports of crude oil (the difference between crude oil imports and crude oil exports) in late 2024 and in 2025. Crude oil net imports have been generally declining for many years, and we expect that trend to continue. The United States has imported less crude annually in most years since 2005, and U.S. crude oil exports have generally increased since December 2015, when the United States lifted restrictions on exporting crude. In the STEO, however, we forecast net crude oil imports and not gross exports and gross imports separately. We forecast that U.S. crude oil net imports will fall from 2.4 million b/d in 2023 to 2.1 million b/d in 2024 and then fall to 1.3 million b/d in 2025. An area of uncertainty for net crude oil imports is the effect of the TMX pipeline, which began operations on May 1, 2024. Most of Canada\u2019s crude oil exports go to the U.S. Midwest. We expect the startup of TMX will result in more of Canada\u2019s crude oil being exported from Canada\u2019s West Coast. This change could have two effects. First it could decrease imports from Canada to Midwest refiners. Second, crude oil imports from Canada to the U.S. West Coast could increase. However, the ultimate effect on U.S."
+    },
+    {
+      "id": "steo-2024-05-p008-c02",
+      "release": "2024-05",
+      "section": "Global Oil Markets",
+      "page": 8,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "exported from Canada\u2019s West Coast. This change could have two effects. First it could decrease imports from Canada to Midwest refiners. Second, crude oil imports from Canada to the U.S. West Coast could increase. However, the ultimate effect on U.S. crude oil trade from the TMX expansion will depend on demand for Canada\u2019s crude oil from refiners globally relative to those in the United States and on the pace of crude oil production increases in Canada."
+    },
+    {
+      "id": "steo-2024-05-p009-c01",
+      "release": "2024-05",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Natural Gas Natural gas production Low natural gas prices are reducing natural gas production in the United States. We expect U.S. dry natural gas production to fall by 2% from 1Q24 to 2Q24, with natural gas production in June averaging 102 billion cubic feet per day (Bcf/d), down 4% from the monthly record set in December 2023. Production is falling as some producers have announced curtailments because of low natural gas prices. In addition, a wide difference between the price of natural gas and petroleum products is encouraging producers to extract higher-value hydrocarbon gas liquids (HGLs) from the natural gas stream. We expect dry natural gas production in the United States will be down 1% this year compared with last year before production rises by 2% in 2025 to a record of almost 105 Bcf/d. The increase in production next year is the result of our forecast of rising natural gas prices, which will create an incentive for more drilling in dry natural gas production regions. Increases in crude oil production in our forecast next year also result in more associated natural gas production. We expect the gap between natural gas and petroleum prices will narrow in 2025, which could keep more HGLs in the natural gas stream next year. Natural gas consumption We forecast U.S. natural gas consumption in 2024 will be unchanged from last year, averaging 89 Bcf/d for the year. Small consumption increases in our forecast occur in the residential, commercial, and electric power sectors, and those increases are offset by a slight year-over-year decline in industrial sector consumption of natural gas."
+    },
+    {
+      "id": "steo-2024-05-p009-c02",
+      "release": "2024-05",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "last year, averaging 89 Bcf/d for the year. Small consumption increases in our forecast occur in the residential, commercial, and electric power sectors, and those increases are offset by a slight year-over-year decline in industrial sector consumption of natural gas. In May 2024, we forecast natural gas consumption to average 72 Bcf/d, 3% less than in May 2023. The decrease from May 2023 mostly reflects our expectation of less natural gas used to generate electricity because of cooler temperatures and more generation from renewables. Less natural gas is typically consumed in May in the United States than in other months of the year because demand for space heating declines and demand for air conditioning brought on by warmer weather has yet to increase. Following the year-over-year drop in natural gas consumption in May, we forecast relatively flat consumption through the end of next year. We forecast that U.S. natural gas consumption will average 88 Bcf/d in 2H24, about 1% more than in 2H23. The increase comes mostly from the residential and commercial sectors. We expect the sectors to consume 7% more because our forecast assumes that 4Q24 will be colder than 4Q23, which was very mild, increasing demand for space heating."
+    },
+    {
+      "id": "steo-2024-05-p010-c01",
+      "release": "2024-05",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Natural gas consumption for electric power The availability of more electricity generation from renewable sources, particularly solar, in 2024 compared with 2023 is preventing growth in natural gas consumption beyond 2023 levels. Despite our expectation that 3% more electricity will be generated in the United States this summer (May\u2013 September) compared with last summer, we forecast that natural gas consumption in the electric power sector will be about the same as last summer, which saw the most power sector consumption on record. U.S. natural gas consumption for electricity generation typically peaks in the summer months as warm temperatures increase air-conditioning use. Similar to last year, natural gas-fired electric power generation this summer is driven by both declines in coal-fired electricity generation due to retirements and more overall electricity generation because of warmer-than-normal temperatures in our forecast. We also expect low natural gas prices will encourage the dispatch of natural gas-fired power plants. These factors help keep U.S. natural gas consumption to generate electricity near last year\u2019s record. In the summer of 2025, we forecast natural gas consumed for electricity generation will again average about 41 Bcf/d, as trends toward growing electricity demand, less coal-fired generation, and more renewables generation continue."
+    },
+    {
+      "id": "steo-2024-05-p012-c01",
+      "release": "2024-05",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 12,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Renewables have historically generated the most electricity in the spring when output from wind turbines peaks. We expect an increase of 5% (21 BkWh) from wind generation in 2024 with about 7 GW more generating capacity at the end of April than at the same time last year. However, wind speeds in recent months have been slower than normal. If this pattern continues, annual wind generation this year could be less than expected. Our forecast of wind generation grows 3% (14 BkWh) in 2025. Hydropower output can vary greatly from year-to-year in the United States, and hydropower generation typically peaks during the water runoff season in late spring. On an annual basis, we forecast 6% (14 BkWh) more U.S. hydropower in 2024 than in 2023. Higher water supply in key areas of the Southeast and Northwest this year are the main driver of our forecast increase in hydropower generation. Most hydropower is generated in the western half of the country, but we expect that the Southeast will be the region with the largest increase in hydroelectric generation this year (up 10%). We expect U.S. hydropower will again grow by 6% in 2025, with growth centered in the Northwest. The increased generation from renewables is likely to constrain growth in generation from natural gas- fired power plants, even with relatively low natural gas prices in the forecast. We expect U.S. natural gas generation in 2024 will be relatively flat throughout the forecast period. Low natural gas prices and retirements of coal-fired capacity will continue to reduce U.S. coal generation, which we forecast will decline 4% (28 BkWh) in 2024 and 7% (48 BkWh) in 2025."
+    },
+    {
+      "id": "steo-2024-05-p012-c02",
+      "release": "2024-05",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 12,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "will be relatively flat throughout the forecast period. Low natural gas prices and retirements of coal-fired capacity will continue to reduce U.S. coal generation, which we forecast will decline 4% (28 BkWh) in 2024 and 7% (48 BkWh) in 2025. Coal markets Data for metallurgical coal exports in February, which we receive with a two-month lag, were greater than we expected in the April STEO. The bulk of metallurgical coal is produced in Appalachia and roughly 20% of metallurgical coal exports flow through the Port of Baltimore. With February exports higher than we expected and efforts to clear the Port of Baltimore progressing, we expect metallurgical coal exports to total nearly 8 million short tons (MMst) in April and May, an increase of 13% from the April STEO,"
+    },
+    {
+      "id": "steo-2024-05-p015-c01",
+      "release": "2024-05",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 15,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/may24.pdf",
+      "source_checksum": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+      "text": "May 2024 Emissions U.S. energy-related carbon dioxide (CO2) emissions decrease year-over-year in almost every quarter during the forecast period, continuing an ongoing downward trend, and leading to 1% fewer annual emissions in 2025 compared with 2023. Coal-related CO2 emissions decline by 4% in 2024 as coal-fired electricity generation continues to fall. Natural gas emission rise by around 1% over the course of the year, mostly from increased natural-gas-fired power generation during 1Q24 and increased residential and commercial sector consumption in 4Q24. Petroleum emissions remain relatively unchanged in 2024. U.S. CO2 emissions in our forecast decline by 1% from 2024 to 2025. Small reductions in CO2 emissions are mostly a result of continued changes in the electricity generation mix. Continued decreases in coal- fired generation reduce emissions in 2Q24 and 4Q24, and decreasing natural gas-fired generation reduces emissions in 3Q24."
+    },
+    {
+      "id": "steo-2024-06-p003-c01",
+      "release": "2024-06",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 Overview U.S. energy market indicators 2023 2024 2025 Brent crude oil spot price (dollars per barrel) $82 $84 $85 Retail gasoline price (dollars per gallon) $3.50 $3.40 $3.50 U.S. crude oil production (million barrels per day) 12.9 13.2 13.7 Natural gas price at Henry Hub (dollars per million British thermal units) $2.50 $2.50 $3.20 U.S. liquefied natural gas gross exports (billion cubic feet per day) 12 12 14 Shares of U.S. electricity generation Natural gas 42% 42% 41% Coal 17% 16% 15% Renewables 21% 23% 25% Nuclear 19% 19% 19% U.S. GDP (percentage change) 2.5% 2.5% 1.6% U.S. CO2 emissions (billion metric tons) 4.8 4.8 4.8 Data source: U.S. Energy Information Administration, Short-Term Energy Outlook, June 2024 \u2022 New U.S. crude oil and natural gas production data. This month we are publishing regional crude oil and natural gas production data. These data provide a regional breakout of domestic crude oil and natural gas production in existing production tables and introduce some data series previously published in the Drilling Productivity Report and Shale Gas and Tight Oil into the STEO. \u2022 U.S. crude oil production. U.S. crude oil production grows in our forecast by 2% from 2023 to an annual average of 13.2 million barrels per day (b/d) in 2024 and by another 4% in 2025 to 13.7 million b/d. Increasing production is led by the Permian region, which is the source of almost 50% of domestic crude oil production, followed by the Eagle Ford region and the Federal Gulf of Mexico. \u2022 OPEC+ crude oil production."
+    },
+    {
+      "id": "steo-2024-06-p003-c02",
+      "release": "2024-06",
+      "section": "Overview",
+      "page": 3,
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "13.7 million b/d. Increasing production is led by the Permian region, which is the source of almost 50% of domestic crude oil production, followed by the Eagle Ford region and the Federal Gulf of Mexico. \u2022 OPEC+ crude oil production. In our May outlook, we had assumed OPEC+ would begin to relax some voluntary production cuts beginning in the third quarter of 2024 (3Q24). In line with the group\u2019s recent announcement, we now expect OPEC+ will begin relaxing voluntary cuts in 4Q24. As a result, we expect that the extension of voluntary OPEC+ production cuts will cause global oil inventories to continue falling through 1Q25. Although we expect crude oil prices to rise from early June levels, lower-than-expected Brent prices in May mean our forecast for 2024 is $84/b, 4% lower than our May forecast. \u2022 Natural gas production. We expect U.S. marketed natural gas production to fall by 1% in 2024 because of low natural gas prices. Marketed natural gas production in the Haynesville region in our forecast falls by 9% this year and production in the Appalachia region falls by 4%. The forecast Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-06-p004-c01",
+      "release": "2024-06",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 declines are partly offset by growth of 4% in the Permian region, largely because most of the natural gas produced in the Permian is associated with oil production. We forecast U.S. marketed natural gas production will increase by 2% next year, with growth in all three of these regions, as natural gas prices rise in our forecast. \u2022 Natural gas prices. We expect that a drop in U.S. natural gas production in 2024 will continue to put upward pressure on the Henry Hub natural gas spot price. We expect that the Henry Hub spot price will average $2.50 per million British thermal units (MMBtu) this year, 13% higher than we expected last month, with prices rising from $2.12/MMBtu in May to $3.30/MMBtu in December 2024. \u2022 Electricity expenditures. This summer\u2014June through August\u2014we expect that U.S. residential electricity customers\u2019 monthly bills will average around $170, about the same as last summer. We expect that lower residential electricity prices in most areas of the country will partially offset slightly increased electricity consumption, a result of our assumption that summer temperatures will be warmer this year. \u2022 Electricity consumption. We revised our forecast for retail sales of electricity to the commercial and industrial sectors slightly upwards from our May STEO to reflect changes in our expectations of power demand from data centers. We expect commercial demand, which includes demand from data centers, in the South Atlantic to increase by 5% in 2024 and 2% in 2025. We expect West South Central commercial sector demand will increase by 3% this year and 1% next year."
+    },
+    {
+      "id": "steo-2024-06-p004-c02",
+      "release": "2024-06",
+      "section": "Overview",
+      "page": 4,
+      "series": [
+        "wti",
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "commercial demand, which includes demand from data centers, in the South Atlantic to increase by 5% in 2024 and 2% in 2025. We expect West South Central commercial sector demand will increase by 3% this year and 1% next year. Notable forecast changes Current forecast: June 11, 2024; previous forecast: May 7, 2024 2024 2025 Brent spot price (dollars per barrel) $84 $85 Previous forecast $88 $85 Percentage change -4.1% 0.0% Retail diesel price (dollars per gallon) $3.90 $4.00 Previous forecast $4.00 $4.20 Percentage change -2.9% -3.9% Retail gasoline price (dollars per gallon) $3.40 $3.50 Previous forecast $3.50 $3.50 Percentage change -3.3% -1.9% Henry Hub spot price (dollars per million British thermal units) $2.50 $3.20 Previous forecast $2.20 $3.10 Percentage change 12.8% 5.1% Natural gas inventories (billion cubic feet) 3,340 3,260 Previous forecast 3,520 3,410 Percentage change -5.2% -4.5% Data source: U.S. Energy Information Administration, Short-Term Energy Outlook"
+    },
+    {
+      "id": "steo-2024-06-p005-c01",
+      "release": "2024-06",
+      "section": "Global Oil Markets",
+      "page": 5,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 Global Oil Markets Global oil prices and inventories The Brent crude oil spot price averaged $82 per barrel (b) in May, down $8/b from April. Daily spot prices also initially fell following the OPEC+ announcement on June 2, closing at $78/b on June 6. The extension of OPEC+ cuts through 3Q24 led us to reduce our forecast for OPEC+ oil production for the rest of 2024. We expect less OPEC+ production for the rest of this year will cause Brent prices to rise to an average of $85/b during the second half of 2024 (2H24). Because of less OPEC+ production, we expect more oil will be withdrawn from global inventories in 2H24 than we did last month. Despite more inventory draws in this month\u2019s forecast, we lowered our expectation for the annual average Brent price in 2024 compared with the May STEO to reflect the lower starting point for the forecast resulting from the recent price decline. In our May outlook, we had assumed OPEC+ would begin to relax some voluntary production cuts beginning in 3Q24. We now expect OPEC+ will not begin relaxing voluntary cuts until 4Q24, in line with the group\u2019s recent announcement. Although crude oil prices initially fell following the OPEC+ announcement, we expect the extension of all voluntary cuts through 3Q24 will cause global oil inventories to continue falling through 1Q25 and put upward pressure on oil prices over that period. Global oil inventories fell by an estimated 0.3 million barrels per day (b/d) in the first half of 2024 (1H24), and we expect they will decrease by an average of 0.6 million b/d from 3Q24 through 1Q25."
+    },
+    {
+      "id": "steo-2024-06-p006-c01",
+      "release": "2024-06",
+      "section": "Global Oil Markets",
+      "page": 6,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 As a result, we expect oil prices will increase to an average of $87/b in 4Q24 and $88/b in 1Q25. As global oil inventories rise during most of 2025, we forecast the Brent crude oil price will gradually fall to an average of $83/b by 4Q25. Global oil production We expect OPEC+ will largely adhere to production targets announced on June 2. The announcement extends the additional voluntary production cuts by countries such as Saudi Arabia and Russia, which were set to expire at the end of June 2024, through September 2024. Beginning in October, these member countries plan to gradually phase out their production cuts on a monthly basis through the end of September 2025. In addition, the round of production cuts that OPEC+ participants announced in April 2023 and were set to expire at the end of 2024 were also extended through the end of 2025. Given the extension of these production cuts, our expectation is that OPEC+ crude oil production will follow these new targets until early 2025. At that time, we expect that some OPEC+ producers will keep production below the targets in an effort to limit global oil inventory builds. Although OPEC+ cuts are limiting growth in world oil production, we estimate that production growth outside of OPEC+ will remain strong. Forecast production outside of OPEC+ increases by almost 2.0 million b/d in 2024, led by increasing production from the United States, Canada, Brazil, and increasingly Guyana."
+    },
+    {
+      "id": "steo-2024-06-p007-c01",
+      "release": "2024-06",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 In 2025, we expect that global production of liquid fuels will increase by 2.2 million b/d. As the gradual phaseout of the first round of OPEC+ voluntary production cuts unfolds throughout the year, OPEC+ production increases by 0.7 million b/d combined with 1.4 million b/d of production growth from countries outside of OPEC+. Global oil consumption We forecast that global consumption of liquid fuels will increase by 1.1 million b/d in 2024 and 1.5 million b/d in 2025. Most of the expected growth is from non-OECD countries, which increase their liquid fuels consumption by 1.1 million b/d in 2024 and 1.3 million b/d in 2025. The growth in non-OECD consumption is led by China and India, which we expect will increase consumption by a combined 0.6 million b/d in 2024 and 0.7 million b/d in 2025. In addition, we expect an increase in liquid fuels consumption from non-OECD Asia because of increased bunker fuel demand driven by Red Sea disruptions and longer shipping routes for tankers. We expect increases related to bunker fuels will contribute around 10% of total oil consumption growth in 2024. In OECD countries, liquid fuels consumption stays relatively flat in 2024 and increases by 0.3 million b/d in 2025. U.S. Petroleum Products U.S. crude oil production We forecast U.S. crude oil production will grow by 2% in 2024 and average 13.2 million barrels per day (b/d) for the year and a further 4% in 2025. If our forecast is realized, U.S. crude oil production would set new annual records in both 2024 and 2025. In Table 4a of the June STEO, we introduce more detail for the regional breakout of our U.S."
+    },
+    {
+      "id": "steo-2024-06-p007-c02",
+      "release": "2024-06",
+      "section": "Global Oil Markets",
+      "page": 7,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "4% in 2025. If our forecast is realized, U.S. crude oil production would set new annual records in both 2024 and 2025. In Table 4a of the June STEO, we introduce more detail for the regional breakout of our U.S. crude oil production forecast. Comparing the regions, we forecast the Permian region, mostly in Texas, will contribute almost two-thirds of all U.S. crude oil production growth through December 2025. This share"
+    },
+    {
+      "id": "steo-2024-06-p008-c01",
+      "release": "2024-06",
+      "section": "Global Oil Markets",
+      "page": 8,
+      "series": [
+        "wti"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 continues a decade-long trend of the Permian region leading crude oil production growth in the United States. The Permian region\u2019s proximity to crude oil refining and export terminals on the Gulf Coast, established takeaway capacity, and improved new well productivity support crude oil production growth in the region. The Egale Ford and the Federal Offshore Gulf of Mexico regions will contribute the second- and third-largest shares (15% each). In Table 10a of the June STEO, we introduce data on drilling productivity metrics formerly published in our Drilling Productivity Report. Recent data on crude oil production from newly completed wells suggest operators in the Permian, Eagle Ford, and Bakken regions have noticeably increased their productivity on a per-rig basis over the past 18 months. Distillate crack spreads Distillate crack spreads (the difference between the wholesale price of diesel and crude oil) in April and May averaged almost 50 cents per gallon (gal), close to recent lows seen in January 2022. Le ss- than- usual distillate consumption o ver the last few months is the primary cause of recent narrow ing in distillate crack spreads. We forecast distillate crack spreads will remain lower than last year through the summer and will then increase toward the end of the year when more distillate is used for heating and the corn harvest. We expect distillate crack spreads to increase to about 75 cents/gal in 4Q24, which is still about 10 cents/gal less than in 4Q23. In 2025, we forecast distillate crack spreads will increase overall as some refinery capacity comes offline and lower-than-average distillate inventories keep upward pressure on prices. We estimate U.S."
+    },
+    {
+      "id": "steo-2024-06-p009-c01",
+      "release": "2024-06",
+      "section": "Natural Gas",
+      "page": 9,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 subdued since the start of the year as measured by the American Trucking Association\u2019s truck tonnage index. We expect manufacturing activity will increase over the next 18 months, supporting trucking demand and increasing distillate consumption. At the same time, we expect increasing substitution of biofuels in place of petroleum distillate will continue as renewable diesel production increases, which could limit consumption of petroleum-based distillate. Renewable diesel and biodiesel grew as a share of total distillate consumption from 5% in 2021 to 7% in 2023. We forecast the share of distillate consumption made up of biofuels will increase to 9% in 2024. Natural Gas Natural gas production With the introduction of new natural gas production data tables in this month\u2019s STEO, we now provide data and analysis for U.S. marketed natural gas production by region in the Lower 48 states. Table 5a includes historical and forecast production data for the Appalachia, Bakken, Eagle Ford, Haynesville, and Permian regions specifically. The rest of Lower 48 states category includes U.S. producing areas outside these regions."
+    },
+    {
+      "id": "steo-2024-06-p010-c01",
+      "release": "2024-06",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "wti",
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 We expect U.S. marketed natural gas production to be down 1% this year, led by a 9% decline in the Haynesville region and 4% decline in the Appalachia region as some producers have limited development and production because of low natural gas prices. We estimate U.S. marketed natural gas production averaged 110 billion cubic feet per day (Bcf/d) in May, a 3% decrease from 1Q24. Production in the Haynesville region was 15% lower in May than in 1Q24, and production in the Appalachia region decreased 3%. Production in the Haynesville and Appalachia regions is driven by natural gas prices, which reached record lows in early 2024. Low natural gas prices encouraged producers in the Appalachia and Haynesville regions, in particular, to curtail production until market conditions changed. Natural gas production in the Permian region, which is mostly associated natural gas from oil wells, is driven by crude oil production. Unlike regions that focus more on natural gas production not associated with oil wells, natural gas production in the Permian region remained almost flat in May compared with 1Q24 as crude oil production in the Permian continued to grow. We expect marketed natural gas production to increase by 2% in 2025, with production rising in most regions in the Lower 48 states. The increase in U.S. natural gas production in 2025 is the result of a combination of higher natural gas prices, which will incentivize more drilling in the natural gas- producing Appalachia and Haynesville regions, and more associated natural gas production in the Permian region. Pipeline takeaway capacity additions in the Northeast and Permian regions will support increased production. Natural gas prices and storage We expect the U.S."
+    },
+    {
+      "id": "steo-2024-06-p010-c02",
+      "release": "2024-06",
+      "section": "Natural Gas",
+      "page": 10,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "natural gas- producing Appalachia and Haynesville regions, and more associated natural gas production in the Permian region. Pipeline takeaway capacity additions in the Northeast and Permian regions will support increased production. Natural gas prices and storage We expect the U.S. benchmark Henry Hub natural gas spot price to rise in the summer, averaging just over $2.60 per million British thermal units (MMBtu) in 3Q24, up from an average of $2.12/MMBtu in May. Because of relatively flat production through the second half of 2024 and a seasonal increase in"
+    },
+    {
+      "id": "steo-2024-06-p011-c01",
+      "release": "2024-06",
+      "section": "Natural Gas",
+      "page": 11,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 demand from the electric power sector, we expect storage injections will continue to be below the five- year average (2019\u20132023), helping support higher prices. Storage injections two months into this injection season (April\u2013October) have averaged 12% below the five-year average injections for this period. Nevertheless, U.S. storage inventories are starting the summer with more natural gas than usual. Although we forecast an increase in natural gas prices for the summer months as storage inventories rise by less than the five-year average, we expect inventories will remain above the five-year average and keep prices below $3.00/MMBtu on average in 3Q24, similar to the $2.59/MMBtu average in 3Q23. Natural gas storage inventories were 24% above the five-year average at the end of May, and we forecast storage inventories to end the summer injection season on October 31 at 6% above the five- year average. If U.S. natural gas production is lower than our forecast and consumption in the electric power sector to meet air-conditioning demand increases more than we expect, natural gas prices could be higher than forecast."
+    },
+    {
+      "id": "steo-2024-06-p013-c01",
+      "release": "2024-06",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 13,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 The largest revisions to the forecast are in the South Atlantic and West South Central regions, which together account for 40% of U.S. commercial electricity demand. We now expect that commercial consumption in the South Atlantic will rise by 5% in 2024 and 2% in 2025, while West South Central demand will increase 3% this year and 1% next year. Data center developments are evolving rapidly, and we plan to re-evaluate our upcoming forecasts as we receive more information. Electricity generation We expect that U.S. electricity generation will grow by 3%, or 130 billion kilowatthours (BkWh), in 2024 and by 1%, or 40 BkWh, in 2025. The largest source of increase in power generation is coming from renewable energy sources, with solar alone accounting for more than 70% of the increase in U.S. generation. We expect that the U.S. electric power sector will use solar energy to produce 5% of all U.S. generation in 2024 and 7% in 2025, up from a generation share of 4% in 2023. Wind power\u2019s contribution to generation growth is beginning to flatten. Although we expect wind generation to increase by 5% in 2024 and 3% in 2025, because of growth in other generation sources, its share remains at 11% of total generation in both 2024 and 2025, similar to 2023. Natural gas provides a forecast 42% of U.S. generation in 2024, the largest share and about the same as last year. We forecast the natural gas share to fall to 41% in 2025 in response to growing generation from renewables and relatively little new natural gas-fired capacity coming online."
+    },
+    {
+      "id": "steo-2024-06-p013-c02",
+      "release": "2024-06",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 13,
+      "series": [
+        "henry_hub"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "in 2024, the largest share and about the same as last year. We forecast the natural gas share to fall to 41% in 2025 in response to growing generation from renewables and relatively little new natural gas-fired capacity coming online. The forecast share of generation from coal falls from 17% in 2023 to 16% this year and 15% in 2025, with 15 gigawatts of coal- fired capacity set to be retired through the end of next year. Coal markets With an upward revision in our forecast of U.S. electricity demand as well as expected increases in the price of natural gas, we forecast that coal consumption by the electric power sector will total more than 380 million short tons (MMst) in 2024 and about 360 MMst in 2025. This amount is still less than electric"
+    },
+    {
+      "id": "steo-2024-06-p015-c01",
+      "release": "2024-06",
+      "section": "Electricity, Coal, and Renewables",
+      "page": 15,
+      "series": [
+        "henry_hub",
+        "regular_gasoline"
+      ],
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun24.pdf",
+      "source_checksum": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+      "text": "June 2024 slowing employment growth, our forecast assumes the U.S. unemployment rate will remain near 3.8% through 2024 and rise above 4.0% by the end of 2025. The macroeconomic forecasts are based on S&P Global\u2019s macroeconomic model. We incorporate STEO energy price forecasts into the model to obtain the final macroeconomic assumptions. Emissions We expect U.S. energy-related carbon dioxide (CO2) emissions to be relatively unchanged in 2024 from 2023 and to decrease by almost 1% in 2025. We forecast CO2 emissions from natural gas rise by 1% in 2024, offsetting a similar decline in coal emissions. Petroleum emissions are unchanged as increasing jet fuel consumption offsets falling emissions from diesel fuel and gasoline. We expect slightly less total CO2 emissions in 2025 compared with this year. CO2 emissions vary for some fuels seasonally as well as annually. One notable example is motor gasoline, which makes up about half of U.S. energy-related petroleum emissions. Although we do not expect annual emissions from motor gasoline to change significantly over the forecast, they do vary noticeably within the year. Namely, motor gasoline emissions are typically highest during the summer season (the second and third quarters of the year) because this is a popular time for vacation and travel. We forecast 6% more motor gasoline CO 2 emissions for this period than in the first quarter and 3% more than in the fourth quarter for both 2024 and 2025."
     }
   ]
 }

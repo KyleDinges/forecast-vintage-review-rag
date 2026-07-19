@@ -4,17 +4,10 @@ import json
 from pathlib import Path
 
 from forecast_vintage_review.config import Settings
+from evaluations.run_deterministic_evaluation import ranking_metrics
 from forecast_vintage_review.services import build_retrieval_query, rerank_with_ollama, resolve_question_scope
 from forecast_vintage_review.schemas import QuestionRequest
 from forecast_vintage_review.workflow import RETRIEVER
-
-
-def _metrics(ranks: list[int | None]) -> dict:
-    eligible = [rank for rank in ranks if rank is not None]
-    return {
-        "Recall@k": round(sum(rank is not None for rank in ranks) / len(ranks), 4) if ranks else None,
-        "MRR": round(sum(1 / rank for rank in eligible) / len(ranks), 4) if ranks else None,
-    }
 
 
 def main() -> None:
@@ -23,10 +16,10 @@ def main() -> None:
         print('{"status":"skipped","reason":"OLLAMA_BASE_URL is not configured"}')
         return
     cases = json.loads((Path(__file__).parent / "cases.json").read_text(encoding="utf-8"))
-    bm25_ranks: list[int | None] = []
-    semantic_ranks: list[int | None] = []
+    bm25_rankings: list[tuple[list[str], set[str]]] = []
+    semantic_rankings: list[tuple[list[str], set[str]]] = []
     for case in cases:
-        if not case["expected_passages"]:
+        if not case.get("relevant_passages"):
             continue
         resolution = resolve_question_scope(QuestionRequest(question=case["question"]))
         if resolution.request is None:
@@ -37,11 +30,10 @@ def main() -> None:
         if reason:
             print(json.dumps({"status": "skipped", "reason": reason}))
             return
-        expected = set(case["expected_passages"])
-        rank = lambda rows: next((index + 1 for index, row in enumerate(rows) if row.passage.citation.id in expected), None)
-        bm25_ranks.append(rank(candidates))
-        semantic_ranks.append(rank(reranked))
-    print(json.dumps({"status": "complete", "case_count": len(bm25_ranks), "bm25": _metrics(bm25_ranks), "bm25_plus_semantic_reranking": _metrics(semantic_ranks)}, indent=2))
+        relevant = set(case["relevant_passages"])
+        bm25_rankings.append(([row.passage.citation.id for row in candidates], relevant))
+        semantic_rankings.append(([row.passage.citation.id for row in reranked], relevant))
+    print(json.dumps({"status": "complete", "case_count": len(bm25_rankings), "bm25": ranking_metrics(bm25_rankings), "bm25_plus_semantic_reranking": ranking_metrics(semantic_rankings)}, indent=2))
 
 
 if __name__ == "__main__":

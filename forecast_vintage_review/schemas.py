@@ -54,6 +54,7 @@ class ReviewRequest(BaseModel):
     target_months: list[str] = Field(min_length=1, max_length=12)
     intent: ReviewIntent = ReviewIntent.COMBINED
     revision_pair: RevisionPair | None = None
+    retrieval_text: str | None = Field(default=None, exclude=True)
     enhanced: bool = False
     debug: bool = False
 
