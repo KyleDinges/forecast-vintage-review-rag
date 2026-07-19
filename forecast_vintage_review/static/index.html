@@ -20,6 +20,7 @@
       <label><input type="checkbox" name="series" value="henry_hub" checked /> Henry Hub</label>
       <label><input type="checkbox" name="series" value="regular_gasoline" checked /> Regular gasoline</label><br />
       <label>Target month <select id="month"><option>2024-06</option><option>2024-07</option><option>2024-08</option><option>2024-09</option><option>2024-10</option><option selected>2024-11</option></select></label>
+      <label><input id="rerank" type="checkbox" /> optional local embedding rerank</label>
       <label><input id="debug" type="checkbox" /> developer debug</label>
       <button id="run">Run review</button>
     </fieldset>
@@ -39,9 +40,9 @@
       document.getElementById('run').onclick = () => post('/v1/reviews/accuracy', {
         series: [...document.querySelectorAll('input[name=series]:checked')].map(node => node.value),
         forecast_releases: ['2024-01','2024-02','2024-03','2024-04','2024-05','2024-06'],
-        target_months: [document.getElementById('month').value], intent: 'combined', debug: document.getElementById('debug').checked
+        target_months: [document.getElementById('month').value], intent: 'combined', rerank: document.getElementById('rerank').checked, debug: document.getElementById('debug').checked
       });
-      document.getElementById('ask').onclick = () => post('/v1/reviews/question', {question: document.getElementById('question').value, debug: document.getElementById('debug').checked});
+      document.getElementById('ask').onclick = () => post('/v1/reviews/question', {question: document.getElementById('question').value, rerank: document.getElementById('rerank').checked, debug: document.getElementById('debug').checked});
     </script>
   </body>
 </html>

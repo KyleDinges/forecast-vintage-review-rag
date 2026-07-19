@@ -1,4 +1,4 @@
-"""Compare fixed-corpus BM25 retrieval with optional local persisted-embedding reranking."""
+"""Compare BM25 with optional local persisted-embedding reranking and emit a retention decision."""
 
 import json
 from pathlib import Path
@@ -33,7 +33,22 @@ def main() -> None:
         relevant = set(case["relevant_passages"])
         bm25_rankings.append(([row.passage.citation.id for row in candidates], relevant))
         semantic_rankings.append(([row.passage.citation.id for row in reranked], relevant))
-    print(json.dumps({"status": "complete", "case_count": len(bm25_rankings), "bm25": ranking_metrics(bm25_rankings), "bm25_plus_semantic_reranking": ranking_metrics(semantic_rankings)}, indent=2))
+    bm25 = ranking_metrics(bm25_rankings)
+    reranked = ranking_metrics(semantic_rankings)
+    improves_primary_metrics = reranked["MRR"] > bm25["MRR"] and reranked["nDCG@5"] > bm25["nDCG@5"]
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "case_count": len(bm25_rankings),
+                "bm25": bm25,
+                "bm25_plus_embedding_reranking": reranked,
+                "retention_criterion": "retain only when both MRR and nDCG@5 strictly improve over BM25",
+                "retention_decision": "keep_embedding_reranker" if improves_primary_metrics else "remove_embedding_reranker",
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

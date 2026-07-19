@@ -4,6 +4,15 @@ Durable project decisions that affect business logic, product behavior, data int
 
 ## Decision Log
 
+### 2026-07-19 - Retain Ollama Only as an Evaluated Embedding Reranker
+
+- **Decision:** Remove generative Ollama report composition. Retain the optional local Ollama integration solely for embedding reranking of the metadata-filtered BM25 candidates when `rerank=true`.
+- **Context:** The system's deterministic report already derives its calculations, citations, and prose from a validated `EvidencePacket`; generative composition added operational complexity without adding a necessary capability.
+- **Rationale:** Reranking has a measurable retrieval role on the fixed 17-case benchmark: MRR improved from 0.5157 to 0.6176 and nDCG@5 from 0.6208 to 0.6996, while Recall@5 remained 0.9412. The integration is retained only because both primary rank metrics strictly improved.
+- **Implications:** All API narratives are deterministic. The optional reranker may only reorder already metadata-filtered BM25 candidates and must preserve BM25 order if its local service or persisted matrix is unavailable. Future model or corpus changes must rerun the comparison; remove the integration if it no longer strictly improves both MRR and nDCG@5.
+- **Status:** Active.
+- **References:** `forecast_vintage_review/services.py`, `forecast_vintage_review/workflow.py`, `evaluations/run_optional_ollama_evaluation.py`, `evaluations/cases.json`.
+
 ### 2026-07-18 - Keep a Fixed Offline Corpus for the RAG System
 
 - **Decision:** Expand the committed January-June 2024 EIA passage corpus and its evaluation instead of replacing the architecture with live PDF retrieval, a vector database, or a generic chat interface.

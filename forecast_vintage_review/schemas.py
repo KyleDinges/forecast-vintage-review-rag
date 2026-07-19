@@ -55,7 +55,7 @@ class ReviewRequest(BaseModel):
     intent: ReviewIntent = ReviewIntent.COMBINED
     revision_pair: RevisionPair | None = None
     retrieval_text: str | None = Field(default=None, exclude=True)
-    enhanced: bool = False
+    rerank: bool = False
     debug: bool = False
 
     @model_validator(mode="after")
@@ -71,7 +71,7 @@ class ReviewRequest(BaseModel):
 
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
-    enhanced: bool = False
+    rerank: bool = False
     debug: bool = False
 
 
@@ -166,6 +166,5 @@ class ReviewResponse(BaseModel):
     resolution: ScopeResolution
     packet: EvidencePacket | None = None
     narrative: str | None = None
-    composer: Literal["deterministic", "ollama", "fallback"] | None = None
     stages: list[str] = []
     debug: dict | None = None
