@@ -7,6 +7,6 @@
 - **Recall@k:** one when that acceptable ID appears in the selected top-k citation IDs; zero otherwise.
 - **MRR:** reciprocal rank of the first acceptable ID, or zero when none is selected.
 - **Grounding:** `grounded` requires two positive-score passages under the current deterministic rule. It describes source-context availability, not causal certainty.
-- **Numerical consistency:** the evaluator recomputes MAE and mean bias from returned complete error rows, then compares them to `aggregate_metrics`.
+- **Numerical consistency:** the evaluator recomputes MAE and mean bias from returned complete error rows for each series, then compares them to `error_metrics_by_series`.
 
 Some fixtures deliberately have no required passage. They still exercise scope and numerical behavior without turning the suite into a claim that every accurate calculation requires prose evidence.

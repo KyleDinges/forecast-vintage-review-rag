@@ -142,7 +142,9 @@ class ForecastRevision(BaseModel):
     reason: str | None = None
 
 
-class AggregateMetrics(BaseModel):
+class SeriesErrorMetrics(BaseModel):
+    series: Series
+    unit: str
     complete_error_count: int
     mae: float | None = None
     mean_bias: float | None = None
@@ -153,7 +155,7 @@ class EvidencePacket(BaseModel):
     scope: ReviewRequest
     forecast_errors: list[ForecastError]
     forecast_revisions: list[ForecastRevision]
-    aggregate_metrics: AggregateMetrics
+    error_metrics_by_series: list[SeriesErrorMetrics]
     citations: list[Citation]
     grounding: GroundingStatus
     qualification: str

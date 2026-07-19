@@ -68,6 +68,8 @@ Refreshes are a reviewed source-data change: update the attributed passage corpu
 
 Every source value retains release, target month, source cell, source unit, canonical unit, and one of `forecast`, `estimated`, or `historical`. The EIA Dates sheet supplies the historical flag; this v1 corpus does not invent estimated values. The December workbook changes regular-gasoline units, so the corpus preserves source values and explicitly normalizes earlier cents-per-gallon values to canonical dollars per gallon.
 
+Forecast-error summaries are reported separately for each series in its native unit. The application does not pool raw errors across WTI, Henry Hub, and regular gasoline because dollars per barrel, dollars per million Btu, and dollars per gallon are not directly comparable.
+
 Revision pairs are strictly ordered. Adjacent forecast releases are compared by default; an explicit pair must be earlier-to-later. A pair with a historical source value is non-comparable as a revision.
 
 ## Review order

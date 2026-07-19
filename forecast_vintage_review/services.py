@@ -14,7 +14,6 @@ from .corpus import Corpus, FORECAST_RELEASES, OBSERVATION_RELEASE
 from .embedding_matrix import load_persisted_embeddings
 from .retrieval import BM25EvidenceRetriever, RetrievedPassage
 from .schemas import (
-    AggregateMetrics,
     Citation,
     EvidencePacket,
     ForecastError,
@@ -26,6 +25,7 @@ from .schemas import (
     ReviewRequest,
     ScopeResolution,
     Series,
+    SeriesErrorMetrics,
     ValueStatus,
 )
 
@@ -136,17 +136,26 @@ def calculate_forecast_revisions(corpus: Corpus, request: ReviewRequest) -> list
     return revisions
 
 
-def aggregate_error_metrics(errors: list[ForecastError]) -> AggregateMetrics:
-    """Summarize completed forecast-error comparisons while retaining incomplete coverage."""
-    complete = [error for error in errors if error.coverage == "complete"]
-    if not complete:
-        return AggregateMetrics(complete_error_count=0, incomplete_coverage_count=len(errors))
-    return AggregateMetrics(
-        complete_error_count=len(complete),
-        mae=sum(error.absolute_error or 0 for error in complete) / len(complete),
-        mean_bias=sum(error.signed_error or 0 for error in complete) / len(complete),
-        incomplete_coverage_count=len(errors) - len(complete),
-    )
+def summarize_error_metrics_by_series(errors: list[ForecastError]) -> list[SeriesErrorMetrics]:
+    """Summarize forecast errors separately because series have incompatible native units."""
+    by_series: dict[Series, list[ForecastError]] = {}
+    for error in errors:
+        by_series.setdefault(error.series, []).append(error)
+
+    summaries = []
+    for series, series_errors in by_series.items():
+        complete = [error for error in series_errors if error.coverage == "complete"]
+        summaries.append(
+            SeriesErrorMetrics(
+                series=series,
+                unit=series_errors[0].unit,
+                complete_error_count=len(complete),
+                mae=(sum(error.absolute_error or 0 for error in complete) / len(complete)) if complete else None,
+                mean_bias=(sum(error.signed_error or 0 for error in complete) / len(complete)) if complete else None,
+                incomplete_coverage_count=len(series_errors) - len(complete),
+            )
+        )
+    return summaries
 
 
 def retrieve_context(retriever: BM25EvidenceRetriever, request: ReviewRequest) -> list[RetrievedPassage]:
@@ -212,7 +221,7 @@ def make_evidence_packet(request: ReviewRequest, errors: list[ForecastError], re
         scope=request,
         forecast_errors=errors,
         forecast_revisions=revisions,
-        aggregate_metrics=aggregate_error_metrics(errors),
+        error_metrics_by_series=summarize_error_metrics_by_series(errors),
         citations=[item.passage.citation for item in retrieved if item.matched_terms],
         grounding=grounding,
         qualification=qualification,
@@ -221,10 +230,17 @@ def make_evidence_packet(request: ReviewRequest, errors: list[ForecastError], re
 
 def compose_deterministic_report(packet: EvidencePacket) -> str:
     """Render a complete evidence-bounded report without an LLM or external service."""
-    metrics = packet.aggregate_metrics
     metric_text = "No complete historical observation comparisons were available."
-    if metrics.complete_error_count:
-        metric_text = f"Across {metrics.complete_error_count} complete comparisons, MAE was {metrics.mae:.4f} and mean bias was {metrics.mean_bias:.4f}."
+    if packet.error_metrics_by_series:
+        metric_text = " ".join(
+            f"{metrics.series.value}: {metrics.complete_error_count} complete comparisons, "
+            + (
+                f"MAE was {metrics.mae:.4f} {metrics.unit} and mean bias was {metrics.mean_bias:.4f} {metrics.unit}."
+                if metrics.complete_error_count
+                else "no complete historical observation comparisons were available."
+            )
+            for metrics in packet.error_metrics_by_series
+        )
     revision_count = sum(revision.comparable for revision in packet.forecast_revisions)
     evidence_text = "No cited contextual passage was selected." if not packet.citations else "Selected contextual passages: " + ", ".join(citation.id for citation in packet.citations) + "."
     return f"Forecast error: {metric_text} Forecast revision: {revision_count} ordered comparisons were comparable. Documented context: {packet.qualification} {evidence_text}"

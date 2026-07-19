@@ -11,6 +11,29 @@ from forecast_vintage_review.services import resolve_question_scope
 from forecast_vintage_review.workflow import run_review
 
 
+def error_metrics_are_consistent(packet) -> bool:
+    """Verify per-series metrics without pooling errors from incompatible units."""
+    errors_by_series = {}
+    for item in packet.forecast_errors:
+        errors_by_series.setdefault(item.series, []).append(item)
+    metrics_by_series = {metric.series: metric for metric in packet.error_metrics_by_series}
+    if set(metrics_by_series) != set(errors_by_series):
+        return False
+    for series, series_errors in errors_by_series.items():
+        complete = [item for item in series_errors if item.coverage == "complete"]
+        metric = metrics_by_series[series]
+        expected_mae = sum(item.absolute_error or 0 for item in complete) / len(complete) if complete else None
+        expected_mean_bias = sum(item.signed_error or 0 for item in complete) / len(complete) if complete else None
+        if (
+            metric.complete_error_count != len(complete)
+            or metric.incomplete_coverage_count != len(series_errors) - len(complete)
+            or metric.mae != expected_mae
+            or metric.mean_bias != expected_mean_bias
+        ):
+            return False
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", help="Run one labeled case by ID.")
@@ -47,13 +70,7 @@ def main() -> None:
         scores["citation_valid"].append(all(citation.source_url.startswith("https://www.eia.gov/") for citation in packet.citations))
         if case["grounding"]:
             scores["grounding_correct"].append(packet.grounding.value == case["grounding"])
-        complete = [item for item in packet.forecast_errors if item.coverage == "complete"]
-        expected_mae = sum(item.absolute_error or 0 for item in complete) / len(complete) if complete else None
-        expected_mean_bias = sum(item.signed_error or 0 for item in complete) / len(complete) if complete else None
-        scores["numeric_consistent"].append(
-            expected_mae == packet.aggregate_metrics.mae
-            and expected_mean_bias == packet.aggregate_metrics.mean_bias
-        )
+        scores["numeric_consistent"].append(error_metrics_are_consistent(packet))
     mean = lambda values: round(sum(values) / len(values), 4) if values else None
     print(json.dumps({"case_count": len(cases), "Recall@k": mean(scores["recall"]), "MRR": mean(scores["mrr"]), "metadata_filter_correctness": mean(scores["metadata_correct"]), "citation_validity": mean(scores["citation_valid"]), "unsupported_scope_classification_accuracy": mean(scores["scope_correct"]), "evidence_sufficiency_classification_accuracy": mean(scores["grounding_correct"]), "numerical_consistency": mean(scores["numeric_consistent"])}, indent=2))
 

@@ -2,7 +2,7 @@ from forecast_vintage_review.corpus import Corpus
 import pytest
 
 from forecast_vintage_review.schemas import RevisionPair, ReviewRequest, Series
-from forecast_vintage_review.services import calculate_forecast_errors, calculate_forecast_revisions, resolve_question_scope
+from forecast_vintage_review.services import calculate_forecast_errors, calculate_forecast_revisions, resolve_question_scope, summarize_error_metrics_by_series
 
 
 CORPUS = Corpus()
@@ -34,6 +34,15 @@ def test_forecast_error_uses_december_historical_observation_snapshot():
     assert error.forecast_value == 76.5
     assert error.observation_snapshot_value == 69.95
     assert round(error.signed_error or 0, 2) == 6.55
+
+
+def test_error_metrics_are_separate_for_each_series_and_unit():
+    errors = calculate_forecast_errors(CORPUS, request(series=[Series.WTI, Series.HENRY_HUB]))
+    metrics = summarize_error_metrics_by_series(errors)
+
+    assert [metric.series for metric in metrics] == [Series.WTI, Series.HENRY_HUB]
+    assert [metric.unit for metric in metrics] == ["dollars per barrel", "dollars per million Btu"]
+    assert [metric.complete_error_count for metric in metrics] == [2, 2]
 
 
 def test_revision_requires_ordered_forecast_values():
