@@ -17,9 +17,12 @@ The optional Ollama path reranks BM25 candidates with a developer-generated loca
 ## Run
 
 ```powershell
+# Includes the runtime dependencies from requirements.txt plus local test tools.
 python -m pip install -r requirements-dev.txt
 python -m uvicorn forecast_vintage_review.app:app --reload --port 8000
 ```
+
+For a runtime-only local install, use `python -m pip install -r requirements.txt` instead.
 
 Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI.
 

@@ -117,7 +117,9 @@ def finalize_node(state: ReviewState) -> dict:
     """Validate the final public response and include debug data only when requested."""
     recorded = _record(state, "validate_and_finalize")
     response = ReviewResponse(
-        resolution=state["resolution"], packet=state.get("packet"), narrative=state.get("narrative"),
+        resolution=state["resolution"].model_copy(update={"request": None}),
+        packet=state.get("packet"),
+        narrative=state.get("narrative"),
         composer=state.get("composer"), stages=recorded["stages"],
         debug=({**recorded["debug"], "fallback_reason": state.get("fallback_reason")} if state["request"].debug else None),
     )

@@ -12,6 +12,8 @@ def test_structured_review_api_returns_errors_revisions_and_context():
     body = response.json()
     assert body["packet"]["forecast_errors"]
     assert body["packet"]["forecast_revisions"]
+    assert "request" not in body["resolution"]
+    assert body["packet"]["scope"]["series"] == ["wti"]
     assert body["debug"]["retrieve_evidence"]["selected"]
 
 

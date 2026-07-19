@@ -77,7 +77,7 @@ class QuestionRequest(BaseModel):
 class ScopeResolution(BaseModel):
     status: QueryStatus
     message: str
-    request: ReviewRequest | None = None
+    request: ReviewRequest | None = Field(default=None, exclude=True)
 
 
 class ValueProvenance(BaseModel):
