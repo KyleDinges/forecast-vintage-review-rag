@@ -4,6 +4,10 @@ An evidence-bounded RAG system for reviewing historical EIA Short-Term Energy Ou
 
 The system is deliberately not a generic chat interface, a live energy forecast, or a causal explanation engine. Retrieved EIA passages document what the report discussed at the time; they never prove why a forecast error occurred.
 
+## Project decisions
+
+Durable product and system-policy decisions, including the benchmark-gated retention of embedding reranking, are recorded in [the business decision log](docs/decision-history/business-decisions.md).
+
 ## What this demonstrates
 
 - Repeatable offline ingestion of the January-June 2024 EIA STEO PDFs: page-aware text extraction, consistent chunking, section assignment, series tagging, checksums, and a committed corpus manifest.
