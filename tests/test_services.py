@@ -62,11 +62,11 @@ def test_historical_value_is_not_treated_as_a_forecast_error():
 
 
 def test_question_resolution_rejects_unrestricted_energy_questions():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What will oil prices be next year?", "enhanced": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What will oil prices be next year?", "rerank": False, "debug": False})())
     assert resolution.status.value == "unsupported"
 
 
 def test_question_resolution_treats_eia_say_as_documented_context():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about Henry Hub natural gas?", "enhanced": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about Henry Hub natural gas?", "rerank": False, "debug": False})())
     assert resolution.request is not None
     assert resolution.request.intent.value == "context"

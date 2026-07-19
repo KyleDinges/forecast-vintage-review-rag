@@ -28,9 +28,9 @@ def index() -> FileResponse:
 
 @app.get("/healthz")
 def healthz() -> dict:
-    """Report deterministic readiness and optional local-model configuration."""
+    """Report deterministic readiness and optional local reranker configuration."""
     settings = Settings.from_environment()
-    return {"status": "ok", "deterministic_mode": "ready", "ollama_configured": bool(settings.ollama_base_url)}
+    return {"status": "ok", "deterministic_mode": "ready", "reranker_configured": bool(settings.ollama_base_url)}
 
 
 @app.get("/v1/corpus/metadata")

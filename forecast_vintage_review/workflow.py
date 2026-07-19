@@ -15,7 +15,6 @@ from .services import (
     calculate_forecast_revisions,
     build_retrieval_query,
     compose_deterministic_report,
-    compose_with_ollama,
     make_evidence_packet,
     rerank_with_ollama,
     retrieve_context,
@@ -33,8 +32,6 @@ class ReviewState(TypedDict, total=False):
     retrieved: list
     packet: EvidencePacket
     narrative: str
-    composer: str
-    fallback_reason: str | None
     response: ReviewResponse
     stages: list[str]
     debug: dict
@@ -80,7 +77,7 @@ def retrieve_evidence_node(state: ReviewState) -> dict:
     )
     retrieved = retrieval.ranked
     rerank_reason = None
-    if state["request"].enhanced:
+    if state["request"].rerank:
         retrieved, rerank_reason = rerank_with_ollama(query, retrieved, SETTINGS)
     return {
         "retrieved": retrieved,
@@ -111,27 +108,12 @@ def retrieve_evidence_node(state: ReviewState) -> dict:
 def assess_evidence_node(state: ReviewState) -> dict:
     """Create the shared evidence packet and retain its grounding decision for routing."""
     packet = make_evidence_packet(state["request"], state["errors"], state["revisions"], state["retrieved"])
-    destination = "compose_ollama" if state["request"].enhanced and packet.grounding.value != "insufficient" else "compose_deterministic"
-    return {"packet": packet, **_record(state, "assess_evidence", grounding=packet.grounding.value, qualification=packet.qualification, next=destination)}
-
-
-def route_composer(state: ReviewState) -> str:
-    """Use deterministic composition for insufficient evidence or disabled enhancement."""
-    packet = state["packet"]
-    return "compose_ollama" if state["request"].enhanced and packet.grounding.value != "insufficient" else "compose_deterministic"
+    return {"packet": packet, **_record(state, "assess_evidence", grounding=packet.grounding.value, qualification=packet.qualification, next="compose_deterministic")}
 
 
 def compose_deterministic_node(state: ReviewState) -> dict:
     """Render a complete model-free report from the evidence packet."""
-    return {"narrative": compose_deterministic_report(state["packet"]), "composer": "deterministic", **_record(state, "compose_deterministic")}
-
-
-def compose_ollama_node(state: ReviewState) -> dict:
-    """Attempt optional local synthesis and record a safe deterministic fallback reason."""
-    narrative, fallback_reason = compose_with_ollama(state["packet"], SETTINGS)
-    if fallback_reason:
-        return {"narrative": compose_deterministic_report(state["packet"]), "composer": "fallback", "fallback_reason": fallback_reason, **_record(state, "compose_ollama", result="fallback", reason=fallback_reason)}
-    return {"narrative": narrative, "composer": "ollama", **_record(state, "compose_ollama", result="ollama")}
+    return {"narrative": compose_deterministic_report(state["packet"]), **_record(state, "compose_deterministic")}
 
 
 def finalize_node(state: ReviewState) -> dict:
@@ -141,8 +123,8 @@ def finalize_node(state: ReviewState) -> dict:
         resolution=state["resolution"].model_copy(update={"request": None}),
         packet=state.get("packet"),
         narrative=state.get("narrative"),
-        composer=state.get("composer"), stages=recorded["stages"],
-        debug=({**recorded["debug"], "fallback_reason": state.get("fallback_reason")} if state["request"].debug else None),
+        stages=recorded["stages"],
+        debug=recorded["debug"] if state["request"].debug else None,
     )
     return {"response": response, **recorded}
 
@@ -171,7 +153,6 @@ def build_review_graph():
     graph.add_node("retrieve_evidence", retrieve_evidence_node)
     graph.add_node("assess_evidence", assess_evidence_node)
     graph.add_node("compose_deterministic", compose_deterministic_node)
-    graph.add_node("compose_ollama", compose_ollama_node)
     graph.add_node("finalize", finalize_node)
     graph.add_node("finalize_unresolved", finalize_unresolved_node)
     graph.add_edge(START, "resolve_scope")
@@ -179,9 +160,8 @@ def build_review_graph():
     graph.add_edge("load_vintages", "calculate_metrics")
     graph.add_edge("calculate_metrics", "retrieve_evidence")
     graph.add_edge("retrieve_evidence", "assess_evidence")
-    graph.add_conditional_edges("assess_evidence", route_composer, {"compose_deterministic": "compose_deterministic", "compose_ollama": "compose_ollama"})
+    graph.add_edge("assess_evidence", "compose_deterministic")
     graph.add_edge("compose_deterministic", "finalize")
-    graph.add_edge("compose_ollama", "finalize")
     graph.add_edge("finalize", END)
     graph.add_edge("finalize_unresolved", END)
     return graph.compile()

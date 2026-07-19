@@ -8,7 +8,6 @@ def test_graph_routes_insufficient_context_to_deterministic_report_with_debug_tr
     request = ReviewRequest(series=[Series.REGULAR_GASOLINE], forecast_releases=["2024-04", "2024-05", "2024-06"], target_months=["2024-11"], debug=True)
     with patch("forecast_vintage_review.workflow.RETRIEVER.search", return_value=RetrievalResult(102, 0, [])):
         response = run_review(request)
-    assert response.composer == "deterministic"
     assert response.packet is not None
     assert response.debug is not None
     assert "retrieve_evidence" in response.debug
@@ -32,10 +31,11 @@ def test_graph_returns_unsupported_scope_before_retrieval():
     assert response.packet is None
 
 
-def test_fake_ollama_failure_uses_deterministic_fallback_and_records_reason():
-    request = ReviewRequest(series=[Series.WTI], forecast_releases=["2024-01", "2024-02"], target_months=["2024-11"], enhanced=True, debug=True)
-    with patch("forecast_vintage_review.workflow.compose_with_ollama", return_value=(None, "Fake Ollama output failed validation.")):
+def test_reranker_failure_preserves_bm25_results_and_records_reason():
+    request = ReviewRequest(series=[Series.WTI], forecast_releases=["2024-01", "2024-02"], target_months=["2024-11"], rerank=True, debug=True)
+    with patch("forecast_vintage_review.workflow.rerank_with_ollama", side_effect=lambda query, candidates, settings: (candidates, "Fake local reranker unavailable.")):
         response = run_review(request)
-    assert response.composer == "fallback"
     assert response.debug is not None
-    assert response.debug["fallback_reason"] == "Fake Ollama output failed validation."
+    assert response.debug["retrieve_evidence"]["reranker_fallback_reason"] == "Fake local reranker unavailable."
+    assert "compose_deterministic" in response.stages
+    assert response.narrative is not None

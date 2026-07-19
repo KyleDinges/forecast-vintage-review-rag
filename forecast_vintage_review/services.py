@@ -93,7 +93,7 @@ def resolve_question_scope(question_request: QuestionRequest) -> ScopeResolution
             target_months=months,
             intent=intent,
             retrieval_text=question_request.question,
-            enhanced=question_request.enhanced,
+            rerank=question_request.rerank,
             debug=question_request.debug,
         ),
     )
@@ -225,7 +225,7 @@ def assess_grounding(retrieved: list[RetrievedPassage]) -> tuple[GroundingStatus
 
 
 def make_evidence_packet(request: ReviewRequest, errors: list[ForecastError], revisions: list[ForecastRevision], retrieved: list[RetrievedPassage]) -> EvidencePacket:
-    """Create the single validated packet consumed by deterministic and optional Ollama composers."""
+    """Create the single validated packet consumed by deterministic reporting."""
     grounding, qualification = assess_grounding(retrieved)
     return EvidencePacket(
         scope=request,
@@ -254,29 +254,3 @@ def compose_deterministic_report(packet: EvidencePacket) -> str:
     revision_count = sum(revision.comparable for revision in packet.forecast_revisions)
     evidence_text = "No cited contextual passage was selected." if not packet.citations else "Selected contextual passages: " + ", ".join(citation.id for citation in packet.citations) + "."
     return f"Forecast error: {metric_text} Forecast revision: {revision_count} ordered comparisons were comparable. Documented context: {packet.qualification} {evidence_text}"
-
-
-def compose_with_ollama(packet: EvidencePacket, settings: Settings) -> tuple[str | None, str | None]:
-    """Ask an optional local model for prose and return a fallback reason on any invalid result."""
-    if not settings.ollama_base_url:
-        return None, "Ollama is not configured."
-    prompt = (
-        "Write a concise historical forecast-review narrative from this evidence packet. Do not add facts, citations, "
-        "or numerical claims not present in the packet. Return JSON with summary and citation_ids only.\n"
-        + packet.model_dump_json()
-    )
-    payload = json.dumps({"model": settings.ollama_chat_model, "prompt": prompt, "stream": False}).encode()
-    try:
-        request = urllib.request.Request(settings.ollama_base_url.rstrip("/") + "/api/generate", data=payload, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=20) as response:  # noqa: S310 - caller controls optional local URL
-            result = json.loads(response.read().decode())
-        candidate = json.loads(result["response"])
-        allowed_ids = {citation.id for citation in packet.citations}
-        summary = candidate.get("summary")
-        if not isinstance(summary, str) or not set(candidate.get("citation_ids", [])).issubset(allowed_ids):
-            return None, "Ollama response failed citation validation."
-        if re.search(r"\d", summary):
-            return None, "Ollama numerical claims are rejected; computed metrics remain deterministic."
-        return summary, None
-    except (OSError, KeyError, ValueError, TypeError, urllib.error.URLError) as exc:
-        return None, f"Ollama enhancement failed: {type(exc).__name__}."

@@ -20,18 +20,28 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", help="Optional local Ollama URL; otherwise use OLLAMA_BASE_URL.")
     parser.add_argument("--model", help="Optional embedding model; otherwise use OLLAMA_EMBEDDING_MODEL.")
+    parser.add_argument("--batch-size", type=int, default=16, help="Passages per local embedding request (default: 16).")
     args = parser.parse_args()
     settings = Settings.from_environment()
     base_url = args.base_url or settings.ollama_base_url
     model = args.model or settings.ollama_embedding_model
     if not base_url:
         raise SystemExit("Set OLLAMA_BASE_URL or pass --base-url before building optional embeddings.")
+    if args.batch_size < 1:
+        raise SystemExit("--batch-size must be at least 1.")
     corpus = Corpus()
     texts = [passage.text for passage in corpus.passages]
-    payload = json.dumps({"model": model, "input": texts}).encode()
-    request = urllib.request.Request(base_url.rstrip("/") + "/api/embed", data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 - developer supplies a local URL
-        vectors = json.loads(response.read().decode())["embeddings"]
+    vectors: list[list[float]] = []
+    for start in range(0, len(texts), args.batch_size):
+        batch = texts[start : start + args.batch_size]
+        payload = json.dumps({"model": model, "input": batch}).encode()
+        request = urllib.request.Request(base_url.rstrip("/") + "/api/embed", data=payload, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 - developer supplies a local URL
+            batch_vectors = json.loads(response.read().decode())["embeddings"]
+        if len(batch_vectors) != len(batch):
+            raise SystemExit("Ollama returned a vector count that does not match an embedding batch.")
+        vectors.extend(batch_vectors)
+        print(f"Embedded {len(vectors)}/{len(texts)} passages.")
     if len(vectors) != len(corpus.passages):
         raise SystemExit("Ollama returned a vector count that does not match the passage corpus.")
     MATRIX_PATH.write_text(

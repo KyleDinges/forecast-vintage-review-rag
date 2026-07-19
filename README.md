@@ -8,7 +8,7 @@ The system is deliberately not a generic chat interface, a live energy forecast,
 
 - Repeatable offline ingestion of the January-June 2024 EIA STEO PDFs: page-aware text extraction, consistent chunking, section assignment, series tagging, checksums, and a committed corpus manifest.
 - Retrieval that applies release and series metadata filters before BM25 ranking, then optionally reranks the fixed candidate set with local persisted embeddings.
-- An evidence packet that constrains generated prose: the model cannot add calculations, facts, or citations not present in the packet.
+- A typed evidence packet and deterministic report renderer: runtime prose, calculations, facts, and citations are all derived from validated local artifacts.
 - Retrieval evaluation with hard negatives, Recall@1/3/5, MRR, nDCG@5, metadata-filter checks, citation validity, and insufficient-evidence coverage.
 - Typed FastAPI contracts, debug-level ranking observability, deterministic fallbacks, corpus verification, tests, and a Docker runtime.
 
@@ -17,7 +17,7 @@ The system is deliberately not a generic chat interface, a live energy forecast,
 - Runtime loads only committed artifacts under `data/corpus/`; it never fetches PDFs, calls a vector database, or requires a model/network connection.
 - Forecast error, revision, and per-series error metrics remain deterministic services with source-cell provenance.
 - Metadata filtering always occurs before ranking.
-- The optional Ollama path may rerank candidates or improve prose, but cannot create calculations or citations and always falls back deterministically on failure.
+- The optional local embedding path may rerank already filtered BM25 candidates when `rerank=true`; it never generates prose and retains BM25 order on failure.
 - `observation_snapshot_value` is the value recorded in the December 2024 release, not permanent ground truth or final actuals.
 
 ## Corpus
@@ -72,12 +72,13 @@ python -m evaluations.run_deterministic_evaluation
 # One annotated retrieval case.
 python -m evaluations.run_deterministic_evaluation --case gasoline-apr-price-pressure
 
-# Optional local reranker comparison. It requires an intentional local Ollama setup.
-$env:OLLAMA_BASE_URL='http://localhost:11434'; python scripts/build_embedding_matrix.py
-$env:OLLAMA_BASE_URL='http://localhost:11434'; python -m evaluations.run_optional_ollama_evaluation
+# Optional local reranker comparison. Keep this integration only if both MRR and nDCG@5 improve.
+$env:OLLAMA_BASE_URL='http://localhost:11434'
+python -m scripts.build_embedding_matrix
+python -m evaluations.run_optional_ollama_evaluation
 ```
 
-With `debug=true`, a review response exposes the retrieval query, candidate counts before and after metadata filtering, selected chunk release/section/page/series metadata, BM25 score, optional reranker score, grounding decision, and any reranker or composer fallback reason.
+With `debug=true`, a review response exposes the retrieval query, candidate counts before and after metadata filtering, selected chunk release/section/page/series metadata, BM25 score, optional reranker score, grounding decision, and any reranker fallback reason.
 
 ## Validation
 
