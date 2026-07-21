@@ -26,13 +26,15 @@ Durable product and system-policy decisions, including the benchmark-gated reten
 
 ## Corpus
 
-The runtime corpus contains 252 numerical records from seven committed EIA workbooks and 102 attributed report chunks from the six January-June PDFs. Every passage has a stable ID, release, source PDF page, section, supported-series tags, source URL, and source-file SHA-256 checksum.
+The runtime corpus contains 252 numerical records derived from seven fixed EIA workbooks and 102 attributed report chunks from the six January-June PDFs. Every passage has a stable ID, release, source PDF page, section, supported-series tags, source URL, and source-file SHA-256 checksum.
 
 The numerical scope remains intentionally fixed:
 
 - Forecast vintages: January-June 2024
 - Observation release: December 2024
 - Series: WTI, Henry Hub natural gas, and U.S. regular gasoline
+
+This is a fixed historical-review corpus, not a general STEO archive downloader. The ingestion builders intentionally support only those releases and series; extending the period or series set requires a deliberate corpus-version and provenance update.
 
 ## Run
 
@@ -51,6 +53,8 @@ docker run --rm --publish 8000:8000 forecast-vintage-review
 
 ## Offline corpus ingestion
 
+These developer-only refresh commands rebuild the fixed v1 corpus above. They do not discover, download, or incorporate arbitrary STEO releases.
+
 Source PDFs are developer inputs, not runtime dependencies. Deliberately download the six EIA archive PDFs into the ignored `data/raw/eia-steto-pdfs/` directory using these filenames: `jan24.pdf`, `feb24.pdf`, `mar24.pdf`, `apr24.pdf`, `may24.pdf`, and `jun24.pdf`.
 
 ```powershell
@@ -60,12 +64,14 @@ python -m scripts.verify_corpus
 
 The ingestion command reads local PDFs only. It extracts narrative pages 3-16, removes repeated headers/footers, creates sentence-aware 280-word chunks with 40-word overlap, preserves PDF page and section metadata, assigns controlled supported-series tags, records each source checksum, and fails if it generates fewer than 75 or more than 150 tagged chunks.
 
-The numerical corpus uses the same offline-artifact pattern:
+The numerical corpus uses seven EIA archive workbooks (January-June 2024 forecast vintages and the December 2024 observation snapshot). They are intentionally not committed: `data/raw/` is ignored and the runtime requires only the derived JSON. The builder pins each exact [EIA archive workbook URL](https://www.eia.gov/outlooks/steo/archives/jan24_base.xlsx) and its expected SHA-256, so a fresh clone can retrieve and verify the inputs without manually moving files.
 
 ```powershell
-python scripts/build_fixed_corpus.py --source-dir C:\work\eia-steo-2024 --out data\corpus\values.json
+python scripts/build_fixed_corpus.py --source-dir data\raw\eia-steto-workbooks --download-missing --out data\corpus\values.json
 python -m scripts.verify_corpus
 ```
+
+Omit `--download-missing` to rebuild strictly from an already populated local directory. A checksum mismatch fails the refresh rather than silently changing the committed data dependency.
 
 ## Evaluation and observability
 

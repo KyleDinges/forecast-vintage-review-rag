@@ -1,7 +1,9 @@
-"""Build the committed, attributed passage corpus from local EIA STEO PDF artifacts.
+"""Build the fixed v1, attributed passage corpus from local EIA STEO PDFs.
 
 This developer-only ingestion command reads PDFs that were deliberately downloaded
 to a local directory. The application never downloads or parses PDFs at startup.
+It is intentionally limited to the January-June 2024 releases in ``RELEASES``;
+it is not a general STEO archive ingestion tool.
 """
 
 from __future__ import annotations
@@ -133,7 +135,7 @@ def build_passages(source_dir: Path, min_page: int, max_page: int, max_words: in
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the fixed EIA report-passage corpus from local PDFs.")
+    parser = argparse.ArgumentParser(description="Build the fixed v1 January-June 2024 EIA report-passage corpus from local PDFs.")
     parser.add_argument("--source-dir", type=Path, required=True, help="Directory containing jan24.pdf through jun24.pdf.")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--corpus-version", default="2024.1")

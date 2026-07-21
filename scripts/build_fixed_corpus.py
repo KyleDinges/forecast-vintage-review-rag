@@ -1,7 +1,9 @@
-"""Build the committed derived EIA Table 2 corpus from downloaded archive workbooks.
+"""Build the fixed v1 EIA Table 2 corpus from seven pinned archive workbooks.
 
 This is a developer-only refresh tool. The application never downloads source data
-at startup; it loads the versioned output under data/corpus instead.
+at startup; it loads the versioned output under data/corpus instead. It is not a
+general STEO downloader: the January-June 2024 forecast vintages, December 2024
+observation snapshot, and three supported price series are intentional v1 scope.
 """
 
 from __future__ import annotations
@@ -10,6 +12,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.request import Request, urlopen
 
 import pandas as pd
 
@@ -31,6 +35,17 @@ SERIES = {
     "regular_gasoline": (("MGRARUS", "MGRARUS_$"), "U.S. regular gasoline price", "dollars per gallon", "MGRARUS"),
 }
 BASE_URL = "https://www.eia.gov/outlooks/steo/archives/{stem}_base.xlsx"
+# Archive contents are pinned so a refresh cannot silently accept a revised EIA
+# workbook. These checksums match the committed numerical corpus provenance.
+WORKBOOK_SHA256 = {
+    "2024-01": "663ee3c648d2e88dad48dd1efd2557df99c811afe4afcc2094ed92c988fb53a9",
+    "2024-02": "dc3742fe43299f5288533d328c86c8435bc8223d92e26ad418ee276b2890aae3",
+    "2024-03": "0f168cec985f5511c93b6238cfc27cacf4df1f2dd890ce01d23fd1e81c30b513",
+    "2024-04": "144ffbf52092468b4bccdd58b94dfacf4b603351ec7dba54fafb1d4b8b6a9095",
+    "2024-05": "b26d58c911a0878fd615aedd164a2d4796927146c45654d90edcb457ca57f8ea",
+    "2024-06": "12cd939ba0d9d6b559d56d40cc0650e99c57d249fff1ecc691af601a2e0de636",
+    "2024-12": "b650cb965a38a67e8b5e2f4d8df794b8ddfab6a429fca551cc1c7ff404ffb396",
+}
 
 
 def normalized_month(value: object) -> str | None:
@@ -50,6 +65,50 @@ def status(value: object) -> str:
 
 def workbook_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def archive_url(release: str) -> str:
+    return BASE_URL.format(stem=RELEASES[release])
+
+
+def verify_workbook_checksum(release: str, path: Path) -> None:
+    """Fail unless a workbook matches the source artifact pinned for its release."""
+    actual_sha256 = workbook_sha256(path)
+    expected_sha256 = WORKBOOK_SHA256[release]
+    if actual_sha256 != expected_sha256:
+        raise ValueError(
+            f"Workbook {path.name} did not match the pinned SHA-256: "
+            f"expected {expected_sha256}, got {actual_sha256}"
+        )
+
+
+def download_workbook(release: str, path: Path) -> None:
+    """Download one pinned archive workbook atomically to a developer-supplied directory."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    request = Request(archive_url(release), headers={"User-Agent": "forecast-vintage-review-corpus-builder"})
+    temporary_path: Path | None = None
+    try:
+        with urlopen(request, timeout=60) as response, NamedTemporaryFile("wb", delete=False, dir=path.parent) as temporary:
+            temporary_path = Path(temporary.name)
+            while block := response.read(1024 * 1024):
+                temporary.write(block)
+        verify_workbook_checksum(release, temporary_path)
+        temporary_path.replace(path)
+    except Exception:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+        raise
+
+
+def require_workbook(release: str, path: Path, download_missing: bool) -> None:
+    if not path.exists():
+        if not download_missing:
+            raise FileNotFoundError(
+                f"Missing source workbook: {path}. Re-run with --download-missing "
+                "or download the pinned EIA archive workbook yourself."
+            )
+        download_workbook(release, path)
+    verify_workbook_checksum(release, path)
 
 
 def normalize_value(series_id: str, raw_value: float) -> tuple[float, str, str | None]:
@@ -97,18 +156,24 @@ def extract_release(release: str, path: Path) -> tuple[list[dict], dict]:
                     "source": {"workbook": path.name, "sheet": "2tab", "row": int(row) + 1, "column": int(column) + 1},
                 }
             )
-    return records, {"release": release, "url": BASE_URL.format(stem=RELEASES[release]), "sha256": workbook_sha256(path)}
+    return records, {"release": release, "url": archive_url(release), "sha256": workbook_sha256(path)}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Rebuild the fixed v1 January-June/December 2024 EIA numerical corpus.")
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--download-missing",
+        action="store_true",
+        help="Download missing EIA archive workbooks and verify their pinned SHA-256 checksums.",
+    )
     args = parser.parse_args()
     values: list[dict] = []
     sources: list[dict] = []
     for release, stem in RELEASES.items():
         path = args.source_dir / f"{stem}_base.xlsx"
+        require_workbook(release, path, args.download_missing)
         release_values, source = extract_release(release, path)
         values.extend(release_values)
         sources.append(source)
