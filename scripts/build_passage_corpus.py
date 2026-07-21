@@ -1,7 +1,7 @@
-"""Build the fixed v1, attributed passage corpus from local EIA STEO PDFs.
+"""Build the fixed v1, attributed passage corpus from pinned EIA STEO PDFs.
 
-This developer-only ingestion command reads PDFs that were deliberately downloaded
-to a local directory. The application never downloads or parses PDFs at startup.
+This developer-only ingestion command reads local PDFs and can download missing
+ones only when explicitly requested. The application never downloads or parses PDFs at startup.
 It is intentionally limited to the January-June 2024 releases in ``RELEASES``;
 it is not a general STEO archive ingestion tool.
 """
@@ -12,7 +12,10 @@ import argparse
 import hashlib
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.request import Request, urlopen
 
 from pypdf import PdfReader
 
@@ -26,6 +29,16 @@ RELEASES = {
     "2024-06": "jun24",
 }
 SOURCE_URL = "https://www.eia.gov/outlooks/steo/archives/{stem}.pdf"
+# Archive contents are pinned so a refresh cannot silently accept a revised EIA
+# report. These checksums match the committed passage-corpus provenance.
+PDF_SHA256 = {
+    "2024-01": "9e40e79da9b3c9940d016331cfac5e616ead2f6010f932dade7db4fd256070f9",
+    "2024-02": "ccd489d996d6f1242902d86e8e2542dc3c97d617012fb36ce7e4b6a9db5d1dff",
+    "2024-03": "491253850bb0d29d70ab57cae69c2a5ad3ad3806ee49909f6839009da625997f",
+    "2024-04": "65ed34fd94518cd2c9a181ce60c2050ea519c118028faec466490af0d49105fc",
+    "2024-05": "49db6a63d54bf144f8a6a273b8ce8f7b7d78b3141556b88e8f3a385614ec5df2",
+    "2024-06": "c5d5fa5314be8dc614f590ad74f17ff30ed6f43b1d2021b0ca94c636e00625a1",
+}
 SERIES_PATTERNS = {
     "wti": re.compile(r"\b(wti|brent|crude oil|oil prices?|petroleum markets?)\b", re.IGNORECASE),
     "henry_hub": re.compile(r"\b(henry hub|natural gas|mmbtu|billion cubic feet|bcf)\b", re.IGNORECASE),
@@ -44,6 +57,50 @@ SECTION_PATTERNS = (
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def archive_url(release: str) -> str:
+    return SOURCE_URL.format(stem=RELEASES[release])
+
+
+def verify_pdf_checksum(release: str, path: Path) -> None:
+    """Fail unless a PDF matches the source artifact pinned for its release."""
+    actual_sha256 = sha256(path)
+    expected_sha256 = PDF_SHA256[release]
+    if actual_sha256 != expected_sha256:
+        raise ValueError(
+            f"PDF {path.name} did not match the pinned SHA-256: "
+            f"expected {expected_sha256}, got {actual_sha256}"
+        )
+
+
+def download_pdf(release: str, path: Path) -> None:
+    """Download one pinned report PDF atomically to a developer-supplied directory."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    request = Request(archive_url(release), headers={"User-Agent": "forecast-vintage-review-corpus-builder"})
+    temporary_path: Path | None = None
+    try:
+        with urlopen(request, timeout=60) as response, NamedTemporaryFile("wb", delete=False, dir=path.parent) as temporary:
+            temporary_path = Path(temporary.name)
+            while block := response.read(1024 * 1024):
+                temporary.write(block)
+        verify_pdf_checksum(release, temporary_path)
+        temporary_path.replace(path)
+    except Exception:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+        raise
+
+
+def require_pdf(release: str, path: Path, download_missing: bool) -> None:
+    if not path.exists():
+        if not download_missing:
+            raise FileNotFoundError(
+                f"Missing source PDF: {path}. Re-run with --download-missing "
+                "or download the pinned EIA archive PDF yourself."
+            )
+        download_pdf(release, path)
+    verify_pdf_checksum(release, path)
 
 
 def clean_text(text: str) -> str:
@@ -73,9 +130,8 @@ def series_for(text: str) -> list[str]:
     return [series for series, pattern in SERIES_PATTERNS.items() if pattern.search(text)]
 
 
-def chunk_text(text: str, max_words: int, overlap_words: int) -> list[str]:
-    """Split extracted narrative consistently, preferring sentence boundaries."""
-    sentences = [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", text) if sentence.strip()]
+def pack_sentences(sentences: list[str], max_words: int, overlap_words: int) -> list[str]:
+    """Pack a sentence sequence into overlapping chunks using the fixed word budget."""
     chunks: list[str] = []
     current: list[str] = []
     current_words = 0
@@ -93,20 +149,42 @@ def chunk_text(text: str, max_words: int, overlap_words: int) -> list[str]:
     return chunks
 
 
-def build_passages(source_dir: Path, min_page: int, max_page: int, max_words: int, overlap_words: int) -> tuple[list[dict], list[dict]]:
+@lru_cache(maxsize=1)
+def spacy_sentencizer():
+    """Create the lightweight, deterministic English rule-based sentence pipeline once."""
+    from spacy.lang.en import English
+
+    nlp = English()
+    nlp.add_pipe("sentencizer")
+    return nlp
+
+
+def chunk_text(text: str, max_words: int, overlap_words: int) -> list[str]:
+    """Use spaCy's rule-based English sentencizer with the fixed word packing."""
+    document = spacy_sentencizer()(text)
+    return pack_sentences([sentence.text.strip() for sentence in document.sents if sentence.text.strip()], max_words, overlap_words)
+
+
+def build_passages(
+    source_dir: Path,
+    min_page: int,
+    max_page: int,
+    max_words: int,
+    overlap_words: int,
+    download_missing: bool,
+) -> tuple[list[dict], list[dict]]:
     """Extract, tag, and chunk the narrative pages of each committed release."""
     passages: list[dict] = []
     sources: list[dict] = []
     for release, stem in RELEASES.items():
         path = source_dir / f"{stem}.pdf"
-        if not path.exists():
-            raise FileNotFoundError(f"Missing local PDF: {path}")
+        require_pdf(release, path, download_missing)
         checksum = sha256(path)
         reader = PdfReader(path)
         sources.append({
             "release": release,
             "file": path.name,
-            "url": SOURCE_URL.format(stem=stem),
+            "url": archive_url(release),
             "sha256": checksum,
             "page_count": len(reader.pages),
         })
@@ -117,7 +195,10 @@ def build_passages(source_dir: Path, min_page: int, max_page: int, max_words: in
             page_text = clean_text(raw_text)
             if not page_text:
                 continue
-            for chunk_number, chunk in enumerate(chunk_text(page_text, max_words, overlap_words), start=1):
+            for chunk_number, chunk in enumerate(
+                chunk_text(page_text, max_words, overlap_words),
+                start=1,
+            ):
                 series = series_for(chunk)
                 if not series:
                     continue
@@ -127,7 +208,7 @@ def build_passages(source_dir: Path, min_page: int, max_page: int, max_words: in
                     "section": current_section,
                     "page": page_number,
                     "series": series,
-                    "source_url": SOURCE_URL.format(stem=stem),
+                    "source_url": archive_url(release),
                     "source_checksum": checksum,
                     "text": chunk,
                 })
@@ -145,9 +226,21 @@ def main() -> None:
     parser.add_argument("--overlap-words", type=int, default=40)
     parser.add_argument("--min-chunks", type=int, default=75)
     parser.add_argument("--max-chunks", type=int, default=150)
+    parser.add_argument(
+        "--download-missing",
+        action="store_true",
+        help="Download missing EIA archive PDFs and verify their pinned SHA-256 checksums.",
+    )
     args = parser.parse_args()
 
-    passages, sources = build_passages(args.source_dir, args.min_page, args.max_page, args.max_words, args.overlap_words)
+    passages, sources = build_passages(
+        args.source_dir,
+        args.min_page,
+        args.max_page,
+        args.max_words,
+        args.overlap_words,
+        args.download_missing,
+    )
     if not args.min_chunks <= len(passages) <= args.max_chunks:
         raise ValueError(f"Expected {args.min_chunks}-{args.max_chunks} tagged chunks, generated {len(passages)}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
