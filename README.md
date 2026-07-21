@@ -6,7 +6,7 @@ The system is deliberately not a generic chat interface, a live energy forecast,
 
 ## Project decisions
 
-Durable product and system-policy decisions, including the benchmark-gated retention of embedding reranking, are recorded in [the business decision log](docs/decision-history/business-decisions.md).
+Durable product and system-policy decisions, including the benchmark-gated retention of embedding reranking, are recorded in [the business decision log](docs/decision-history/business-decisions.md). The evidence-based selection of spaCy's sentence splitter over the former regex implementation and LlamaIndex is documented in [the chunking evaluation](docs/chunking-evaluation.md).
 
 ## What this demonstrates
 
@@ -55,14 +55,14 @@ docker run --rm --publish 8000:8000 forecast-vintage-review
 
 These developer-only refresh commands rebuild the fixed v1 corpus above. They do not discover, download, or incorporate arbitrary STEO releases.
 
-Source PDFs are developer inputs, not runtime dependencies. Deliberately download the six EIA archive PDFs into the ignored `data/raw/eia-steto-pdfs/` directory using these filenames: `jan24.pdf`, `feb24.pdf`, `mar24.pdf`, `apr24.pdf`, `may24.pdf`, and `jun24.pdf`.
+The six report PDFs are intentionally not committed: `data/raw/` is ignored and the runtime requires only the derived JSON. The builder pins each exact [EIA archive PDF URL](https://www.eia.gov/outlooks/steo/archives/jan24.pdf) and its expected SHA-256, so a fresh clone can retrieve and verify the inputs without manually moving files.
 
 ```powershell
-python scripts/build_passage_corpus.py --source-dir data\raw\eia-steto-pdfs --out data\corpus\passages.json
+python scripts/build_passage_corpus.py --source-dir data\raw\eia-steto-pdfs --download-missing --out data\corpus\passages.json
 python -m scripts.verify_corpus
 ```
 
-The ingestion command reads local PDFs only. It extracts narrative pages 3-16, removes repeated headers/footers, creates sentence-aware 280-word chunks with 40-word overlap, preserves PDF page and section metadata, assigns controlled supported-series tags, records each source checksum, and fails if it generates fewer than 75 or more than 150 tagged chunks.
+Omit `--download-missing` to rebuild strictly from an already populated local directory. A checksum mismatch fails the refresh rather than silently changing the committed data dependency. The ingestion command extracts narrative pages 3-16, removes repeated headers/footers, uses spaCy's deterministic rule-based English sentence boundaries, packs 280-word chunks with 40-word overlap, preserves PDF page and section metadata, assigns controlled supported-series tags, records each source checksum, and fails if it generates fewer than 75 or more than 150 tagged chunks. The selection was benchmarked against the former regex splitter and LlamaIndex; see [the chunking evaluation](docs/chunking-evaluation.md).
 
 The numerical corpus uses seven EIA archive workbooks (January-June 2024 forecast vintages and the December 2024 observation snapshot). They are intentionally not committed: `data/raw/` is ignored and the runtime requires only the derived JSON. The builder pins each exact [EIA archive workbook URL](https://www.eia.gov/outlooks/steo/archives/jan24_base.xlsx) and its expected SHA-256, so a fresh clone can retrieve and verify the inputs without manually moving files.
 
