@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-import json
-import math
 import re
-import urllib.error
-import urllib.request
+from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime
+
+import httpx
+import numpy as np
+from dateparser import DateDataParser
+from dateparser.search import search_dates
 
 from .config import Settings
 from .corpus import Corpus, FORECAST_RELEASES, OBSERVATION_RELEASE
@@ -31,11 +34,57 @@ from .schemas import (
 
 
 DEFAULT_TARGET_MONTHS = [f"2024-{month:02d}" for month in range(6, 12)]
+DATE_PARSER_SETTINGS = {
+    "PREFER_DATES_FROM": "past",
+    "RELATIVE_BASE": datetime(2024, 12, 31),
+}
 SERIES_ALIASES = {
     Series.WTI: ("wti", "west texas intermediate", "crude oil"),
     Series.HENRY_HUB: ("henry hub", "natural gas"),
     Series.REGULAR_GASOLINE: ("regular gasoline", "gasoline", "retail gas"),
 }
+ALL_SERIES_PHRASES = ("all series", "all supported series")
+COMPARISON_PHRASES = ("compare", "comparison", "versus", "vs")
+RELEASE_SCOPE_PHRASES = ("release", "releases", "vintage", "vintages", "forecast report", "forecast reports")
+INTENT_PHRASES = {
+    ReviewIntent.REVISION: ("revision", "revisions", "change between", "changed between", "revised"),
+    ReviewIntent.ERROR: ("error", "errors", "accurate", "accuracy", "forecast performance", "bias"),
+    ReviewIntent.CONTEXT: ("context", "documented context", "what did eia say", "eia said", "according to eia", "discuss", "discussed"),
+}
+
+
+def _normalize_phrase(text: str) -> str:
+    """Normalize user and alias text for deterministic token-aware phrase matching."""
+    return " ".join(re.sub(r"[^\w]+", " ", text.casefold()).split())
+
+
+def _contains_alias(question: str, alias: str) -> bool:
+    """Match an alias as complete tokens after normalizing punctuation and spacing."""
+    normalized_alias = _normalize_phrase(alias)
+    return bool(re.search(rf"(?<!\w){re.escape(normalized_alias)}(?!\w)", question))
+
+
+def _matches_any_phrase(question: str, phrases: tuple[str, ...]) -> bool:
+    """Check a normalized question against a declarative set of complete phrases."""
+    return any(_contains_alias(question, phrase) for phrase in phrases)
+
+
+def _resolve_intent(question: str) -> ReviewIntent:
+    """Return a specific intent only when exactly one intent vocabulary is present."""
+    matched_intents = [intent for intent, phrases in INTENT_PHRASES.items() if _matches_any_phrase(question, phrases)]
+    return matched_intents[0] if len(matched_intents) == 1 else ReviewIntent.COMBINED
+
+
+def _extract_mentioned_months(question: str) -> list[str]:
+    """Extract complete 2024 months from natural-language date expressions."""
+    parser = DateDataParser(languages=["en"], settings=DATE_PARSER_SETTINGS)
+    parsed_dates = search_dates(question, languages=["en"], settings=DATE_PARSER_SETTINGS) or []
+    months = {
+        parsed_date.strftime("%Y-%m")
+        for matched_text, parsed_date in parsed_dates
+        if parser.get_date_data(matched_text).period == "month" and parsed_date.year == 2024
+    }
+    return sorted(months)
 
 
 def validate_structured_scope(request: ReviewRequest) -> ScopeResolution:
@@ -52,38 +101,35 @@ def validate_structured_scope(request: ReviewRequest) -> ScopeResolution:
 
 def resolve_question_scope(question_request: QuestionRequest) -> ScopeResolution:
     """Resolve supported aliases and date terms without attempting unrestricted question answering."""
-    question = question_request.question.lower()
+    question = _normalize_phrase(question_request.question)
     requested_years = set(re.findall(r"20\d{2}", question))
     if requested_years - {"2024"}:
         return ScopeResolution(
             status=QueryStatus.UNSUPPORTED,
             message="This historical corpus is limited to 2024 target months and does not provide live forecasts.",
         )
-    matches = [series for series, aliases in SERIES_ALIASES.items() if any(alias in question for alias in aliases)]
-    if not matches and ("all" in question or "supported series" in question) and ("compare" in question or "series" in question):
-        matches = list(Series)
-    if not matches:
+    matches = [series for series, aliases in SERIES_ALIASES.items() if any(_contains_alias(question, alias) for alias in aliases)]
+    requests_all_series = _matches_any_phrase(question, ALL_SERIES_PHRASES)
+    requests_comparison = _matches_any_phrase(question, COMPARISON_PHRASES)
+    if matches:
+        series = matches
+    elif requests_all_series:
+        series = list(Series)
+    elif requests_comparison:
+        return ScopeResolution(
+            status=QueryStatus.AMBIGUOUS,
+            message="Name one or more supported series to compare, or ask to compare all supported series.",
+        )
+    else:
         return ScopeResolution(
             status=QueryStatus.UNSUPPORTED,
             message="Name WTI, Henry Hub natural gas, or regular gasoline to query this fixed corpus.",
         )
-    if len(matches) > 1 and "all" not in question and "compare" not in question:
-        return ScopeResolution(
-            status=QueryStatus.AMBIGUOUS,
-            message="The question matches multiple supported series. Name one series or ask to compare all.",
-        )
-    series = list(Series) if "all" in question or "compare" in question else matches
-    mentioned_months = sorted(set(re.findall(r"2024-(?:0[1-9]|1[0-2])", question)))
-    refers_to_release = "release" in question or "vintage" in question
+    mentioned_months = _extract_mentioned_months(question_request.question)
+    refers_to_release = _matches_any_phrase(question, RELEASE_SCOPE_PHRASES)
     releases = [month for month in mentioned_months if month in FORECAST_RELEASES] if refers_to_release else list(FORECAST_RELEASES)
     months = DEFAULT_TARGET_MONTHS if refers_to_release else (mentioned_months or DEFAULT_TARGET_MONTHS)
-    intent = ReviewIntent.COMBINED
-    if "revision" in question or "change between" in question:
-        intent = ReviewIntent.REVISION
-    elif "error" in question or "accurate" in question or "accuracy" in question:
-        intent = ReviewIntent.ERROR
-    elif "context" in question or "discuss" in question or "say" in question or "said" in question:
-        intent = ReviewIntent.CONTEXT
+    intent = _resolve_intent(question)
     return ScopeResolution(
         status=QueryStatus.RESOLVED,
         message="Question resolved against the supported historical corpus.",
@@ -146,20 +192,22 @@ def calculate_forecast_revisions(corpus: Corpus, request: ReviewRequest) -> list
 
 def summarize_error_metrics_by_series(errors: list[ForecastError]) -> list[SeriesErrorMetrics]:
     """Summarize forecast errors separately because series have incompatible native units."""
-    by_series: dict[Series, list[ForecastError]] = {}
+    by_series: dict[Series, list[ForecastError]] = defaultdict(list)
     for error in errors:
-        by_series.setdefault(error.series, []).append(error)
+        by_series[error.series].append(error)
 
     summaries = []
     for series, series_errors in by_series.items():
         complete = [error for error in series_errors if error.coverage == "complete"]
+        absolute_errors = np.fromiter((error.absolute_error for error in complete), dtype=float)
+        signed_errors = np.fromiter((error.signed_error for error in complete), dtype=float)
         summaries.append(
             SeriesErrorMetrics(
                 series=series,
                 unit=series_errors[0].unit,
                 complete_error_count=len(complete),
-                mae=(sum(error.absolute_error or 0 for error in complete) / len(complete)) if complete else None,
-                mean_bias=(sum(error.signed_error or 0 for error in complete) / len(complete)) if complete else None,
+                mae=float(np.mean(absolute_errors)) if complete else None,
+                mean_bias=float(np.mean(signed_errors)) if complete else None,
                 incomplete_coverage_count=len(series_errors) - len(complete),
             )
         )
@@ -191,15 +239,22 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
         return candidates, "Persisted embedding matrix is unavailable for the configured model."
     if any(item.passage.citation.id not in persisted for item in candidates):
         return candidates, "Persisted embedding matrix does not cover every BM25 candidate."
-    payload = json.dumps({"model": settings.ollama_embedding_model, "input": [query]}).encode()
     try:
-        request = urllib.request.Request(settings.ollama_base_url.rstrip("/") + "/api/embed", data=payload, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=20) as response:  # noqa: S310 - caller controls optional local URL
-            embeddings = json.loads(response.read().decode())["embeddings"]
+        response = httpx.post(
+            settings.ollama_base_url.rstrip("/") + "/api/embed",
+            json={"model": settings.ollama_embedding_model, "input": [query]},
+            timeout=20,
+        )
+        response.raise_for_status()
+        embeddings = response.json()["embeddings"]
         query_embedding = embeddings[0]
+
         def cosine(left: list[float], right: list[float]) -> float:
-            denominator = math.sqrt(sum(value * value for value in left)) * math.sqrt(sum(value * value for value in right))
-            return sum(a * b for a, b in zip(left, right, strict=True)) / denominator if denominator else 0.0
+            left_vector = np.asarray(left, dtype=float)
+            right_vector = np.asarray(right, dtype=float)
+            denominator = np.linalg.norm(left_vector) * np.linalg.norm(right_vector)
+            return float(np.dot(left_vector, right_vector) / denominator) if denominator else 0.0
+
         reranked = [
             RetrievedPassage(
                 passage=item.passage,
@@ -210,7 +265,7 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
             for item in candidates
         ]
         return sorted(reranked, key=lambda item: item.reranker_score or 0, reverse=True), None
-    except (OSError, KeyError, ValueError, TypeError, urllib.error.URLError) as exc:
+    except (httpx.HTTPError, IndexError, KeyError, TypeError, ValueError) as exc:
         return candidates, f"Ollama reranking failed: {type(exc).__name__}."
 
 
