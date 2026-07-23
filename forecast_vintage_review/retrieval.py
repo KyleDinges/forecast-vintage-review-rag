@@ -2,23 +2,28 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
+from typing import Callable
 
 from rank_bm25 import BM25Okapi
+from spacy.lang.en import English
 
 from .corpus import Passage
 from .schemas import Series
 
 
-STOP_WORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "did", "do", "does", "eia", "for", "from", "how", "in",
-    "is", "it", "of", "on", "or", "our", "say", "said", "that", "the", "this", "to", "was", "we", "what", "will", "with",
-}
+ENGLISH = English()
 
 def _tokenize(text: str) -> list[str]:
-    """Normalize text into simple lexical tokens for deterministic BM25 scoring."""
-    return [token for token in re.findall(r"[a-z0-9]+", text.lower()) if token not in STOP_WORDS]
+    """Use spaCy's maintained English rules for deterministic BM25 terms."""
+    return [
+        token.lower_
+        for token in ENGLISH.make_doc(text)
+        if (token.is_alpha or token.like_num) and not token.is_stop
+    ]
+
+
+Tokenizer = Callable[[str], list[str]]
 
 
 @dataclass(frozen=True)
@@ -43,8 +48,9 @@ class RetrievalResult:
 class BM25EvidenceRetriever:
     """Filter passages by fixed metadata before ranking them with BM25."""
 
-    def __init__(self, passages: list[Passage]) -> None:
+    def __init__(self, passages: list[Passage], tokenizer: Tokenizer = _tokenize) -> None:
         self.passages = passages
+        self.tokenizer = tokenizer
 
     def search(self, query: str, series: list[Series], releases: list[str], limit: int = 5) -> RetrievalResult:
         """Return top matching passages after mandatory series and release filtering."""
@@ -56,8 +62,8 @@ class BM25EvidenceRetriever:
         ]
         if not candidates:
             return RetrievalResult(len(self.passages), 0, [])
-        tokenized_candidates = [_tokenize(candidate.text) for candidate in candidates]
-        matched_query_terms = set(_tokenize(query))
+        tokenized_candidates = [self.tokenizer(candidate.text) for candidate in candidates]
+        matched_query_terms = set(self.tokenizer(query))
         scores = BM25Okapi(tokenized_candidates).get_scores(list(matched_query_terms))
         ranked = sorted(
             (

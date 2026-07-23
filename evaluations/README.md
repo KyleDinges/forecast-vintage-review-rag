@@ -14,3 +14,5 @@ The deterministic evaluator reports:
 - **Numerical consistency:** per-series MAE, bias, forecast-horizon MAE, and target-month MAE are recomputed from complete error rows and compared with `error_metrics_by_series`.
 
 `run_optional_ollama_evaluation.py` applies the same retrieval metrics to BM25 and optional local embedding reranking. It retains the reranker only when both MRR and nDCG@5 strictly improve over BM25; otherwise the integration should be removed. It is intentionally skipped unless a local Ollama server and a persisted embedding matrix are configured.
+
+`evaluate_tokenizer_variants.py` compares the retired custom regex/stop-word baseline, raw spaCy tokens, spaCy English stop-word filtering, and LlamaIndex-style `bm25s` English stemming. Run it with `python -m evaluations.evaluate_tokenizer_variants`; the rationale and recorded comparison are in `docs/tokenizer-evaluation.md`.

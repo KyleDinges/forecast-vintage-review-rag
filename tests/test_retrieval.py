@@ -1,6 +1,8 @@
 from forecast_vintage_review.schemas import QuestionRequest, Series
 from forecast_vintage_review.services import build_retrieval_query, resolve_question_scope
 from forecast_vintage_review.workflow import RETRIEVER
+from forecast_vintage_review.corpus import Corpus
+from forecast_vintage_review.retrieval import BM25EvidenceRetriever, _tokenize
 
 
 def test_metadata_filter_removes_wrong_series_and_release_before_ranking():
@@ -19,3 +21,23 @@ def test_question_wording_is_retained_in_the_internal_retrieval_query():
 
     assert resolution.request is not None
     assert "inventory draws" in build_retrieval_query(resolution.request)
+
+
+def test_retriever_accepts_an_injected_tokenizer():
+    calls = []
+
+    def tokenizer(text: str) -> list[str]:
+        calls.append(text)
+        return text.lower().split()
+
+    retriever = BM25EvidenceRetriever(Corpus().passages, tokenizer=tokenizer)
+    retriever.search("WTI price", [Series.WTI], ["2024-01"])
+
+    assert "WTI price" in calls
+    assert len(calls) > 1
+
+
+def test_spacy_retrieval_tokenizer_uses_maintained_english_rules():
+    tokens = _tokenize("What did EIA say about WTI at $76.50 and Henry-Hub natural gas?")
+
+    assert tokens == ["eia", "wti", "76.50", "henry", "hub", "natural", "gas"]

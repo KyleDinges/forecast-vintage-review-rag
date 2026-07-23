@@ -133,6 +133,17 @@ class ForecastError(BaseModel):
         "unit_mismatch",
     ]
 
+    @model_validator(mode="after")
+    def complete_error_has_calculated_values(self) -> "ForecastError":
+        """Prevent complete rows from reaching metric aggregation without errors."""
+        if self.coverage == "complete" and (
+            self.signed_error is None or self.absolute_error is None
+        ):
+            raise ValueError(
+                "complete coverage requires signed_error and absolute_error"
+            )
+        return self
+
 
 class ForecastRevision(BaseModel):
     series: Series
