@@ -8,6 +8,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .config import Settings
 from .corpus import Corpus
+from .dense_retrieval import build_hybrid_retriever
 from .retrieval import BM25EvidenceRetriever
 from .schemas import EvidencePacket, QueryStatus, ReviewRequest, ReviewResponse, ScopeResolution
 from .services import (
@@ -70,10 +71,12 @@ def calculate_metrics_node(state: ReviewState) -> dict:
 def retrieve_evidence_node(state: ReviewState) -> dict:
     """Run metadata-filtered retrieval and expose candidate/ranking diagnostics in debug output."""
     query = build_retrieval_query(state["request"])
+    semantic_query = state["request"].retrieval_text or f"{state['request'].intent.value} forecast"
     retrieval = RETRIEVER.search(
         query,
         state["request"].series,
         state["request"].forecast_releases,
+        semantic_query=semantic_query,
     )
     retrieved = retrieval.ranked
     rerank_reason = None
@@ -95,12 +98,15 @@ def retrieve_evidence_node(state: ReviewState) -> dict:
                     "page": item.passage.citation.page,
                     "series": [series.value for series in item.passage.series],
                     "bm25_score": round(item.bm25_score, 4),
+                    "dense_score": round(item.dense_score, 4) if item.dense_score is not None else None,
                     "reranker_score": round(item.reranker_score, 4) if item.reranker_score is not None else None,
                     "matched_terms": item.matched_terms,
                 }
                 for item in retrieved
             ],
             reranker_fallback_reason=rerank_reason,
+            retrieval_method=retrieval.retrieval_method,
+            retrieval_fallback_reason=retrieval.fallback_reason,
         ),
     }
 
@@ -140,8 +146,9 @@ def finalize_unresolved_node(state: ReviewState) -> dict:
 
 
 CORPUS = Corpus()
-RETRIEVER = BM25EvidenceRetriever(CORPUS.passages)
 SETTINGS = Settings.from_environment()
+BM25_RETRIEVER = BM25EvidenceRetriever(CORPUS.passages)
+RETRIEVER = build_hybrid_retriever(BM25_RETRIEVER, SETTINGS.dense_model_cache)
 
 
 def build_review_graph():

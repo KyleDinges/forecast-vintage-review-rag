@@ -1,10 +1,11 @@
+import numpy as np
 import pytest
 
 from forecast_vintage_review.schemas import QuestionRequest, Series
 from forecast_vintage_review.services import build_retrieval_query, resolve_question_scope
 from forecast_vintage_review.workflow import RETRIEVER
 from forecast_vintage_review.corpus import Corpus
-from forecast_vintage_review.retrieval import BM25EvidenceRetriever, _tokenize
+from forecast_vintage_review.retrieval import BM25EvidenceRetriever, HybridEvidenceRetriever, _tokenize
 
 
 def test_metadata_filter_removes_wrong_series_and_release_before_ranking():
@@ -67,3 +68,34 @@ def test_spacy_retrieval_tokenizer_uses_maintained_english_rules():
     tokens = _tokenize("What did EIA say about WTI at $76.50 and Henry-Hub natural gas?")
 
     assert tokens == ["eia", "wti", "76.50", "henry", "hub", "natural", "gas"]
+
+
+class _FakeDenseEncoder:
+    def encode(self, sentences, **kwargs):
+        return np.array([1.0, 0.0])
+
+
+def test_hybrid_retriever_reports_rrf_and_dense_scores():
+    corpus = Corpus()
+    bm25 = BM25EvidenceRetriever(corpus.passages)
+    embeddings = np.tile(np.array([1.0, 0.0]), (len(corpus.passages), 1))
+    result = HybridEvidenceRetriever(bm25, _FakeDenseEncoder(), embeddings).search(
+        "inventory draws",
+        [Series.WTI],
+        ["2024-04"],
+        semantic_query="WTI inventory draws",
+    )
+
+    assert result.retrieval_method == "bm25_dense_rrf"
+    assert result.fallback_reason is None
+    assert all(item.dense_score is not None for item in result.ranked)
+
+
+def test_hybrid_retriever_falls_back_to_default_bm25():
+    corpus = Corpus()
+    result = HybridEvidenceRetriever(BM25EvidenceRetriever(corpus.passages)).search(
+        "inventory draws", [Series.WTI], ["2024-04"]
+    )
+
+    assert result.retrieval_method == "bm25"
+    assert "used BM25" in (result.fallback_reason or "")

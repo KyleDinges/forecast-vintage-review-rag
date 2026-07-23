@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from .config import Settings
 from .schemas import QuestionRequest, ReviewRequest, ReviewResponse, ScopeResolution
 from .services import resolve_question_scope
-from .workflow import CORPUS, run_review
+from .workflow import CORPUS, RETRIEVER, run_review
 
 
 app = FastAPI(
@@ -28,9 +28,13 @@ def index() -> FileResponse:
 
 @app.get("/healthz")
 def healthz() -> dict:
-    """Report deterministic readiness and optional local reranker configuration."""
+    """Report retrieval readiness and optional local reranker configuration."""
     settings = Settings.from_environment()
-    return {"status": "ok", "deterministic_mode": "ready", "reranker_configured": bool(settings.ollama_base_url)}
+    return {
+        "status": "ok",
+        "retrieval_mode": "bm25_dense_rrf" if RETRIEVER.hybrid_available else "bm25_fallback",
+        "reranker_configured": bool(settings.ollama_base_url),
+    }
 
 
 @app.get("/v1/corpus/metadata")

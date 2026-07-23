@@ -106,7 +106,12 @@ def main() -> None:
                 target_months=["2024-11"],
                 retrieval_text=case["retrieval_query"],
             )
-            search = RETRIEVER.search(case["retrieval_query"], request.series, request.forecast_releases)
+            search = RETRIEVER.search(
+                case["retrieval_query"],
+                request.series,
+                request.forecast_releases,
+                semantic_query=case["retrieval_query"],
+            )
             scores["grounding_correct"].append(assess_grounding(search.ranked)[0].value == case["expected_grounding"])
             continue
 
@@ -115,7 +120,12 @@ def main() -> None:
         if resolution.request is None:
             continue
         request = resolution.request
-        search = RETRIEVER.search(build_retrieval_query(request), request.series, request.forecast_releases)
+        search = RETRIEVER.search(
+            build_retrieval_query(request),
+            request.series,
+            request.forecast_releases,
+            semantic_query=case["question"],
+        )
         ids = [item.passage.citation.id for item in search.ranked]
         relevant = set(case["relevant_passages"])
         rankings.append((ids, relevant))
@@ -140,7 +150,7 @@ def main() -> None:
     output = {
         "case_count": len(cases),
         "retrieval_case_count": len(rankings),
-        "bm25": ranking_metrics(rankings),
+        "retrieval": ranking_metrics(rankings),
         "metadata_filter_correctness": mean(scores["metadata_correct"]),
         "hard_negative_rejection_rate": mean(scores["hard_negative_rejected"]),
         "citation_validity": mean(scores["citation_valid"]),

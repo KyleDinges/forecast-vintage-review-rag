@@ -16,6 +16,7 @@ from .config import Settings
 from .corpus import Corpus, FORECAST_RELEASES, OBSERVATION_RELEASE
 from .embedding_matrix import load_persisted_embeddings
 from .retrieval import BM25EvidenceRetriever, RetrievedPassage
+from .similarity import cosine_similarity
 from .schemas import (
     Citation,
     EvidencePacket,
@@ -330,17 +331,16 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
         embeddings = response.json()["embeddings"]
         query_embedding = embeddings[0]
 
-        def cosine(left: list[float], right: list[float]) -> float:
-            left_vector = np.asarray(left, dtype=float)
-            denominator = np.linalg.norm(left_vector) * np.linalg.norm(right_vector)
-            return float(np.dot(left_vector, right_vector) / denominator) if denominator else 0.0
-
         reranked = [
             RetrievedPassage(
                 passage=item.passage,
                 bm25_score=item.bm25_score,
                 matched_terms=item.matched_terms,
-                reranker_score=cosine(query_embedding, persisted[item.passage.citation.id]),
+                dense_score=item.dense_score,
+                reranker_score=cosine_similarity(
+                    query_embedding,
+                    persisted[item.passage.citation.id],
+                ),
             )
             for item in candidates
         ]
