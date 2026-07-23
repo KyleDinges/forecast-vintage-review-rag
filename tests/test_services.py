@@ -1,7 +1,7 @@
 from forecast_vintage_review.corpus import Corpus
 import pytest
 
-from forecast_vintage_review.schemas import RevisionPair, ReviewRequest, Series
+from forecast_vintage_review.schemas import ForecastError, RevisionPair, ReviewRequest, Series, ValueStatus
 from forecast_vintage_review.services import calculate_forecast_errors, calculate_forecast_revisions, resolve_question_scope, summarize_error_metrics_by_series
 
 
@@ -88,6 +88,35 @@ def test_unit_mismatch_is_not_subtracted():
 
     assert error.coverage == "unit_mismatch"
     assert error.signed_error is None
+
+
+def test_complete_error_requires_calculated_error_values():
+    with pytest.raises(ValueError, match="complete coverage requires"):
+        ForecastError(
+            series=Series.WTI,
+            target_month="2024-11",
+            forecast_release="2024-01",
+            coverage="complete",
+        )
+
+
+def test_summary_uses_complete_error_unit_over_incomplete_error_unit():
+    complete = calculate_forecast_errors(CORPUS, request(forecast_releases=["2024-01"]))[0]
+    mismatch = ForecastError(
+        series=Series.WTI,
+        target_month="2024-11",
+        forecast_release="2024-02",
+        forecast_value=70,
+        forecast_status=ValueStatus.FORECAST,
+        observation_snapshot_value=69.95,
+        observation_status=ValueStatus.HISTORICAL,
+        unit="incompatible unit",
+        coverage="unit_mismatch",
+    )
+
+    metrics = summarize_error_metrics_by_series([mismatch, complete])
+
+    assert metrics[0].unit == "dollars per barrel"
 
 
 def test_revision_requires_ordered_forecast_values():

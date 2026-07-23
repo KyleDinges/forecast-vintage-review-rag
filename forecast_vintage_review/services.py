@@ -34,7 +34,6 @@ from .schemas import (
     ValueStatus,
 )
 
-
 DEFAULT_TARGET_MONTHS = [f"2024-{month:02d}" for month in range(6, 12)]
 DATE_PARSER_SETTINGS = {
     "PREFER_DATES_FROM": "past",
@@ -51,7 +50,8 @@ RELEASE_SCOPE_PHRASES = ("release", "releases", "vintage", "vintages", "forecast
 INTENT_PHRASES = {
     ReviewIntent.REVISION: ("revision", "revisions", "change between", "changed between", "revised"),
     ReviewIntent.ERROR: ("error", "errors", "accurate", "accuracy", "forecast performance", "bias"),
-    ReviewIntent.CONTEXT: ("context", "documented context", "what did eia say", "eia said", "according to eia", "discuss", "discussed"),
+    ReviewIntent.CONTEXT: ("context", "documented context", "what did eia say", "eia said", "according to eia",
+                           "discuss", "discussed"),
 }
 
 
@@ -110,7 +110,8 @@ def resolve_question_scope(question_request: QuestionRequest) -> ScopeResolution
             status=QueryStatus.UNSUPPORTED,
             message="This historical corpus is limited to 2024 target months and does not provide live forecasts.",
         )
-    matches = [series for series, aliases in SERIES_ALIASES.items() if any(_contains_alias(question, alias) for alias in aliases)]
+    matches = [series for series, aliases in SERIES_ALIASES.items() if
+               any(_contains_alias(question, alias) for alias in aliases)]
     requests_all_series = _matches_any_phrase(question, ALL_SERIES_PHRASES)
     requests_comparison = _matches_any_phrase(question, COMPARISON_PHRASES)
     if matches:
@@ -129,7 +130,8 @@ def resolve_question_scope(question_request: QuestionRequest) -> ScopeResolution
         )
     mentioned_months = _extract_mentioned_months(question_request.question)
     refers_to_release = _matches_any_phrase(question, RELEASE_SCOPE_PHRASES)
-    releases = [month for month in mentioned_months if month in FORECAST_RELEASES] if refers_to_release else list(FORECAST_RELEASES)
+    releases = [month for month in mentioned_months if month in FORECAST_RELEASES] if refers_to_release else list(
+        FORECAST_RELEASES)
     months = DEFAULT_TARGET_MONTHS if refers_to_release else (mentioned_months or DEFAULT_TARGET_MONTHS)
     intent = _resolve_intent(question)
     return ScopeResolution(
@@ -169,14 +171,29 @@ def calculate_forecast_errors(corpus: Corpus, request: ReviewRequest) -> list[Fo
                     )
                     continue
                 if forecast.value_status == ValueStatus.HISTORICAL:
-                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, unit=forecast.unit, coverage="source_value_not_forecast"))
+                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release,
+                                                forecast_value=forecast.value, forecast_status=forecast.value_status,
+                                                unit=forecast.unit, coverage="source_value_not_forecast"))
                 elif observation is None or observation.value_status != ValueStatus.HISTORICAL:
-                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, observation_snapshot_value=observation.value if observation else None, observation_status=observation.value_status if observation else None, unit=forecast.unit, coverage="observation_not_historical"))
+                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release,
+                                                forecast_value=forecast.value, forecast_status=forecast.value_status,
+                                                observation_snapshot_value=observation.value if observation else None,
+                                                observation_status=observation.value_status if observation else None,
+                                                unit=forecast.unit, coverage="observation_not_historical"))
                 elif forecast.unit != observation.unit:
-                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, observation_snapshot_value=observation.value, observation_status=observation.value_status, unit=forecast.unit, coverage="unit_mismatch"))
+                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release,
+                                                forecast_value=forecast.value, forecast_status=forecast.value_status,
+                                                observation_snapshot_value=observation.value,
+                                                observation_status=observation.value_status, unit=forecast.unit,
+                                                coverage="unit_mismatch"))
                 else:
                     signed_error = forecast.value - observation.value
-                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, observation_snapshot_value=observation.value, observation_status=observation.value_status, unit=forecast.unit, signed_error=signed_error, absolute_error=abs(signed_error), coverage="complete"))
+                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release,
+                                                forecast_value=forecast.value, forecast_status=forecast.value_status,
+                                                observation_snapshot_value=observation.value,
+                                                observation_status=observation.value_status, unit=forecast.unit,
+                                                signed_error=signed_error, absolute_error=abs(signed_error),
+                                                coverage="complete"))
     return errors
 
 
@@ -202,13 +219,27 @@ def calculate_forecast_revisions(corpus: Corpus, request: ReviewRequest) -> list
                 earlier = corpus.value(series, earlier_release, target_month)
                 later = corpus.value(series, later_release, target_month)
                 if earlier is None or later is None:
-                    revisions.append(ForecastRevision(series=series, target_month=target_month, earlier_release=earlier_release, later_release=later_release, comparable=False, reason="Missing source value in one release."))
+                    revisions.append(
+                        ForecastRevision(series=series, target_month=target_month, earlier_release=earlier_release,
+                                         later_release=later_release, comparable=False,
+                                         reason="Missing source value in one release."))
                     continue
                 if earlier.value_status == ValueStatus.HISTORICAL or later.value_status == ValueStatus.HISTORICAL:
-                    revisions.append(ForecastRevision(series=series, target_month=target_month, earlier_release=earlier_release, later_release=later_release, earlier_value=earlier.value, later_value=later.value, earlier_status=earlier.value_status, later_status=later.value_status, comparable=False, reason="A revision requires forecast or estimated values in both releases."))
+                    revisions.append(
+                        ForecastRevision(series=series, target_month=target_month, earlier_release=earlier_release,
+                                         later_release=later_release, earlier_value=earlier.value,
+                                         later_value=later.value, earlier_status=earlier.value_status,
+                                         later_status=later.value_status, comparable=False,
+                                         reason="A revision requires forecast or estimated values in both releases."))
                     continue
                 revision = later.value - earlier.value
-                revisions.append(ForecastRevision(series=series, target_month=target_month, earlier_release=earlier_release, later_release=later_release, earlier_value=earlier.value, later_value=later.value, earlier_status=earlier.value_status, later_status=later.value_status, absolute_revision=revision, percent_revision=(revision / earlier.value * 100) if earlier.value else None, comparable=True))
+                revisions.append(
+                    ForecastRevision(series=series, target_month=target_month, earlier_release=earlier_release,
+                                     later_release=later_release, earlier_value=earlier.value, later_value=later.value,
+                                     earlier_status=earlier.value_status, later_status=later.value_status,
+                                     absolute_revision=revision,
+                                     percent_revision=(revision / earlier.value * 100) if earlier.value else None,
+                                     comparable=True))
     return revisions
 
 
@@ -228,7 +259,10 @@ def summarize_error_metrics_by_series(errors: list[ForecastError]) -> list[Serie
         for error in complete:
             by_horizon[_month_distance(error.forecast_release, error.target_month)].append(error.absolute_error)
             by_target_month[error.target_month].append(error.absolute_error)
-        unit = next((error.unit for error in series_errors if error.unit is not None), None)
+        unit = next(
+            (error.unit for error in complete if error.unit is not None),
+            next((error.unit for error in series_errors if error.unit is not None), None),
+        )
         if unit is None:
             continue
         summaries.append(
@@ -276,7 +310,8 @@ def build_retrieval_query(request: ReviewRequest) -> str:
     return question_text + " " + " ".join(source_terms[series] for series in request.series)
 
 
-def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings: Settings) -> tuple[list[RetrievedPassage], str | None]:
+def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings: Settings) -> tuple[
+    list[RetrievedPassage], str | None]:
     """Rerank BM25 candidates with one local query embedding and persisted passage vectors."""
     if not settings.ollama_base_url or not candidates:
         return candidates, "Ollama embeddings are not configured."
@@ -297,7 +332,6 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
 
         def cosine(left: list[float], right: list[float]) -> float:
             left_vector = np.asarray(left, dtype=float)
-            right_vector = np.asarray(right, dtype=float)
             denominator = np.linalg.norm(left_vector) * np.linalg.norm(right_vector)
             return float(np.dot(left_vector, right_vector) / denominator) if denominator else 0.0
 
@@ -325,7 +359,8 @@ def assess_grounding(retrieved: list[RetrievedPassage]) -> tuple[GroundingStatus
     return GroundingStatus.INSUFFICIENT, "No relevant source passage was retrieved; the report is metrics-only."
 
 
-def make_evidence_packet(request: ReviewRequest, errors: list[ForecastError], revisions: list[ForecastRevision], retrieved: list[RetrievedPassage]) -> EvidencePacket:
+def make_evidence_packet(request: ReviewRequest, errors: list[ForecastError], revisions: list[ForecastRevision],
+                         retrieved: list[RetrievedPassage]) -> EvidencePacket:
     """Create the single validated packet consumed by deterministic reporting."""
     grounding, qualification = assess_grounding(retrieved)
     return EvidencePacket(
@@ -353,5 +388,6 @@ def compose_deterministic_report(packet: EvidencePacket) -> str:
             for metrics in packet.error_metrics_by_series
         )
     revision_count = sum(revision.comparable for revision in packet.forecast_revisions)
-    evidence_text = "No cited contextual passage was selected." if not packet.citations else "Selected contextual passages: " + ", ".join(citation.id for citation in packet.citations) + "."
+    evidence_text = "No cited contextual passage was selected." if not packet.citations else "Selected contextual passages: " + ", ".join(
+        citation.id for citation in packet.citations) + "."
     return f"Forecast error: {metric_text} Forecast revision: {revision_count} ordered comparisons were comparable. Documented context: {packet.qualification} {evidence_text}"
