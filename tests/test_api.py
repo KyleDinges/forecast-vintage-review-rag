@@ -24,6 +24,13 @@ def test_structured_review_api_returns_errors_revisions_and_context():
     assert metrics[0]["mae"] == pytest.approx(6.55)
     assert metrics[0]["mean_bias"] == pytest.approx(6.55)
     assert metrics[0]["incomplete_coverage_count"] == 0
+    assert metrics[0]["mean_absolute_error_by_forecast_horizon"] == [
+        {"forecast_horizon_months": 9, "complete_error_count": 1, "mean_absolute_error": pytest.approx(6.55)},
+        {"forecast_horizon_months": 10, "complete_error_count": 1, "mean_absolute_error": pytest.approx(6.55)},
+    ]
+    assert metrics[0]["mean_absolute_error_by_target_month"] == [
+        {"target_month": "2024-11", "complete_error_count": 2, "mean_absolute_error": pytest.approx(6.55)}
+    ]
     assert body["debug"]["retrieve_evidence"]["selected"]
 
 

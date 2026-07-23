@@ -11,6 +11,6 @@ The deterministic evaluator reports:
 - **Hard-negative rejection rate:** an annotated negative does not outrank the first relevant chunk.
 - **Citation validity:** returned chunks retain an EIA URL and source-file checksum.
 - **Evidence sufficiency:** normal context cases ground or qualify; the direct geothermal/uranium probe remains insufficient.
-- **Numerical consistency:** per-series MAE and bias are recomputed from complete error rows and compared with `error_metrics_by_series`.
+- **Numerical consistency:** per-series MAE, bias, forecast-horizon MAE, and target-month MAE are recomputed from complete error rows and compared with `error_metrics_by_series`.
 
 `run_optional_ollama_evaluation.py` applies the same retrieval metrics to BM25 and optional local embedding reranking. It retains the reranker only when both MRR and nDCG@5 strictly improve over BM25; otherwise the integration should be removed. It is intentionally skipped unless a local Ollama server and a persisted embedding matrix are configured.
