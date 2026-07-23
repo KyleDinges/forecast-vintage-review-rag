@@ -1,3 +1,5 @@
+import pytest
+
 from forecast_vintage_review.schemas import QuestionRequest, Series
 from forecast_vintage_review.services import build_retrieval_query, resolve_question_scope
 from forecast_vintage_review.workflow import RETRIEVER
@@ -30,11 +32,35 @@ def test_retriever_accepts_an_injected_tokenizer():
         calls.append(text)
         return text.lower().split()
 
-    retriever = BM25EvidenceRetriever(Corpus().passages, tokenizer=tokenizer)
+    corpus = Corpus()
+    retriever = BM25EvidenceRetriever(corpus.passages, tokenizer=tokenizer)
+    assert len(calls) == len(corpus.passages)
+
     retriever.search("WTI price", [Series.WTI], ["2024-01"])
+    retriever.search("WTI inventory", [Series.WTI], ["2024-01"])
 
     assert "WTI price" in calls
-    assert len(calls) > 1
+    assert len(calls) == len(corpus.passages) + 2
+    assert len(retriever._index_cache) == 1
+
+
+def test_repeated_query_terms_contribute_to_bm25_score():
+    retriever = BM25EvidenceRetriever(Corpus().passages)
+
+    single = retriever.search("inventory", [Series.WTI], ["2024-01"])
+    repeated = retriever.search("inventory inventory", [Series.WTI], ["2024-01"])
+
+    assert repeated.ranked[0].passage == single.ranked[0].passage
+    assert repeated.ranked[0].bm25_score == pytest.approx(single.ranked[0].bm25_score * 2)
+
+
+def test_filtered_index_cache_is_bounded():
+    retriever = BM25EvidenceRetriever(Corpus().passages, max_cached_indexes=1)
+
+    retriever.search("inventory", [Series.WTI], ["2024-01"])
+    retriever.search("inventory", [Series.WTI], ["2024-02"])
+
+    assert len(retriever._index_cache) == 1
 
 
 def test_spacy_retrieval_tokenizer_uses_maintained_english_rules():

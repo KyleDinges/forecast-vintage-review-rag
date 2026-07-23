@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import dataclass
+from threading import Lock
 from typing import Callable
 
 from rank_bm25 import BM25Okapi
@@ -24,6 +26,7 @@ def _tokenize(text: str) -> list[str]:
 
 
 Tokenizer = Callable[[str], list[str]]
+FilterKey = tuple[frozenset[Series], frozenset[str]]
 
 
 @dataclass(frozen=True)
@@ -45,26 +48,66 @@ class RetrievalResult:
     ranked: list[RetrievedPassage]
 
 
+@dataclass(frozen=True)
+class _FilteredIndex:
+    passages: tuple[Passage, ...]
+    tokenized_passages: tuple[tuple[str, ...], ...]
+    bm25: BM25Okapi | None
+
+
 class BM25EvidenceRetriever:
     """Filter passages by fixed metadata before ranking them with BM25."""
 
-    def __init__(self, passages: list[Passage], tokenizer: Tokenizer = _tokenize) -> None:
-        self.passages = passages
+    def __init__(
+        self,
+        passages: list[Passage],
+        tokenizer: Tokenizer = _tokenize,
+        max_cached_indexes: int = 128,
+    ) -> None:
+        if max_cached_indexes < 1:
+            raise ValueError("max_cached_indexes must be at least 1")
+        self.passages = tuple(passages)
         self.tokenizer = tokenizer
+        self._tokenized_passages = tuple(tuple(tokenizer(passage.text)) for passage in self.passages)
+        self._index_cache: OrderedDict[FilterKey, _FilteredIndex] = OrderedDict()
+        self._max_cached_indexes = max_cached_indexes
+        self._cache_lock = Lock()
+
+    def _filtered_index(self, series: list[Series], releases: list[str]) -> _FilteredIndex:
+        """Build each metadata-filtered BM25 index once and retain recent combinations."""
+        key = (frozenset(series), frozenset(releases))
+        with self._cache_lock:
+            cached = self._index_cache.pop(key, None)
+            if cached is not None:
+                self._index_cache[key] = cached
+                return cached
+
+            allowed_series, allowed_releases = key
+            selected = [
+                (passage, tokens)
+                for passage, tokens in zip(self.passages, self._tokenized_passages, strict=True)
+                if passage.citation.release in allowed_releases and allowed_series.intersection(passage.series)
+            ]
+            passages = tuple(passage for passage, _ in selected)
+            tokenized_passages = tuple(tokens for _, tokens in selected)
+            filtered = _FilteredIndex(
+                passages=passages,
+                tokenized_passages=tokenized_passages,
+                bm25=BM25Okapi([list(tokens) for tokens in tokenized_passages]) if tokenized_passages else None,
+            )
+            self._index_cache[key] = filtered
+            if len(self._index_cache) > self._max_cached_indexes:
+                self._index_cache.popitem(last=False)
+            return filtered
 
     def search(self, query: str, series: list[Series], releases: list[str], limit: int = 5) -> RetrievalResult:
         """Return top matching passages after mandatory series and release filtering."""
-        allowed_series = set(series)
-        allowed_releases = set(releases)
-        candidates = [
-            passage for passage in self.passages
-            if passage.citation.release in allowed_releases and allowed_series.intersection(passage.series)
-        ]
-        if not candidates:
+        filtered = self._filtered_index(series, releases)
+        if filtered.bm25 is None:
             return RetrievalResult(len(self.passages), 0, [])
-        tokenized_candidates = [self.tokenizer(candidate.text) for candidate in candidates]
-        matched_query_terms = set(self.tokenizer(query))
-        scores = BM25Okapi(tokenized_candidates).get_scores(list(matched_query_terms))
+        query_tokens = self.tokenizer(query)
+        matched_query_terms = set(query_tokens)
+        scores = filtered.bm25.get_scores(query_tokens)
         ranked = sorted(
             (
                 RetrievedPassage(
@@ -72,12 +115,17 @@ class BM25EvidenceRetriever:
                     bm25_score=float(score),
                     matched_terms=tuple(sorted(matched_query_terms.intersection(tokens))),
                 )
-                for candidate, tokens, score in zip(candidates, tokenized_candidates, scores, strict=True)
+                for candidate, tokens, score in zip(
+                    filtered.passages,
+                    filtered.tokenized_passages,
+                    scores,
+                    strict=True,
+                )
             ),
             key=lambda result: result.bm25_score,
             reverse=True,
         )
-        return RetrievalResult(len(self.passages), len(candidates), ranked[:limit])
+        return RetrievalResult(len(self.passages), len(filtered.passages), ranked[:limit])
 
     def retrieve(self, query: str, series: list[Series], releases: list[str], limit: int = 5) -> list[RetrievedPassage]:
         """Compatibility helper for callers that need only the ranked passages."""
