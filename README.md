@@ -1,6 +1,6 @@
 # Forecast Vintage Review
 
-An evidence-bounded RAG system for reviewing historical EIA Short-Term Energy Outlook (STEO) forecast vintages. It combines deterministic forecast-error and revision calculations with offline document ingestion, metadata-filtered retrieval, optional local embedding reranking, and inspectable evaluation.
+An evidence-bounded RAG system for reviewing historical EIA Short-Term Energy Outlook (STEO) forecast vintages. It combines deterministic forecast-error and revision calculations with offline document ingestion, metadata-filtered BM25+dense retrieval, reciprocal-rank fusion, and inspectable evaluation.
 
 The system is deliberately not a generic chat interface, a live energy forecast, or a causal explanation engine. Retrieved EIA passages document what the report discussed at the time; they never prove why a forecast error occurred.
 
@@ -11,17 +11,17 @@ Durable product and system-policy decisions, including the benchmark-gated reten
 ## What this demonstrates
 
 - Repeatable offline ingestion of the January-June 2024 EIA STEO PDFs: page-aware text extraction, consistent chunking, section assignment, series tagging, checksums, and a committed corpus manifest.
-- Retrieval that applies release and series metadata filters before BM25 ranking, then optionally reranks the fixed candidate set with local persisted embeddings.
+- Retrieval that applies release and series metadata filters before independent default-parameter BM25 and revision-pinned BGE ranking, then combines them with reciprocal-rank fusion.
 - A typed evidence packet and deterministic report renderer: runtime prose, calculations, facts, and citations are all derived from validated local artifacts.
 - Retrieval evaluation with hard negatives, Recall@1/3/5, MRR, nDCG@5, metadata-filter checks, citation validity, and insufficient-evidence coverage.
 - Typed FastAPI contracts, debug-level ranking observability, deterministic fallbacks, corpus verification, tests, and a Docker runtime.
 
 ## Non-negotiable runtime boundaries
 
-- Runtime loads only committed artifacts under `data/corpus/`; it never fetches PDFs, calls a vector database, or requires a model/network connection.
+- Runtime loads the committed corpus plus a locally cached, revision-pinned BGE model; it never fetches PDFs, calls a vector database, or makes a model/network call while handling a request.
 - Forecast error, revision, and per-series error metrics remain deterministic services with source-cell provenance.
 - Metadata filtering always occurs before ranking.
-- The optional local embedding path may rerank already filtered BM25 candidates when `rerank=true`; it never generates prose and retains BM25 order on failure.
+- A missing dense-model artifact degrades transparently to default BM25, preserving offline/test availability. The optional Ollama path may still rerank fused candidates when `rerank=true`.
 - `observation_snapshot_value` is the value recorded in the December 2024 release, not permanent ground truth or final actuals.
 
 ## Corpus
@@ -44,7 +44,7 @@ python -m pip install -r requirements-dev.txt
 python -m uvicorn forecast_vintage_review.app:app --reload --port 8000
 ```
 
-Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI. For a runtime-only local install, use `python -m pip install -r requirements.txt`.
+Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI. For a runtime-only local install, use `python -m pip install -r requirements.txt`. Cache the pinned dense model once with `python -m scripts.cache_dense_model --cache artifacts\model-cache\hub`; request handling then runs offline through CPU-only ONNX Runtime. Docker performs this cache step during the image build and does not include PyTorch or CUDA libraries.
 
 ```powershell
 docker build --tag forecast-vintage-review .
@@ -76,7 +76,7 @@ Omit `--download-missing` to rebuild strictly from an already populated local di
 ## Evaluation and observability
 
 ```powershell
-# Deterministic benchmark: BM25 retrieval, hard negatives, grounding, and numerical consistency.
+# Deterministic benchmark: production retrieval, hard negatives, grounding, and numerical consistency.
 python -m evaluations.run_deterministic_evaluation
 
 # One annotated retrieval case.
@@ -88,7 +88,7 @@ python -m scripts.build_embedding_matrix
 python -m evaluations.run_optional_ollama_evaluation
 ```
 
-With `debug=true`, a review response exposes the retrieval query, candidate counts before and after metadata filtering, selected chunk release/section/page/series metadata, BM25 score, optional reranker score, grounding decision, and any reranker fallback reason.
+With `debug=true`, a review response exposes the active retrieval method, fallback reason, candidate counts, selected chunk metadata, BM25 and dense scores, optional reranker score, grounding decision, and any reranker fallback reason.
 
 ## Validation
 

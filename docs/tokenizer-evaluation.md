@@ -22,13 +22,15 @@ All results use the fixed 17-case annotated retrieval benchmark and the same met
 
 | Variant | Recall@1 | Recall@3 | Recall@5 | MRR | nDCG@5 | Hard-negative rejection |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Legacy custom | 0.2941 | 0.7647 | 0.9412 | 0.5186 | 0.6234 | 0.7059 |
-| spaCy tokens | 0.2941 | 0.7059 | 0.9412 | 0.5010 | 0.6090 | 0.7059 |
-| spaCy stop words | 0.3529 | 0.8235 | 0.9412 | 0.5657 | 0.6594 | 0.7647 |
-| **spaCy lexical stop words** | **0.3529** | **0.8235** | **0.9412** | **0.5657** | **0.6594** | **0.7647** |
-| LlamaIndex-style bm25s | 0.2941 | 0.6471 | 0.8824 | 0.4814 | 0.5796 | 0.7059 |
+| Legacy custom | 0.1765 | 0.7647 | 0.9412 | 0.4824 | 0.5979 | 0.7647 |
+| spaCy tokens | 0.2353 | 0.7059 | 0.9412 | 0.4941 | 0.6053 | 0.7059 |
+| spaCy stop words | 0.3529 | 0.8235 | 0.9412 | 0.5784 | 0.6697 | 0.7647 |
+| **spaCy lexical stop words** | **0.3529** | **0.8235** | **0.9412** | **0.5784** | **0.6697** | **0.7647** |
+| LlamaIndex-style bm25s | 0.2941 | 0.7059 | 0.9412 | 0.5206 | 0.6244 | 0.7059 |
 
-The selected spaCy variant improves Recall@1, Recall@3, MRR, nDCG@5, and hard-negative rejection while preserving Recall@5. Restricting tokens to words and number-like values removes currency and punctuation tokens without changing ranking metrics.
+The selected spaCy variant improves Recall@1, Recall@3, MRR, and nDCG@5 while preserving Recall@5. Restricting tokens to words and number-like values removes currency and punctuation tokens without changing ranking metrics.
+
+These results preserve repeated query terms during BM25 scoring. Query tokens are converted to a set only when reporting `matched_terms`; the scorer receives the original token sequence so query-term frequency retains its standard BM25 contribution.
 
 ## Reproduction
 
