@@ -4,6 +4,15 @@ Durable project decisions that affect business logic, product behavior, data int
 
 ## Decision Log
 
+### 2026-07-22 - Define Accuracy Breakdowns as Mean Absolute Error
+
+- **Decision:** Within each price series, report accuracy by included forecast horizon and target month as mean absolute error (MAE), accompanied by the number of complete comparisons. Define forecast horizon as the whole-month distance from forecast release month to target month, where zero is the release month.
+- **Context:** Raw forecast rows by month and vintage were less useful for interpreting performance than aggregate views, and "mean accuracy" needed an explicit statistical definition.
+- **Rationale:** MAE has a direct interpretation in each series' native unit and avoids positive and negative errors canceling. Keeping the grouping per series prevents incompatible price units from being pooled.
+- **Implications:** Lower grouped MAE indicates better accuracy. Missing forecasts, non-historical observations, already-historical source values, and unit mismatches must count as incomplete coverage and must not enter grouped MAE.
+- **Status:** Active.
+- **References:** `forecast_vintage_review/schemas.py`, `forecast_vintage_review/services.py`, `tests/test_services.py`.
+
 ### 2026-07-19 - Retain Ollama Only as an Evaluated Embedding Reranker
 
 - **Decision:** Remove generative Ollama report composition. Retain the optional local Ollama integration solely for embedding reranking of the metadata-filtered BM25 candidates when `rerank=true`.

@@ -45,6 +45,51 @@ def test_error_metrics_are_separate_for_each_series_and_unit():
     assert [metric.complete_error_count for metric in metrics] == [2, 2]
 
 
+def test_error_metrics_report_mae_by_horizon_and_target_month():
+    errors = calculate_forecast_errors(
+        CORPUS,
+        request(
+            forecast_releases=["2024-01", "2024-02"],
+            target_months=["2024-10", "2024-11"],
+        ),
+    )
+
+    metrics = summarize_error_metrics_by_series(errors)[0]
+
+    assert [item.forecast_horizon_months for item in metrics.mean_absolute_error_by_forecast_horizon] == [8, 9, 10]
+    assert [item.complete_error_count for item in metrics.mean_absolute_error_by_forecast_horizon] == [1, 2, 1]
+    assert [item.target_month for item in metrics.mean_absolute_error_by_target_month] == ["2024-10", "2024-11"]
+    assert [item.complete_error_count for item in metrics.mean_absolute_error_by_target_month] == [2, 2]
+
+
+def test_missing_forecast_is_reported_as_incomplete_coverage():
+    class MissingForecastCorpus:
+        def value(self, series, release, target_month):
+            if release == "2024-12":
+                return CORPUS.value(series, release, target_month)
+            return None
+
+    errors = calculate_forecast_errors(MissingForecastCorpus(), request(forecast_releases=["2024-01"]))
+
+    assert len(errors) == 1
+    assert errors[0].coverage == "forecast_missing"
+    assert summarize_error_metrics_by_series(errors)[0].incomplete_coverage_count == 1
+
+
+def test_unit_mismatch_is_not_subtracted():
+    class UnitMismatchCorpus:
+        def value(self, series, release, target_month):
+            value = CORPUS.value(series, release, target_month)
+            if release == "2024-12":
+                return value.model_copy(update={"unit": "incompatible unit"})
+            return value
+
+    error = calculate_forecast_errors(UnitMismatchCorpus(), request(forecast_releases=["2024-01"]))[0]
+
+    assert error.coverage == "unit_mismatch"
+    assert error.signed_error is None
+
+
 def test_revision_requires_ordered_forecast_values():
     revisions = calculate_forecast_revisions(CORPUS, request(revision_pair=RevisionPair(earlier_release="2024-01", later_release="2024-02")))
     assert revisions[0].comparable

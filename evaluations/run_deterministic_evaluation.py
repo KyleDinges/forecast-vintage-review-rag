@@ -14,6 +14,11 @@ from forecast_vintage_review.workflow import RETRIEVER, run_review
 
 def error_metrics_are_consistent(packet) -> bool:
     """Verify per-series metrics without pooling errors from incompatible units."""
+    def month_distance(earlier_month: str, later_month: str) -> int:
+        earlier_year, earlier_number = map(int, earlier_month.split("-"))
+        later_year, later_number = map(int, later_month.split("-"))
+        return (later_year - earlier_year) * 12 + later_number - earlier_number
+
     errors_by_series = {}
     for item in packet.forecast_errors:
         errors_by_series.setdefault(item.series, []).append(item)
@@ -25,11 +30,32 @@ def error_metrics_are_consistent(packet) -> bool:
         metric = metrics_by_series[series]
         expected_mae = sum(item.absolute_error or 0 for item in complete) / len(complete) if complete else None
         expected_mean_bias = sum(item.signed_error or 0 for item in complete) / len(complete) if complete else None
+        expected_by_horizon = {}
+        expected_by_target_month = {}
+        for item in complete:
+            expected_by_horizon.setdefault(month_distance(item.forecast_release, item.target_month), []).append(item.absolute_error)
+            expected_by_target_month.setdefault(item.target_month, []).append(item.absolute_error)
+        actual_by_horizon = {
+            item.forecast_horizon_months: (item.complete_error_count, item.mean_absolute_error)
+            for item in metric.mean_absolute_error_by_forecast_horizon
+        }
+        actual_by_target_month = {
+            item.target_month: (item.complete_error_count, item.mean_absolute_error)
+            for item in metric.mean_absolute_error_by_target_month
+        }
+        expected_by_horizon = {
+            key: (len(values), sum(values) / len(values)) for key, values in expected_by_horizon.items()
+        }
+        expected_by_target_month = {
+            key: (len(values), sum(values) / len(values)) for key, values in expected_by_target_month.items()
+        }
         if (
             metric.complete_error_count != len(complete)
             or metric.incomplete_coverage_count != len(series_errors) - len(complete)
             or metric.mae != expected_mae
             or metric.mean_bias != expected_mean_bias
+            or actual_by_horizon != expected_by_horizon
+            or actual_by_target_month != expected_by_target_month
         ):
             return False
     return True

@@ -20,6 +20,7 @@ from .schemas import (
     Citation,
     EvidencePacket,
     ForecastError,
+    ForecastHorizonErrorMetrics,
     ForecastRevision,
     GroundingStatus,
     QueryStatus,
@@ -29,6 +30,7 @@ from .schemas import (
     ScopeResolution,
     Series,
     SeriesErrorMetrics,
+    TargetMonthErrorMetrics,
     ValueStatus,
 )
 
@@ -149,20 +151,40 @@ def calculate_forecast_errors(corpus: Corpus, request: ReviewRequest) -> list[Fo
     """Compare eligible forecast/estimated values to December historical snapshot values."""
     errors: list[ForecastError] = []
     for series in request.series:
-        for release in request.forecast_releases:
-            for target_month in request.target_months:
+        for target_month in request.target_months:
+            observation = corpus.value(series, OBSERVATION_RELEASE, target_month)
+            for release in request.forecast_releases:
                 forecast = corpus.value(series, release, target_month)
-                observation = corpus.value(series, OBSERVATION_RELEASE, target_month)
                 if forecast is None:
+                    errors.append(
+                        ForecastError(
+                            series=series,
+                            target_month=target_month,
+                            forecast_release=release,
+                            observation_snapshot_value=observation.value if observation else None,
+                            observation_status=observation.value_status if observation else None,
+                            unit=observation.unit if observation else None,
+                            coverage="forecast_missing",
+                        )
+                    )
                     continue
                 if forecast.value_status == ValueStatus.HISTORICAL:
                     errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, unit=forecast.unit, coverage="source_value_not_forecast"))
                 elif observation is None or observation.value_status != ValueStatus.HISTORICAL:
                     errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, observation_snapshot_value=observation.value if observation else None, observation_status=observation.value_status if observation else None, unit=forecast.unit, coverage="observation_not_historical"))
+                elif forecast.unit != observation.unit:
+                    errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, observation_snapshot_value=observation.value, observation_status=observation.value_status, unit=forecast.unit, coverage="unit_mismatch"))
                 else:
                     signed_error = forecast.value - observation.value
                     errors.append(ForecastError(series=series, target_month=target_month, forecast_release=release, forecast_value=forecast.value, forecast_status=forecast.value_status, observation_snapshot_value=observation.value, observation_status=observation.value_status, unit=forecast.unit, signed_error=signed_error, absolute_error=abs(signed_error), coverage="complete"))
     return errors
+
+
+def _month_distance(earlier_month: str, later_month: str) -> int:
+    """Return the whole-month distance between canonical YYYY-MM values."""
+    earlier_year, earlier_number = map(int, earlier_month.split("-"))
+    later_year, later_number = map(int, later_month.split("-"))
+    return (later_year - earlier_year) * 12 + later_number - earlier_number
 
 
 def _revision_pairs(request: ReviewRequest) -> list[tuple[str, str]]:
@@ -201,14 +223,38 @@ def summarize_error_metrics_by_series(errors: list[ForecastError]) -> list[Serie
         complete = [error for error in series_errors if error.coverage == "complete"]
         absolute_errors = np.fromiter((error.absolute_error for error in complete), dtype=float)
         signed_errors = np.fromiter((error.signed_error for error in complete), dtype=float)
+        by_horizon: dict[int, list[float]] = defaultdict(list)
+        by_target_month: dict[str, list[float]] = defaultdict(list)
+        for error in complete:
+            by_horizon[_month_distance(error.forecast_release, error.target_month)].append(error.absolute_error)
+            by_target_month[error.target_month].append(error.absolute_error)
+        unit = next((error.unit for error in series_errors if error.unit is not None), None)
+        if unit is None:
+            continue
         summaries.append(
             SeriesErrorMetrics(
                 series=series,
-                unit=series_errors[0].unit,
+                unit=unit,
                 complete_error_count=len(complete),
                 mae=float(np.mean(absolute_errors)) if complete else None,
                 mean_bias=float(np.mean(signed_errors)) if complete else None,
                 incomplete_coverage_count=len(series_errors) - len(complete),
+                mean_absolute_error_by_forecast_horizon=[
+                    ForecastHorizonErrorMetrics(
+                        forecast_horizon_months=horizon,
+                        complete_error_count=len(values),
+                        mean_absolute_error=float(np.mean(values)),
+                    )
+                    for horizon, values in sorted(by_horizon.items())
+                ],
+                mean_absolute_error_by_target_month=[
+                    TargetMonthErrorMetrics(
+                        target_month=target_month,
+                        complete_error_count=len(values),
+                        mean_absolute_error=float(np.mean(values)),
+                    )
+                    for target_month, values in sorted(by_target_month.items())
+                ],
             )
         )
     return summaries

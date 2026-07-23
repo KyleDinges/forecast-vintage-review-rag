@@ -118,14 +118,20 @@ class ForecastError(BaseModel):
     target_month: str
     forecast_release: str
     observation_release: Literal["2024-12"] = "2024-12"
-    forecast_value: float
-    forecast_status: ValueStatus
+    forecast_value: float | None = None
+    forecast_status: ValueStatus | None = None
     observation_snapshot_value: float | None = None
     observation_status: ValueStatus | None = None
-    unit: str
+    unit: str | None = None
     signed_error: float | None = None
     absolute_error: float | None = None
-    coverage: Literal["complete", "observation_not_historical", "source_value_not_forecast"]
+    coverage: Literal[
+        "complete",
+        "forecast_missing",
+        "observation_not_historical",
+        "source_value_not_forecast",
+        "unit_mismatch",
+    ]
 
 
 class ForecastRevision(BaseModel):
@@ -143,6 +149,18 @@ class ForecastRevision(BaseModel):
     reason: str | None = None
 
 
+class ForecastHorizonErrorMetrics(BaseModel):
+    forecast_horizon_months: int
+    complete_error_count: int
+    mean_absolute_error: float
+
+
+class TargetMonthErrorMetrics(BaseModel):
+    target_month: str
+    complete_error_count: int
+    mean_absolute_error: float
+
+
 class SeriesErrorMetrics(BaseModel):
     series: Series
     unit: str
@@ -150,6 +168,8 @@ class SeriesErrorMetrics(BaseModel):
     mae: float | None = None
     mean_bias: float | None = None
     incomplete_coverage_count: int
+    mean_absolute_error_by_forecast_horizon: list[ForecastHorizonErrorMetrics]
+    mean_absolute_error_by_target_month: list[TargetMonthErrorMetrics]
 
 
 class EvidencePacket(BaseModel):
