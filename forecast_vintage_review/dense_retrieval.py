@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,7 @@ from .retrieval import BM25EvidenceRetriever, HybridEvidenceRetriever
 
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
 DENSE_MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+LOGGER = logging.getLogger(__name__)
 
 
 class OnnxDenseEncoder:
@@ -75,14 +77,39 @@ def build_hybrid_retriever(
 ) -> HybridEvidenceRetriever:
     """Use cached ONNX artifacts when present and otherwise retain BM25 availability."""
     try:
-        encoder = OnnxDenseEncoder(resolve_local_model(cache_directory))
+        model_directory = resolve_local_model(cache_directory)
+        encoder = OnnxDenseEncoder(model_directory)
         embeddings = np.asarray(encoder.encode([passage.text for passage in bm25.passages]))
-        return HybridEvidenceRetriever(
-            bm25=bm25,
-            dense_encoder=encoder,
-            passage_embeddings=embeddings,
+        expected_rows = len(bm25.passages)
+        if embeddings.ndim != 2 or embeddings.shape[0] != expected_rows:
+            raise ValueError(
+                "Dense encoder returned an invalid passage embedding matrix: "
+                f"expected ({expected_rows}, dimensions), got {embeddings.shape}."
+            )
+        if embeddings.shape[1] == 0 or not np.isfinite(embeddings).all():
+            raise ValueError("Dense encoder returned empty or non-finite passage embeddings.")
+    except Exception as exc:
+        # Native ONNX/tokenizer bindings expose several package-specific exception
+        # types, so retain a broad startup boundary while making failures observable.
+        LOGGER.warning(
+            "Dense retrieval initialization failed; continuing with BM25. "
+            "model=%s revision=%s cache=%s error_type=%s error=%s",
+            DENSE_MODEL,
+            DENSE_MODEL_REVISION,
+            cache_directory,
+            type(exc).__name__,
+            exc,
+            exc_info=True,
         )
-    except Exception:
-        # Dense retrieval is an enhancement; dependency, cache, or ONNX load failures
-        # must preserve the project's deterministic BM25 availability.
-        return HybridEvidenceRetriever(bm25)
+        return HybridEvidenceRetriever(
+            bm25,
+            dense_fallback_reason=(
+                f"Dense retrieval initialization failed ({type(exc).__name__}); used BM25."
+            ),
+        )
+
+    return HybridEvidenceRetriever(
+        bm25=bm25,
+        dense_encoder=encoder,
+        passage_embeddings=embeddings,
+    )
