@@ -44,7 +44,15 @@ python -m pip install -r requirements-dev.txt
 python -m uvicorn forecast_vintage_review.app:app --reload --port 8000
 ```
 
-Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI. For a runtime-only local install, use `python -m pip install -r requirements.txt`. Cache the pinned dense model once with `python -m scripts.cache_dense_model --cache artifacts\model-cache\hub`; request handling then runs offline through CPU-only ONNX Runtime. Docker performs this cache step during the image build and does not include PyTorch or CUDA libraries.
+Open `http://localhost:8000` for the focused UI or `http://localhost:8000/docs` for OpenAPI. For a runtime-only local install, use `python -m pip install -r requirements.txt`.
+
+The dense retriever uses the Hugging Face model `BAAI/bge-small-en-v1.5`, pinned to revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`. The cache script downloads that exact snapshot from the Hugging Face Hub through the official `huggingface_hub` Python client:
+
+```powershell
+python -m scripts.cache_dense_model --cache artifacts\model-cache\hub
+```
+
+Request handling never downloads the model: it resolves only an already-cached copy and runs inference through CPU-only ONNX Runtime. The Docker build performs the cache step and stores the required model artifacts under `/app/model-cache` in the image; `DENSE_MODEL_CACHE=/app/model-cache` directs the running application to that copy. Consequently, Hugging Face must be reachable while building a fresh image, but it is not required when starting or serving from an image that built successfully. If the cached model cannot be loaded, retrieval remains available through the deterministic BM25 fallback. The runtime image does not include PyTorch or CUDA libraries.
 
 ```powershell
 docker build --tag forecast-vintage-review .

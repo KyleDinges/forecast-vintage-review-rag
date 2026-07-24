@@ -182,12 +182,14 @@ class HybridEvidenceRetriever:
         dense_encoder: DenseEncoder | None = None,
         passage_embeddings: np.ndarray | None = None,
         rrf_k: int = 60,
+        dense_fallback_reason: str | None = None,
     ) -> None:
         self.bm25 = bm25
         self.passages = bm25.passages
         self._dense_encoder = dense_encoder
         self._passage_embeddings = passage_embeddings
         self.rrf_k = rrf_k
+        self._dense_fallback_reason = dense_fallback_reason
 
     @property
     def hybrid_available(self) -> bool:
@@ -209,7 +211,10 @@ class HybridEvidenceRetriever:
                 lexical.candidate_count_before_filter,
                 lexical.candidate_count_after_filter,
                 lexical.ranked[:limit],
-                fallback_reason="Local dense retrieval artifacts are unavailable; used BM25.",
+                fallback_reason=(
+                    self._dense_fallback_reason
+                    or "Local dense retrieval artifacts are unavailable; used BM25."
+                ),
             )
 
         allowed_releases = set(releases)
