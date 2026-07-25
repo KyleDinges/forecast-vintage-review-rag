@@ -1,8 +1,8 @@
 # Forecast Vintage Review
 
-An evidence-bounded RAG application for reviewing historical U.S. Energy Information Administration (EIA) Short-Term Energy Outlook forecast vintages.
+A deterministic evidence-review application for historical U.S. Energy Information Administration (EIA) Short-Term Energy Outlook forecast vintages.
 
-It combines deterministic forecast-error and revision calculations with a fixed, attributed report corpus; metadata-filtered BM25 and BGE retrieval; reciprocal-rank fusion; and inspectable evaluation. Reports are rendered deterministically from a typed `EvidencePacket`—there is no generative model, live source retrieval, or vector database in the request path.
+It combines provenance-aware calculations with evidence retrieved from a fixed, attributed report corpus. Metadata-filtered BM25 and BGE rankings are fused with reciprocal-rank fusion, grounding is checked against the original question, and reports are rendered from a typed `EvidencePacket`. The request path requires no generative model, live source retrieval, or vector database.
 
 ## Product tour
 
@@ -29,6 +29,8 @@ The application keeps those concerns separate and makes every calculation, citat
 - Repeatable offline ingestion of January–June 2024 EIA STEO PDFs and workbooks with stable IDs, page/source-cell provenance, checksums, and corpus verification.
 - Metadata filtering before ranking, followed by independent BM25 and revision-pinned BGE rankings combined with reciprocal-rank fusion (RRF).
 - A typed evidence boundary: calculations, citations, grounding decisions, and deterministic narrative all derive from validated local artifacts.
+- Practical RAG controls: query enrichment is isolated from grounding, citations remain source-attributed, unsupported topics are rejected, and missing dense artifacts fall back observably to BM25.
+- LangGraph orchestration with explicit scope, calculation, retrieval, grounding, composition, and finalization stages while business rules remain in directly testable services.
 - Retrieval evaluation with hard negatives, Recall@1/3/5, MRR, nDCG@5, metadata correctness, citation validity, and insufficient-evidence coverage.
 - Operational safeguards including typed FastAPI contracts, debug observability, request correlation IDs, deterministic BM25 fallback, tests, and a reproducible Docker build.
 
@@ -48,7 +50,11 @@ flowchart LR
     H --> I["Deterministic report and citations"]
 ```
 
-LangGraph owns the thin workflow routing. Numerical, retrieval, grounding, and composition rules live in directly testable services. See [the detailed request trace](docs/ARCHITECTURE.md).
+## Where RAG and LangGraph fit
+
+The report corpus is used through a retrieval-augmented evidence path: metadata filtering constrains the search space, BM25 and BGE provide complementary rankings, RRF combines them, and a separate grounding check determines whether retrieved passages may be cited. Retrieval augments the deterministic report; it does not delegate calculations or claims to a language model.
+
+LangGraph makes that request lifecycle explicit and inspectable. It owns routing and state transitions, including early termination for unsupported scope. The graph is intentionally thin: numerical, retrieval, grounding, and composition rules live in directly testable services rather than inside framework nodes. See [the detailed request trace](docs/ARCHITECTURE.md).
 
 ## Measured retrieval behavior
 

@@ -2,7 +2,7 @@ from forecast_vintage_review.corpus import Corpus
 import pytest
 
 from forecast_vintage_review.schemas import ForecastError, RevisionPair, ReviewRequest, Series, ValueStatus
-from forecast_vintage_review.services import calculate_forecast_errors, calculate_forecast_revisions, resolve_question_scope, summarize_error_metrics_by_series
+from forecast_vintage_review.services import calculate_forecast_errors, calculate_forecast_revisions, resolve_question_scope, summarize_error_metrics_by_series, validate_structured_scope
 
 
 CORPUS = Corpus()
@@ -128,6 +128,19 @@ def test_revision_requires_ordered_forecast_values():
 def test_revision_pair_rejects_reverse_or_equal_release_order():
     with pytest.raises(ValueError, match="must precede"):
         RevisionPair(earlier_release="2024-02", later_release="2024-01")
+
+
+def test_structured_scope_rejects_revision_pair_outside_fixed_corpus():
+    resolution = validate_structured_scope(
+        request(
+            revision_pair=RevisionPair(
+                earlier_release="2023-01",
+                later_release="2023-02",
+            )
+        )
+    )
+
+    assert resolution.status.value == "unsupported"
 
 
 def test_historical_value_is_not_treated_as_a_forecast_error():

@@ -13,7 +13,7 @@ from dateparser import DateDataParser
 from dateparser.search import search_dates
 
 from .corpus import Corpus, FORECAST_RELEASES, OBSERVATION_RELEASE
-from .retrieval import RetrievedPassage
+from .retrieval import RetrievedPassage, _tokenize
 from .schemas import (
     Citation,
     EvidencePacket,
@@ -91,7 +91,12 @@ def _extract_mentioned_months(question: str) -> list[str]:
 
 def validate_structured_scope(request: ReviewRequest) -> ScopeResolution:
     """Validate that a typed request remains inside the fixed corpus boundary."""
-    invalid_releases = set(request.forecast_releases) - set(FORECAST_RELEASES)
+    requested_releases = set(request.forecast_releases)
+    if request.revision_pair is not None:
+        requested_releases.update(
+            (request.revision_pair.earlier_release, request.revision_pair.later_release)
+        )
+    invalid_releases = requested_releases - set(FORECAST_RELEASES)
     invalid_months = [month for month in request.target_months if not re.fullmatch(r"2024-(0[1-9]|1[0-2])", month)]
     if invalid_releases or invalid_months:
         return ScopeResolution(
@@ -305,9 +310,52 @@ def build_retrieval_query(request: ReviewRequest) -> str:
     return question_text + " " + " ".join(source_terms[series] for series in request.series)
 
 
-def assess_grounding(retrieved: list[RetrievedPassage]) -> tuple[GroundingStatus, str]:
+def _question_grounding_terms(question: str) -> set[str]:
+    """Return substantive user terms, excluding deterministic request vocabulary."""
+    generic_terms = {
+        "accurate", "accuracy", "compare", "comparison", "context", "discuss",
+        "discussed", "documented", "eia", "error", "errors", "forecast",
+        "forecasts", "path", "performance", "release", "releases", "revision",
+        "revisions", "said", "say", "vintage", "vintages",
+    }
+    generic_terms.update(
+        term
+        for aliases in SERIES_ALIASES.values()
+        for alias in aliases
+        for term in _tokenize(alias)
+    )
+    return {
+        term
+        for term in _tokenize(question)
+        if len(term) > 1 and not term.isdigit() and term not in generic_terms
+    }
+
+
+def assess_grounding(
+    retrieved: list[RetrievedPassage],
+    original_question: str | None = None,
+) -> tuple[GroundingStatus, str]:
     """Classify evidence coverage without using passages to infer causal explanations."""
     matched = [item for item in retrieved if item.matched_terms]
+    if original_question:
+        question_terms = _question_grounding_terms(original_question)
+        covered_terms = set().union(*(set(item.matched_terms) for item in retrieved))
+        coverage = (
+            len(question_terms.intersection(covered_terms)) / len(question_terms)
+            if question_terms
+            else 0.0
+        )
+        if question_terms and coverage < 0.6:
+            return (
+                GroundingStatus.INSUFFICIENT,
+                "The retrieved passages do not cover all substantive topics in the original question; "
+                "the report is metrics-only.",
+            )
+        if question_terms:
+            matched = [
+                item for item in retrieved
+                if question_terms.intersection(item.matched_terms)
+            ]
     if len(matched) >= 2:
         return GroundingStatus.GROUNDED, "Retrieved multiple contemporaneous passages; they provide documented context only."
     if matched:
@@ -318,13 +366,16 @@ def assess_grounding(retrieved: list[RetrievedPassage]) -> tuple[GroundingStatus
 def make_evidence_packet(request: ReviewRequest, errors: list[ForecastError], revisions: list[ForecastRevision],
                          retrieved: list[RetrievedPassage]) -> EvidencePacket:
     """Create the single validated packet consumed by deterministic reporting."""
-    grounding, qualification = assess_grounding(retrieved)
+    grounding, qualification = assess_grounding(retrieved, request.retrieval_text)
+    cited = [] if grounding == GroundingStatus.INSUFFICIENT else [
+        item.passage.citation for item in retrieved if item.matched_terms
+    ]
     return EvidencePacket(
         scope=request,
         forecast_errors=errors,
         forecast_revisions=revisions,
         error_metrics_by_series=summarize_error_metrics_by_series(errors),
-        citations=[item.passage.citation for item in retrieved if item.matched_terms],
+        citations=cited,
         grounding=grounding,
         qualification=qualification,
     )
