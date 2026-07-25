@@ -4,6 +4,15 @@ Durable project decisions that affect business logic, product behavior, data int
 
 ## Decision Log
 
+### 2026-07-24 - Remove the Optional Ollama Embedding Reranker
+
+- **Decision:** Remove the Ollama embedding reranker and its public `rerank` option. Production retrieval remains metadata-filtered BM25 plus revision-pinned BGE with reciprocal-rank fusion and deterministic BM25 fallback.
+- **Context:** Although the separate Nomic embedding model improved MRR and nDCG@5 on the fixed benchmark, shipping it required a large Ollama image, another runtime service, model and matrix initialization, extra memory, and fallback/configuration behavior.
+- **Rationale:** The operational and maintenance cost is not justified by the incremental ranking gain. Re-ranking with the existing BGE encoder would duplicate the dense signal already used by RRF, while the evaluated cross-encoder did not improve retrieval enough to adopt.
+- **Implications:** The API, UI, Compose stack, health output, tests, and documentation no longer expose Ollama or reranking controls. Future second-stage ranking work requires a distinct model and benchmark evidence strong enough to justify its deployment cost.
+- **Status:** Active.
+- **References:** `forecast_vintage_review/retrieval.py`, `forecast_vintage_review/workflow.py`, `docs/retrieval-model-evaluation.md`, `evaluations/run_deterministic_evaluation.py`.
+
 ### 2026-07-22 - Define Accuracy Breakdowns as Mean Absolute Error
 
 - **Decision:** Within each price series, report accuracy by included forecast horizon and target month as mean absolute error (MAE), accompanied by the number of complete comparisons. Define forecast horizon as the whole-month distance from forecast release month to target month, where zero is the release month.
@@ -19,8 +28,8 @@ Durable project decisions that affect business logic, product behavior, data int
 - **Context:** The system's deterministic report already derives its calculations, citations, and prose from a validated `EvidencePacket`; generative composition added operational complexity without adding a necessary capability.
 - **Rationale:** Reranking has a measurable retrieval role on the fixed 17-case benchmark: MRR improved from 0.5157 to 0.6176 and nDCG@5 from 0.6208 to 0.6996, while Recall@5 remained 0.9412. The integration is retained only because both primary rank metrics strictly improved.
 - **Implications:** All API narratives are deterministic. The optional reranker may only reorder already metadata-filtered BM25 candidates and must preserve BM25 order if its local service or persisted matrix is unavailable. Future model or corpus changes must rerun the comparison; remove the integration if it no longer strictly improves both MRR and nDCG@5.
-- **Status:** Active.
-- **References:** `forecast_vintage_review/services.py`, `forecast_vintage_review/workflow.py`, `evaluations/run_optional_ollama_evaluation.py`, `evaluations/cases.json`.
+- **Status:** Superseded by Remove the Optional Ollama Embedding Reranker (2026-07-24).
+- **References:** `evaluations/cases.json`; superseded by the 2026-07-24 decision above.
 
 ### 2026-07-18 - Keep a Fixed Offline Corpus for the RAG System
 

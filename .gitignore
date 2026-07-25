@@ -15,7 +15,6 @@ htmlcov/
 # Local runtime and generated artifacts
 data/raw/
 artifacts/
-data/corpus/embedding_matrix.json
 .env
 local.settings.json
 

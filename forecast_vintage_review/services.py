@@ -8,16 +8,12 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 
-import httpx
 import numpy as np
 from dateparser import DateDataParser
 from dateparser.search import search_dates
 
-from .config import Settings
 from .corpus import Corpus, FORECAST_RELEASES, OBSERVATION_RELEASE
-from .embedding_matrix import load_persisted_embeddings
-from .retrieval import BM25EvidenceRetriever, RetrievedPassage
-from .similarity import cosine_similarity
+from .retrieval import RetrievedPassage
 from .schemas import (
     Citation,
     EvidencePacket,
@@ -138,18 +134,18 @@ def resolve_question_scope(question_request: QuestionRequest) -> ScopeResolution
         FORECAST_RELEASES)
     months = DEFAULT_TARGET_MONTHS if refers_to_release else (mentioned_months or DEFAULT_TARGET_MONTHS)
     intent = _resolve_intent(question)
+    request = ReviewRequest(
+        series=series,
+        forecast_releases=releases,
+        target_months=months,
+        intent=intent,
+        debug=question_request.debug,
+    )
+    request.attach_retrieval_text(question_request.question)
     return ScopeResolution(
         status=QueryStatus.RESOLVED,
         message="Question resolved against the supported historical corpus.",
-        request=ReviewRequest(
-            series=series,
-            forecast_releases=releases,
-            target_months=months,
-            intent=intent,
-            retrieval_text=question_request.question,
-            rerank=question_request.rerank,
-            debug=question_request.debug,
-        ),
+        request=request,
     )
 
 
@@ -298,11 +294,6 @@ def summarize_error_metrics_by_series(errors: list[ForecastError]) -> list[Serie
     return summaries
 
 
-def retrieve_context(retriever: BM25EvidenceRetriever, request: ReviewRequest) -> list[RetrievedPassage]:
-    """Retrieve contemporaneous passages for the selected series and forecast releases."""
-    return retriever.retrieve(build_retrieval_query(request), request.series, request.forecast_releases)
-
-
 def build_retrieval_query(request: ReviewRequest) -> str:
     """Preserve user wording while adding stable source vocabulary for lexical retrieval."""
     source_terms = {
@@ -312,70 +303,6 @@ def build_retrieval_query(request: ReviewRequest) -> str:
     }
     question_text = request.retrieval_text or f"{request.intent.value} forecast"
     return question_text + " " + " ".join(source_terms[series] for series in request.series)
-
-
-def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings: Settings) -> tuple[
-    list[RetrievedPassage], str | None]:
-    """Rerank BM25 candidates with one local query embedding and persisted passage vectors."""
-    if not settings.ollama_base_url or not candidates:
-        LOGGER.info(
-            "Ollama reranking skipped configured=%s candidate_count=%s",
-            bool(settings.ollama_base_url),
-            len(candidates),
-        )
-        return candidates, "Ollama embeddings are not configured."
-    persisted = load_persisted_embeddings(settings.ollama_embedding_model)
-    if persisted is None:
-        LOGGER.warning(
-            "Ollama reranking fallback reason=embedding_matrix_unavailable model=%s",
-            settings.ollama_embedding_model,
-        )
-        return candidates, "Persisted embedding matrix is unavailable for the configured model."
-    if any(item.passage.citation.id not in persisted for item in candidates):
-        LOGGER.warning(
-            "Ollama reranking fallback reason=embedding_coverage candidate_count=%s model=%s",
-            len(candidates),
-            settings.ollama_embedding_model,
-        )
-        return candidates, "Persisted embedding matrix does not cover every BM25 candidate."
-    try:
-        response = httpx.post(
-            settings.ollama_base_url.rstrip("/") + "/api/embed",
-            json={"model": settings.ollama_embedding_model, "input": [query]},
-            timeout=20,
-        )
-        response.raise_for_status()
-        embeddings = response.json()["embeddings"]
-        query_embedding = embeddings[0]
-
-        reranked = [
-            RetrievedPassage(
-                passage=item.passage,
-                bm25_score=item.bm25_score,
-                matched_terms=item.matched_terms,
-                dense_score=item.dense_score,
-                reranker_score=cosine_similarity(
-                    query_embedding,
-                    persisted[item.passage.citation.id],
-                ),
-            )
-            for item in candidates
-        ]
-        LOGGER.info(
-            "Ollama reranking completed candidate_count=%s model=%s",
-            len(reranked),
-            settings.ollama_embedding_model,
-        )
-        return sorted(reranked, key=lambda item: item.reranker_score or 0, reverse=True), None
-    except (httpx.HTTPError, IndexError, KeyError, TypeError, ValueError) as exc:
-        LOGGER.warning(
-            "Ollama reranking failed candidate_count=%s model=%s error_type=%s",
-            len(candidates),
-            settings.ollama_embedding_model,
-            type(exc).__name__,
-            exc_info=True,
-        )
-        return candidates, f"Ollama reranking failed: {type(exc).__name__}."
 
 
 def assess_grounding(retrieved: list[RetrievedPassage]) -> tuple[GroundingStatus, str]:

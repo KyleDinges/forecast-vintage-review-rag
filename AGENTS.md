@@ -6,7 +6,7 @@
 - Preserve the separation between forecast error, forecast revision, and documented report context. Do not present retrieved passages as causal proof.
 - Keep LangGraph nodes thin. Put numerical, retrieval, grounding, and composition rules in directly testable service functions.
 - Default behavior must stay deterministic: no model, network call, vector database, or ingestion is required to run the application or tests.
-- Ollama remains an optional local enhancement. It may improve prose or rerank BM25 candidates, but it must not introduce calculations, facts, or citations outside the `EvidencePacket`.
+- Retrieval remains fully local and deterministic: metadata-filtered BM25 and revision-pinned BGE rankings are combined with reciprocal-rank fusion, with BM25 fallback when the dense artifact is unavailable.
 
 ## Data and source handling
 
@@ -31,8 +31,6 @@ python -m evaluations.run_deterministic_evaluation
 python -m compileall -q forecast_vintage_review evaluations scripts tests
 docker build --tag forecast-vintage-review:local .
 ```
-
-The optional Ollama evaluation is not part of deterministic validation. Run it only when a local Ollama server and persisted embedding matrix are intentionally configured.
 
 ## GIT
 - Use codex/ prefix for codex-generated branches

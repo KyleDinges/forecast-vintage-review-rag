@@ -10,21 +10,17 @@ from forecast_vintage_review.schemas import ReviewRequest, Series
 from forecast_vintage_review.workflow import run_review
 
 
-def test_configure_logging_defaults_to_info_for_missing_blank_or_invalid_level(monkeypatch):
-    monkeypatch.delenv("LOG_LEVEL", raising=False)
+def test_configure_logging_defaults_to_info_for_missing_blank_or_invalid_level():
     assert configure_logging() == "INFO"
     assert logging.getLogger().level == logging.INFO
 
-    monkeypatch.setenv("LOG_LEVEL", "  ")
-    assert configure_logging() == "INFO"
+    assert configure_logging("  ") == "INFO"
 
-    monkeypatch.setenv("LOG_LEVEL", "verbose")
-    assert configure_logging() == "INFO"
+    assert configure_logging("verbose") == "INFO"
 
 
-def test_configure_logging_accepts_valid_level(monkeypatch):
-    monkeypatch.setenv("LOG_LEVEL", "debug")
-    assert configure_logging() == "DEBUG"
+def test_configure_logging_accepts_valid_level():
+    assert configure_logging("debug") == "DEBUG"
     assert logging.getLogger().level == logging.DEBUG
 
 

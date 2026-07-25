@@ -38,3 +38,45 @@ def test_question_api_returns_typed_unsupported_scope():
     response = CLIENT.post("/v1/reviews/question", json={"question": "What will oil prices be next year?"})
     assert response.status_code == 200
     assert response.json()["resolution"]["status"] == "unsupported"
+
+
+@pytest.mark.parametrize(
+    ("path", "payload"),
+    [
+        (
+            "/v1/reviews/accuracy",
+            {
+                "series": ["wti"],
+                "forecast_releases": ["2024-01"],
+                "target_months": ["2024-11"],
+                "rerank": True,
+            },
+        ),
+        (
+            "/v1/reviews/accuracy",
+            {
+                "series": ["wti"],
+                "forecast_releases": ["2024-01"],
+                "target_months": ["2024-11"],
+                "retrieval_text": "client-supplied override",
+            },
+        ),
+        (
+            "/v1/reviews/question",
+            {"question": "What did EIA say about WTI?", "rerank": True},
+        ),
+    ],
+)
+def test_review_apis_reject_removed_or_internal_fields(path, payload):
+    response = CLIENT.post(path, json=payload)
+    assert response.status_code == 422
+
+
+def test_openapi_exposes_only_public_request_fields():
+    schemas = app.openapi()["components"]["schemas"]
+    structured_fields = schemas["ReviewRequest"]["properties"]
+    question_fields = schemas["QuestionRequest"]["properties"]
+
+    assert "retrieval_text" not in structured_fields
+    assert "rerank" not in structured_fields
+    assert "rerank" not in question_fields

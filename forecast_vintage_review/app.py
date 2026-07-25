@@ -17,7 +17,8 @@ from .logging_config import configure_logging
 
 # Configure logging before importing the workflow, whose fixed-corpus retriever is
 # initialized at module load and may emit an observable dense-retrieval fallback.
-CONFIGURED_LOG_LEVEL = configure_logging()
+SETTINGS = Settings.from_environment()
+CONFIGURED_LOG_LEVEL = configure_logging(SETTINGS.log_level)
 
 from .schemas import QuestionRequest, ReviewRequest, ReviewResponse, ScopeResolution
 from .services import resolve_question_scope
@@ -95,12 +96,10 @@ def index() -> FileResponse:
 
 @app.get("/healthz")
 def healthz() -> dict:
-    """Report retrieval readiness and optional local reranker configuration."""
-    settings = Settings.from_environment()
+    """Report deterministic retrieval readiness."""
     return {
         "status": "ok",
         "retrieval_mode": "bm25_dense_rrf" if RETRIEVER.hybrid_available else "bm25_fallback",
-        "reranker_configured": bool(settings.ollama_base_url),
     }
 
 

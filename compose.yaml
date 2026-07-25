@@ -3,11 +3,4 @@ services:
     build: .
     ports: ["8000:8000"]
     environment:
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
-  ollama:
-    image: ollama/ollama:latest
-    profiles: ["ollama"]
-    ports: ["11434:11434"]
-    volumes: ["ollama-models:/root/.ollama"]
-volumes:
-  ollama-models:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}

@@ -40,7 +40,6 @@ class RetrievedPassage:
     bm25_score: float
     matched_terms: tuple[str, ...]
     dense_score: float | None = None
-    reranker_score: float | None = None
 
 
 @dataclass(frozen=True)

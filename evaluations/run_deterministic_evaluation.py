@@ -104,7 +104,6 @@ def main() -> None:
                 series=[Series(series) for series in case["series"]],
                 forecast_releases=case["forecast_releases"],
                 target_months=["2024-11"],
-                retrieval_text=case["retrieval_query"],
             )
             search = RETRIEVER.search(
                 case["retrieval_query"],
