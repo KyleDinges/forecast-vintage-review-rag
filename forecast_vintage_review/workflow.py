@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+import time
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -21,6 +23,8 @@ from .services import (
     retrieve_context,
     validate_structured_scope,
 )
+
+LOGGER = logging.getLogger(__name__)
 
 
 class ReviewState(TypedDict, total=False):
@@ -177,6 +181,48 @@ def build_review_graph():
 GRAPH = build_review_graph()
 
 
-def run_review(request: ReviewRequest) -> ReviewResponse:
+def run_review(request: ReviewRequest, request_id: str = "internal") -> ReviewResponse:
     """Execute one public review through the LangGraph workflow."""
-    return GRAPH.invoke({"request": request, "stages": [], "debug": {}})["response"]
+    started = time.perf_counter()
+    LOGGER.info(
+        "Review started request_id=%s series_count=%s release_count=%s target_month_count=%s intent=%s rerank=%s",
+        request_id,
+        len(request.series),
+        len(request.forecast_releases),
+        len(request.target_months),
+        request.intent.value,
+        request.rerank,
+    )
+    try:
+        state = GRAPH.invoke({"request": request, "stages": [], "debug": {}})
+    except Exception as exc:
+        # The HTTP boundary owns traceback logging. Keep this event concise so
+        # direct workflow callers retain context without duplicate stack traces.
+        LOGGER.error(
+            "Review failed request_id=%s intent=%s error_type=%s duration_ms=%s",
+            request_id,
+            request.intent.value,
+            type(exc).__name__,
+            round((time.perf_counter() - started) * 1000),
+        )
+        raise
+    response = state["response"]
+    packet = response.packet
+    retrieval = state.get("debug", {}).get("retrieve_evidence", {})
+    LOGGER.info(
+        "Review completed request_id=%s status=%s stages=%s error_count=%s revision_count=%s "
+        "citation_count=%s grounding=%s retrieval_method=%s retrieval_fallback=%s "
+        "reranker_fallback=%s duration_ms=%s",
+        request_id,
+        response.resolution.status.value,
+        len(response.stages),
+        len(packet.forecast_errors) if packet else 0,
+        len(packet.forecast_revisions) if packet else 0,
+        len(packet.citations) if packet else 0,
+        packet.grounding.value if packet else "not_assessed",
+        retrieval.get("retrieval_method", "not_run"),
+        bool(retrieval.get("retrieval_fallback_reason")),
+        bool(retrieval.get("reranker_fallback_reason")),
+        round((time.perf_counter() - started) * 1000),
+    )
+    return response

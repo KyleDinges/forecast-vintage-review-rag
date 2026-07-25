@@ -33,3 +33,6 @@ docker build --tag forecast-vintage-review:local .
 ```
 
 The optional Ollama evaluation is not part of deterministic validation. Run it only when a local Ollama server and persisted embedding matrix are intentionally configured.
+
+## GIT
+- Use codex/ prefix for codex-generated branches

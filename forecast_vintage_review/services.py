@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -34,6 +35,8 @@ from .schemas import (
     TargetMonthErrorMetrics,
     ValueStatus,
 )
+
+LOGGER = logging.getLogger(__name__)
 
 DEFAULT_TARGET_MONTHS = [f"2024-{month:02d}" for month in range(6, 12)]
 DATE_PARSER_SETTINGS = {
@@ -315,11 +318,25 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
     list[RetrievedPassage], str | None]:
     """Rerank BM25 candidates with one local query embedding and persisted passage vectors."""
     if not settings.ollama_base_url or not candidates:
+        LOGGER.info(
+            "Ollama reranking skipped configured=%s candidate_count=%s",
+            bool(settings.ollama_base_url),
+            len(candidates),
+        )
         return candidates, "Ollama embeddings are not configured."
     persisted = load_persisted_embeddings(settings.ollama_embedding_model)
     if persisted is None:
+        LOGGER.warning(
+            "Ollama reranking fallback reason=embedding_matrix_unavailable model=%s",
+            settings.ollama_embedding_model,
+        )
         return candidates, "Persisted embedding matrix is unavailable for the configured model."
     if any(item.passage.citation.id not in persisted for item in candidates):
+        LOGGER.warning(
+            "Ollama reranking fallback reason=embedding_coverage candidate_count=%s model=%s",
+            len(candidates),
+            settings.ollama_embedding_model,
+        )
         return candidates, "Persisted embedding matrix does not cover every BM25 candidate."
     try:
         response = httpx.post(
@@ -344,8 +361,20 @@ def rerank_with_ollama(query: str, candidates: list[RetrievedPassage], settings:
             )
             for item in candidates
         ]
+        LOGGER.info(
+            "Ollama reranking completed candidate_count=%s model=%s",
+            len(reranked),
+            settings.ollama_embedding_model,
+        )
         return sorted(reranked, key=lambda item: item.reranker_score or 0, reverse=True), None
     except (httpx.HTTPError, IndexError, KeyError, TypeError, ValueError) as exc:
+        LOGGER.warning(
+            "Ollama reranking failed candidate_count=%s model=%s error_type=%s",
+            len(candidates),
+            settings.ollama_embedding_model,
+            type(exc).__name__,
+            exc_info=True,
+        )
         return candidates, f"Ollama reranking failed: {type(exc).__name__}."
 
 

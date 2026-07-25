@@ -98,6 +98,14 @@ python -m evaluations.run_optional_ollama_evaluation
 
 With `debug=true`, a review response exposes the active retrieval method, fallback reason, candidate counts, selected chunk metadata, BM25 and dense scores, optional reranker score, grounding decision, and any reranker fallback reason.
 
+Runtime logs record application readiness, HTTP status and latency, correlation IDs,
+review scope counts, workflow outcomes, retrieval mode/fallbacks, and optional Ollama
+fallbacks. Request bodies, question text, passage text, and numerical corpus values are
+not logged. Set the non-secret `LOG_LEVEL` environment variable to `DEBUG`, `INFO`,
+`WARNING`, `ERROR`, or `CRITICAL`; missing, blank, and invalid values use `INFO`.
+Clients may supply `X-Request-ID`, otherwise the API generates one and returns it in
+the response header.
+
 ## Validation
 
 Run these from the repository root before handing off changes:
