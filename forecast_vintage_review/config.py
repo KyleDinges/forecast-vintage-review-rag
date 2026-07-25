@@ -4,18 +4,20 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[1]
+
 
 @dataclass(frozen=True)
 class Settings:
-    ollama_base_url: str | None
-    ollama_embedding_model: str
     dense_model_cache: Path
+    log_level: str
 
     @classmethod
     def from_environment(cls) -> "Settings":
-        base_url = os.getenv("OLLAMA_BASE_URL", "").strip() or None
+        load_dotenv(ROOT / ".env", override=False)
         return cls(
-            ollama_base_url=base_url,
-            ollama_embedding_model=os.getenv("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text"),
             dense_model_cache=Path(os.getenv("DENSE_MODEL_CACHE", "artifacts/model-cache/hub")),
+            log_level=os.getenv("LOG_LEVEL", "INFO"),
         )

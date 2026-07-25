@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 
 class ValueStatus(str, Enum):
@@ -49,14 +49,24 @@ class RevisionPair(BaseModel):
 
 
 class ReviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     series: list[Series] = Field(min_length=1, max_length=3)
     forecast_releases: list[str] = Field(min_length=1, max_length=6)
     target_months: list[str] = Field(min_length=1, max_length=12)
     intent: ReviewIntent = ReviewIntent.COMBINED
     revision_pair: RevisionPair | None = None
-    retrieval_text: str | None = Field(default=None, exclude=True)
-    rerank: bool = False
     debug: bool = False
+    _retrieval_text: str | None = PrivateAttr(default=None)
+
+    @property
+    def retrieval_text(self) -> str | None:
+        """Return question wording attached internally after scope resolution."""
+        return self._retrieval_text
+
+    def attach_retrieval_text(self, text: str) -> None:
+        """Attach internal retrieval wording without exposing an API input field."""
+        self._retrieval_text = text
 
     @model_validator(mode="after")
     def unique_values(self) -> "ReviewRequest":
@@ -70,8 +80,9 @@ class ReviewRequest(BaseModel):
 
 
 class QuestionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     question: str = Field(min_length=3, max_length=500)
-    rerank: bool = False
     debug: bool = False
 
 

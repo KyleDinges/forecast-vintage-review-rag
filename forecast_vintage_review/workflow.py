@@ -19,8 +19,6 @@ from .services import (
     build_retrieval_query,
     compose_deterministic_report,
     make_evidence_packet,
-    rerank_with_ollama,
-    retrieve_context,
     validate_structured_scope,
 )
 
@@ -83,9 +81,6 @@ def retrieve_evidence_node(state: ReviewState) -> dict:
         semantic_query=semantic_query,
     )
     retrieved = retrieval.ranked
-    rerank_reason = None
-    if state["request"].rerank:
-        retrieved, rerank_reason = rerank_with_ollama(query, retrieved, SETTINGS)
     return {
         "retrieved": retrieved,
         **_record(
@@ -103,12 +98,10 @@ def retrieve_evidence_node(state: ReviewState) -> dict:
                     "series": [series.value for series in item.passage.series],
                     "bm25_score": round(item.bm25_score, 4),
                     "dense_score": round(item.dense_score, 4) if item.dense_score is not None else None,
-                    "reranker_score": round(item.reranker_score, 4) if item.reranker_score is not None else None,
                     "matched_terms": item.matched_terms,
                 }
                 for item in retrieved
             ],
-            reranker_fallback_reason=rerank_reason,
             retrieval_method=retrieval.retrieval_method,
             retrieval_fallback_reason=retrieval.fallback_reason,
         ),
@@ -185,13 +178,12 @@ def run_review(request: ReviewRequest, request_id: str = "internal") -> ReviewRe
     """Execute one public review through the LangGraph workflow."""
     started = time.perf_counter()
     LOGGER.info(
-        "Review started request_id=%s series_count=%s release_count=%s target_month_count=%s intent=%s rerank=%s",
+        "Review started request_id=%s series_count=%s release_count=%s target_month_count=%s intent=%s",
         request_id,
         len(request.series),
         len(request.forecast_releases),
         len(request.target_months),
         request.intent.value,
-        request.rerank,
     )
     try:
         state = GRAPH.invoke({"request": request, "stages": [], "debug": {}})
@@ -212,7 +204,7 @@ def run_review(request: ReviewRequest, request_id: str = "internal") -> ReviewRe
     LOGGER.info(
         "Review completed request_id=%s status=%s stages=%s error_count=%s revision_count=%s "
         "citation_count=%s grounding=%s retrieval_method=%s retrieval_fallback=%s "
-        "reranker_fallback=%s duration_ms=%s",
+        "duration_ms=%s",
         request_id,
         response.resolution.status.value,
         len(response.stages),
@@ -222,7 +214,6 @@ def run_review(request: ReviewRequest, request_id: str = "internal") -> ReviewRe
         packet.grounding.value if packet else "not_assessed",
         retrieval.get("retrieval_method", "not_run"),
         bool(retrieval.get("retrieval_fallback_reason")),
-        bool(retrieval.get("reranker_fallback_reason")),
         round((time.perf_counter() - started) * 1000),
     )
     return response

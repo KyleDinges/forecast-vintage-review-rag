@@ -136,82 +136,83 @@ def test_historical_value_is_not_treated_as_a_forecast_error():
 
 
 def test_question_resolution_rejects_unrestricted_energy_questions():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What will oil prices be next year?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What will oil prices be next year?", "debug": False})())
     assert resolution.status.value == "unsupported"
 
 
 def test_question_resolution_treats_eia_say_as_documented_context():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about Henry Hub natural gas?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about Henry Hub natural gas?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.intent.value == "context"
+    assert resolution.request.retrieval_text == "What did EIA say about Henry Hub natural gas?"
 
 
 def test_question_resolution_normalizes_punctuation_while_matching_aliases():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about Henry-Hub natural gas?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about Henry-Hub natural gas?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.series == [Series.HENRY_HUB]
 
 
 def test_question_resolution_does_not_match_alias_inside_a_larger_word():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What happened to gasolines in 2024?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What happened to gasolines in 2024?", "debug": False})())
     assert resolution.status.value == "unsupported"
 
 
 def test_question_resolution_compares_only_the_two_named_series():
-    resolution = resolve_question_scope(type("Question", (), {"question": "Compare WTI and gasoline forecasts.", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "Compare WTI and gasoline forecasts.", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.series == [Series.WTI, Series.REGULAR_GASOLINE]
 
 
 def test_question_resolution_requires_series_for_an_unqualified_comparison():
-    resolution = resolve_question_scope(type("Question", (), {"question": "Compare the forecasts.", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "Compare the forecasts.", "debug": False})())
     assert resolution.status.value == "ambiguous"
 
 
 def test_question_resolution_expands_an_explicit_all_series_request():
-    resolution = resolve_question_scope(type("Question", (), {"question": "Compare all supported series.", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "Compare all supported series.", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.series == list(Series)
 
 
 def test_question_resolution_keeps_named_series_when_all_refers_to_their_forecasts():
-    resolution = resolve_question_scope(type("Question", (), {"question": "Compare all WTI and gasoline forecasts.", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "Compare all WTI and gasoline forecasts.", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.series == [Series.WTI, Series.REGULAR_GASOLINE]
 
 
 def test_question_resolution_extracts_natural_language_target_months():
-    resolution = resolve_question_scope(type("Question", (), {"question": "How accurate was WTI in June 2024?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "How accurate was WTI in June 2024?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.target_months == ["2024-06"]
 
 
 def test_question_resolution_uses_fixed_reference_date_for_unqualified_months():
-    resolution = resolve_question_scope(type("Question", (), {"question": "How accurate was WTI in June?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "How accurate was WTI in June?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.target_months == ["2024-06"]
 
 
 def test_question_resolution_does_not_infer_a_month_from_a_bare_year():
-    resolution = resolve_question_scope(type("Question", (), {"question": "How accurate was WTI in 2024?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "How accurate was WTI in 2024?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.target_months == ["2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11"]
 
 
 def test_question_resolution_uses_boundary_aware_intent_phrases():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What is the WTI revisionist context?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What is the WTI revisionist context?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.intent.value == "context"
 
 
 def test_question_resolution_combines_multiple_explicit_intents():
-    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about WTI forecast errors and revisions?", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "What did EIA say about WTI forecast errors and revisions?", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.intent.value == "combined"
 
 
 def test_question_resolution_recognizes_plural_release_scope_phrases():
-    resolution = resolve_question_scope(type("Question", (), {"question": "Compare WTI across the June vintages.", "rerank": False, "debug": False})())
+    resolution = resolve_question_scope(type("Question", (), {"question": "Compare WTI across the June vintages.", "debug": False})())
     assert resolution.request is not None
     assert resolution.request.forecast_releases == ["2024-06"]
     assert resolution.request.target_months == ["2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11"]
