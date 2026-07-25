@@ -1,48 +1,150 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Forecast Vintage Review</title>
     <style>
-      body { font-family: system-ui, sans-serif; max-width: 1080px; margin: 2rem auto; padding: 0 1rem; color: #17212b; }
-      h1 { margin-bottom: .25rem; } .muted { color: #536271; } fieldset { margin: 1rem 0; padding: 1rem; border: 1px solid #ccd6dd; border-radius: 8px; }
-      button { background: #075985; color: white; border: 0; border-radius: 6px; padding: .65rem 1rem; cursor: pointer; } input, select { padding: .4rem; margin: .2rem; }
-      pre { white-space: pre-wrap; background: #f1f5f9; padding: 1rem; border-radius: 8px; overflow-wrap: anywhere; } label { margin-right: .6rem; }
+      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #101522; color: #e8edf7; }
+      body { margin: 0; }
+      main { max-width: 1000px; margin: auto; padding: 3rem 1.25rem; }
+      h1 { margin-bottom: .4rem; }
+      h2 { margin-top: 0; }
+      .lede { color: #aab6cc; max-width: 780px; }
+      .notice { border-left: 3px solid #79a8ff; padding-left: .8rem; color: #c9d9f7; }
+      section { background: #1a2233; border: 1px solid #34415a; border-radius: 14px; padding: 1.25rem; margin-top: 1.5rem; }
+      fieldset { margin: 0; padding: 0; border: 0; }
+      legend { font-size: 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+      label { display: block; margin-top: 1rem; font-weight: 600; }
+      input, select, button { box-sizing: border-box; font: inherit; }
+      input[type="text"], select { width: 100%; margin-top: .4rem; padding: .65rem; border-radius: 7px; border: 1px solid #4b5c7c; background: #111827; color: inherit; }
+      input[type="checkbox"] { width: 1rem; height: 1rem; margin: 0 .45rem 0 0; accent-color: #79a8ff; vertical-align: -.1rem; }
+      button { margin-top: 1rem; padding: .7rem 1rem; border: 0; border-radius: 7px; cursor: pointer; background: #79a8ff; color: #071323; font-weight: 700; }
+      button:hover { background: #96baff; }
+      button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(121, 168, 255, .4); outline-offset: 2px; }
+      button:disabled { cursor: wait; opacity: .65; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
+      .check-grid label, .options label { margin-top: 0; padding: .7rem; border: 1px solid #34415a; border-radius: 7px; background: #111827; }
+      .options { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+      .hint, small { color: #aab6cc; }
+      pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 0; }
+      a { color: #9fc0ff; }
+      @media (max-width: 640px) {
+        main { padding-top: 2rem; }
+        .row, .check-grid { grid-template-columns: 1fr; }
+        .options { display: grid; }
+      }
     </style>
   </head>
   <body>
-    <h1>Forecast Vintage Review</h1>
-    <p class="muted">Compare fixed 2024 EIA forecast vintages with the December 2024 observation snapshot. Source context is descriptive, not causal.</p>
-    <fieldset>
-      <legend>Structured review</legend>
-      <label><input type="checkbox" name="series" value="wti" checked /> WTI</label>
-      <label><input type="checkbox" name="series" value="henry_hub" checked /> Henry Hub</label>
-      <label><input type="checkbox" name="series" value="regular_gasoline" checked /> Regular gasoline</label><br />
-      <label>Target month <select id="month"><option>2024-06</option><option>2024-07</option><option>2024-08</option><option>2024-09</option><option>2024-10</option><option selected>2024-11</option></select></label>
-      <label><input id="rerank" type="checkbox" /> optional local embedding rerank</label>
-      <label><input id="debug" type="checkbox" /> developer debug</label>
-      <button id="run">Run review</button>
-    </fieldset>
-    <fieldset>
-      <legend>Constrained question</legend>
-      <input id="question" size="76" value="How accurate were WTI forecasts for 2024-11?" />
-      <button id="ask">Resolve and review</button>
-    </fieldset>
-    <pre id="result">Select a review to inspect fixed-corpus results and citations.</pre>
+    <main>
+      <h1>Forecast Vintage Review</h1>
+      <p class="lede">Compare fixed January–June 2024 EIA forecast vintages with the December 2024 observation snapshot across three supported price series.</p>
+      <p class="notice">Retrieved report context is descriptive, not causal. Reviews use the committed corpus and run without a model, network call, or vector database.</p>
+
+      <section>
+        <form id="review-form">
+          <fieldset>
+            <legend>Structured review</legend>
+            <p class="hint">Select one or more series and a target month to compare forecast accuracy and revisions.</p>
+            <div class="check-grid">
+              <label><input type="checkbox" name="series" value="wti" checked>WTI</label>
+              <label><input type="checkbox" name="series" value="henry_hub" checked>Henry Hub</label>
+              <label><input type="checkbox" name="series" value="regular_gasoline" checked>Regular gasoline</label>
+            </div>
+            <div class="row">
+              <label for="month">Target month
+                <select id="month">
+                  <option>2024-06</option>
+                  <option>2024-07</option>
+                  <option>2024-08</option>
+                  <option>2024-09</option>
+                  <option>2024-10</option>
+                  <option selected>2024-11</option>
+                </select>
+              </label>
+              <div class="options" aria-label="Review options">
+                <label><input id="rerank" type="checkbox">Optional local embedding rerank</label>
+                <label><input id="debug" type="checkbox">Developer debug</label>
+              </div>
+            </div>
+            <button id="run" type="submit">Run review</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section>
+        <form id="question-form">
+          <fieldset>
+            <legend>Constrained question</legend>
+            <p class="hint">Ask about the supported series, 2024 forecast releases, and target months.</p>
+            <label for="question">Question
+              <input id="question" type="text" value="How accurate were WTI forecasts for 2024-11?">
+            </label>
+            <button id="ask" type="submit">Resolve and review</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section>
+        <h2>Response</h2>
+        <p id="status" class="hint" aria-live="polite">Select a review to inspect fixed-corpus results and citations.</p>
+        <pre id="result"></pre>
+      </section>
+      <p class="hint">Programmatic API and OpenAPI documentation: <a href="/docs">/docs</a></p>
+    </main>
     <script>
-      const result = document.getElementById('result');
+      const result = document.querySelector('#result');
+      const status = document.querySelector('#status');
+      const buttons = [...document.querySelectorAll('button')];
+
       async function post(path, body) {
-        result.textContent = 'Running controlled workflow...';
-        const response = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-        result.textContent = JSON.stringify(await response.json(), null, 2);
+        status.textContent = 'Running controlled workflow…';
+        result.textContent = '';
+        buttons.forEach(button => { button.disabled = true; });
+        try {
+          const response = await fetch(path, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(body)
+          });
+          const json = await response.json();
+          result.textContent = JSON.stringify(json, null, 2);
+          status.textContent = response.ok ? 'Review complete.' : json.error?.message || 'Request failed.';
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          buttons.forEach(button => { button.disabled = false; });
+        }
       }
-      document.getElementById('run').onclick = () => post('/v1/reviews/accuracy', {
-        series: [...document.querySelectorAll('input[name=series]:checked')].map(node => node.value),
-        forecast_releases: ['2024-01','2024-02','2024-03','2024-04','2024-05','2024-06'],
-        target_months: [document.getElementById('month').value], intent: 'combined', rerank: document.getElementById('rerank').checked, debug: document.getElementById('debug').checked
+
+      document.querySelector('#review-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const series = [...document.querySelectorAll('input[name=series]:checked')].map(node => node.value);
+        if (!series.length) {
+          status.textContent = 'Select at least one price series.';
+          result.textContent = '';
+          return;
+        }
+        post('/v1/reviews/accuracy', {
+          series,
+          forecast_releases: ['2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06'],
+          target_months: [document.querySelector('#month').value],
+          intent: 'combined',
+          rerank: document.querySelector('#rerank').checked,
+          debug: document.querySelector('#debug').checked
+        });
       });
-      document.getElementById('ask').onclick = () => post('/v1/reviews/question', {question: document.getElementById('question').value, rerank: document.getElementById('rerank').checked, debug: document.getElementById('debug').checked});
+
+      document.querySelector('#question-form').addEventListener('submit', event => {
+        event.preventDefault();
+        post('/v1/reviews/question', {
+          question: document.querySelector('#question').value,
+          rerank: document.querySelector('#rerank').checked,
+          debug: document.querySelector('#debug').checked
+        });
+      });
     </script>
   </body>
 </html>

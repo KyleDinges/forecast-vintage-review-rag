@@ -118,7 +118,7 @@ def retrieve_evidence_node(state: ReviewState) -> dict:
 def assess_evidence_node(state: ReviewState) -> dict:
     """Create the shared evidence packet and retain its grounding decision for routing."""
     packet = make_evidence_packet(state["request"], state["errors"], state["revisions"], state["retrieved"])
-    return {"packet": packet, **_record(state, "assess_evidence", grounding=packet.grounding.value, qualification=packet.qualification, next="compose_deterministic")}
+    return {"packet": packet, **_record(state, "assess_evidence", grounding=packet.grounding.value, qualification=packet.qualification)}
 
 
 def compose_deterministic_node(state: ReviewState) -> dict:
