@@ -1,5 +1,6 @@
-from forecast_vintage_review.schemas import ReviewRequest, Series
+from forecast_vintage_review.schemas import QuestionRequest, ReviewRequest, Series
 from forecast_vintage_review.retrieval import RetrievalResult
+from forecast_vintage_review.services import resolve_question_scope
 from forecast_vintage_review.workflow import run_review
 from unittest.mock import patch
 
@@ -29,3 +30,16 @@ def test_graph_returns_unsupported_scope_before_retrieval():
     response = run_review(ReviewRequest(series=[Series.WTI], forecast_releases=["2024-01"], target_months=["2023-12"], debug=True))
     assert response.resolution.status.value == "unsupported"
     assert response.packet is None
+
+
+def test_original_unsupported_topic_cannot_be_grounded_by_enriched_query_terms():
+    resolution = resolve_question_scope(
+        QuestionRequest(question="What did EIA say about uranium and WTI?")
+    )
+    assert resolution.request is not None
+
+    response = run_review(resolution.request)
+
+    assert response.packet is not None
+    assert response.packet.grounding.value == "insufficient"
+    assert response.packet.citations == []
